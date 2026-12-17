@@ -4,503 +4,1178 @@ const films = [
     "title": "tizoc",
     "year": "1957",
     "minutes": 108,
-    "url": "https://archive.org/download/tizoc-pelicula-remasterizada-en-hd.-pedro-infante-maria-felix/Tizoc%20Pelicula%20Remasterizada%20En%20HD.%20Pedro%20Infante%2C%20Maria%20Felix.mp4"
+    "url": "https://archive.org/download/tizoc-pelicula-remasterizada-en-hd.-pedro-infante-maria-felix/Tizoc%20Pelicula%20Remasterizada%20En%20HD.%20Pedro%20Infante%2C%20Maria%20Felix.mp4",
+    "genres": [
+      "romance",
+      "drama"
+    ]
   },
   {
     "id": 26,
     "title": "el espíritu de la colmena",
     "year": "1973",
     "minutes": 98,
-    "url": "https://archive.org/download/the-spirit-of-the-beehive-1973/The%20Spirit%20of%20the%20Beehive%20%281973%29.mp4"
+    "url": "https://archive.org/download/the-spirit-of-the-beehive-1973/The%20Spirit%20of%20the%20Beehive%20%281973%29.mp4",
+    "genres": [
+      "fantasía",
+      "drama"
+    ]
   },
   {
     "id": 50,
     "title": "la otra",
     "year": "1946",
     "minutes": 98,
-    "url": "https://archive.org/download/la-otra-1946-hd/La%20Otra%20-%20%281946%29%20-%20HD.ia.mp4"
+    "url": "https://archive.org/download/la-otra-1946-hd/La%20Otra%20-%20%281946%29%20-%20HD.ia.mp4",
+    "genres": [
+      "suspenso",
+      "drama"
+    ]
   },
   {
     "id": 97,
     "title": "romance musical",
     "year": "1947",
     "minutes": 89,
-    "url": "https://archive.org/download/romance-musical-1947/Romance%20musical%20%281947%29.ia.mp4"
+    "url": "https://archive.org/download/romance-musical-1947/Romance%20musical%20%281947%29.ia.mp4",
+    "genres": [
+      "romance",
+      "musical"
+    ]
   },
   {
     "id": 49,
     "title": "santa claus",
     "year": "1959",
     "minutes": 95,
-    "url": "https://archive.org/download/y-2-mate.is-santa-claus-1959-pelicula-completa-espanol-jr-2-j-2-h-7f-gd-y-480p-1638504949281/Y2Mate.is%20-%20Santa%20Claus%201959%20Pelicula%20Completa%20Espa%C3%B1ol-Jr2J2H7fGdY-480p-1638504949281.ia.mp4"
+    "url": "https://archive.org/download/y-2-mate.is-santa-claus-1959-pelicula-completa-espanol-jr-2-j-2-h-7f-gd-y-480p-1638504949281/Y2Mate.is%20-%20Santa%20Claus%201959%20Pelicula%20Completa%20Espa%C3%B1ol-Jr2J2H7fGdY-480p-1638504949281.ia.mp4",
+    "genres": [
+      "aventura",
+      "fantasía"
+    ]
   },
   {
     "id": 58,
     "title": "viento negro",
     "year": "1965",
     "minutes": 106,
-    "url": "https://archive.org/download/y-2-mate.is-viento-negro-1965-pelicula-completa-hd-ry-gcr-5-is-ly-720p-1639619097354/Y2Mate.is%20-%20Viento%20Negro%20%281965%29%20%20Pel%C3%ADcula%20completa%20HD-ryGcr5_IsLY-720p-1639619097354.mp4"
+    "url": "https://archive.org/download/y-2-mate.is-viento-negro-1965-pelicula-completa-hd-ry-gcr-5-is-ly-720p-1639619097354/Y2Mate.is%20-%20Viento%20Negro%20%281965%29%20%20Pel%C3%ADcula%20completa%20HD-ryGcr5_IsLY-720p-1639619097354.mp4",
+    "genres": [
+      "aventura",
+      "drama"
+    ]
   },
   {
     "id": 85,
     "title": "que dios me perdone",
     "year": "1948",
     "minutes": 90,
-    "url": "https://archive.org/download/que-dios-me-perdone-1948/Que%20Dios%20me%20perdone%20-%20%281948%29.ia.mp4"
+    "url": "https://archive.org/download/que-dios-me-perdone-1948/Que%20Dios%20me%20perdone%20-%20%281948%29.ia.mp4",
+    "genres": [
+      "suspenso",
+      "drama"
+    ]
   },
   {
     "id": 91,
     "title": "nobleza ranchera",
     "year": "1977",
     "minutes": 86,
-    "url": "https://archive.org/download/y-2-mate.is-nobleza-ranchera-1977-pelicula-mexicana-u-bg-1ye-qdri-8-720p-1650422060856/Y2Mate.is%20-%20Nobleza%20Ranchera%20%281977%29%20Pel%C3%ADcula%20Mexicana-uBG1yeQDRI8-720p-1650422060856.mp4"
+    "url": "https://archive.org/download/y-2-mate.is-nobleza-ranchera-1977-pelicula-mexicana-u-bg-1ye-qdri-8-720p-1650422060856/Y2Mate.is%20-%20Nobleza%20Ranchera%20%281977%29%20Pel%C3%ADcula%20Mexicana-uBG1yeQDRI8-720p-1650422060856.mp4",
+    "genres": [
+      "romance",
+      "musical"
+    ]
   },
   {
     "id": 170,
     "title": "el misterio de la puerta del sol",
     "year": 1930,
     "minutes": 71,
-    "url": "https://archive.org/download/el-misterio-de-la-puerta-del-sol_1930/el-misterio-de-la-puerta-del-sol_1930.ia.mp4"
+    "url": "https://archive.org/download/el-misterio-de-la-puerta-del-sol_1930/el-misterio-de-la-puerta-del-sol_1930.ia.mp4",
+    "genres": [
+      "suspenso"
+    ]
   },
   {
     "id": 8,
     "title": "la ley del monte",
     "year": "1976",
     "minutes": 117,
-    "url": "https://archive.org/download/videoplayback_20211216_2303/videoplayback.mp4"
+    "url": "https://archive.org/download/videoplayback_20211216_2303/videoplayback.mp4",
+    "genres": [
+      "romance",
+      "musical",
+      "drama"
+    ]
   },
   {
     "id": 10,
     "title": "el tahur",
     "year": "1979",
     "minutes": 118,
-    "url": "https://archive.org/download/2954-el-tahur-1979-dvdrip-lat-mx-v.mkv/2954-El_Tahur_%281979%29_DVDRip_Lat_mx_v.mkv.mp4"
+    "url": "https://archive.org/download/2954-el-tahur-1979-dvdrip-lat-mx-v.mkv/2954-El_Tahur_%281979%29_DVDRip_Lat_mx_v.mkv.mp4",
+    "genres": [
+      "musical",
+      "drama"
+    ]
   },
   {
     "id": 13,
     "title": "entre monjas anda el diablo",
     "year": "1973",
     "minutes": 93,
-    "url": "https://archive.org/download/y-2-mate.is-pelicula-entre-monjas-anda-el-diablo-hf-8e-py-apymc-480p-1639444135763/Y2Mate.is%20-%20Pel%C3%ADcula%20entre%20monjas%20anda%20el%20diablo-Hf8ePyAPymc-480p-1639444135763.ia.mp4"
+    "url": "https://archive.org/download/y-2-mate.is-pelicula-entre-monjas-anda-el-diablo-hf-8e-py-apymc-480p-1639444135763/Y2Mate.is%20-%20Pel%C3%ADcula%20entre%20monjas%20anda%20el%20diablo-Hf8ePyAPymc-480p-1639444135763.ia.mp4",
+    "genres": [
+      "comedia"
+    ]
   },
   {
     "id": 14,
     "title": "dios los cría",
     "year": "1977",
     "minutes": 90,
-    "url": "https://archive.org/download/y-2-mate.is-dios-los-cri-a-vicente-ferna-ndez-2un-nusz-24-qy-480p-1639113956059/Y2Mate.is%20-%20%F0%9F%8E%AC%20DIOS%20LOS%20CR%C3%8DA%20%20%20%E2%AD%90%EF%B8%8F%20VICENTE%20FERN%C3%81NDEZ%20%E2%AD%90%EF%B8%8F-2unNusz24QY-480p-1639113956059.ia.mp4"
+    "url": "https://archive.org/download/y-2-mate.is-dios-los-cri-a-vicente-ferna-ndez-2un-nusz-24-qy-480p-1639113956059/Y2Mate.is%20-%20%F0%9F%8E%AC%20DIOS%20LOS%20CR%C3%8DA%20%20%20%E2%AD%90%EF%B8%8F%20VICENTE%20FERN%C3%81NDEZ%20%E2%AD%90%EF%B8%8F-2unNusz24QY-480p-1639113956059.ia.mp4",
+    "genres": [
+      "comedia"
+    ]
   },
   {
     "id": 15,
     "title": "golpe de estadio",
     "year": 1998,
     "minutes": 100,
-    "url": "https://archive.org/download/GolpeDeEstadio/Golpe%20De%20Estadio.mp4"
+    "url": "https://archive.org/download/GolpeDeEstadio/Golpe%20De%20Estadio.mp4",
+    "genres": [
+      "comedia"
+    ]
   },
   {
     "id": 17,
     "title": "el arracadas",
     "year": "1978",
     "minutes": 109,
-    "url": "https://archive.org/download/el-arracadas/el%20arracadas.mp4"
+    "url": "https://archive.org/download/el-arracadas/el%20arracadas.mp4",
+    "genres": [
+      "musical",
+      "acción"
+    ]
   },
   {
     "id": 19,
     "title": "el diablo, el santo y el tonto",
     "year": "1987",
     "minutes": 94,
-    "url": "https://archive.org/download/el-diablo-el-santo-y-el-tonto-1987-widescreen-version/El%20Diablo%2C%20El%20Santo%20Y%20El%20Tonto%281987%29%20WIDESCREEN%20VERSION.mp4"
+    "url": "https://archive.org/download/el-diablo-el-santo-y-el-tonto-1987-widescreen-version/El%20Diablo%2C%20El%20Santo%20Y%20El%20Tonto%281987%29%20WIDESCREEN%20VERSION.mp4",
+    "genres": [
+      "comedia"
+    ]
   },
   {
     "id": 20,
     "title": "fantoche",
     "year": "1977",
     "minutes": 91,
-    "url": "https://archive.org/download/y-2-mate.is-pelicula-fantoche-con-joaquin-cordero-y-lilia-michel.-cine-mexicano-/Y2Mate.is%20-%20Pel%C3%ADcula%20Fantoche%20con%20Joaqu%C3%ADn%20Cordero%20y%20Lilia%20Michel.%20%20Cine%20Mexicano-bwwGbFK0TlE-720p-1629775979953%20%281%29.mp4"
+    "url": "https://archive.org/download/y-2-mate.is-pelicula-fantoche-con-joaquin-cordero-y-lilia-michel.-cine-mexicano-/Y2Mate.is%20-%20Pel%C3%ADcula%20Fantoche%20con%20Joaqu%C3%ADn%20Cordero%20y%20Lilia%20Michel.%20%20Cine%20Mexicano-bwwGbFK0TlE-720p-1629775979953%20%281%29.mp4",
+    "genres": [
+      "comedia"
+    ]
   },
   {
     "id": 23,
     "title": "tacos al carbón",
     "year": "1972",
     "minutes": 98,
-    "url": "https://archive.org/download/2953-tacos-al-carbon-1972-dvdrip-lat-v.mkv/2953-Tacos_Al_Carbon_%281972%29_DVDRip_Lat_v.mkv.mp4"
+    "url": "https://archive.org/download/2953-tacos-al-carbon-1972-dvdrip-lat-v.mkv/2953-Tacos_Al_Carbon_%281972%29_DVDRip_Lat_v.mkv.mp4",
+    "genres": [
+      "comedia",
+      "musical"
+    ]
   },
   {
     "id": 30,
     "title": "jalisco nunca pierde",
     "year": "1974",
     "minutes": 90,
-    "url": "https://archive.org/download/2952-jalisco-nunca-pierde-1974-dvdrip-lat-mx-v.mkv/2952-Jalisco_Nunca_Pierde_%281974%29_DVDRip_Lat_mx_v.mkv.mp4"
+    "url": "https://archive.org/download/2952-jalisco-nunca-pierde-1974-dvdrip-lat-mx-v.mkv/2952-Jalisco_Nunca_Pierde_%281974%29_DVDRip_Lat_mx_v.mkv.mp4",
+    "genres": [
+      "musical",
+      "acción"
+    ]
   },
   {
     "id": 40,
     "title": "la jungla de asfalto",
     "year": 1950,
     "minutes": 108,
-    "url": "https://archive.org/download/lajungladeasfalto/La%20jungla%20de%20asfalto.mp4"
+    "url": "https://archive.org/download/lajungladeasfalto/La%20jungla%20de%20asfalto.mp4",
+    "genres": [
+      "suspenso"
+    ]
   },
   {
     "id": 44,
     "title": "el cuatrero",
     "year": "1989",
     "minutes": 88,
-    "url": "https://archive.org/download/el-cuatrero/El%20Cuatrero.mp4"
+    "url": "https://archive.org/download/el-cuatrero/El%20Cuatrero.mp4",
+    "genres": [
+      "comedia",
+      "acción"
+    ]
   },
   {
     "id": 48,
     "title": "caminos de michoacan",
     "year": "1979",
     "minutes": 97,
-    "url": "https://archive.org/download/y-2-mate.is-caminos-de-michoacan-pelicula-completa-1979-0v-zp-2i-sum-j-0-720p-1639973551399/Y2Mate.is%20-%20CAMINOS%20DE%20MICHOACAN%20PELICULA%20COMPLETA%281979%29-0vZP2iSumJ0-720p-1639973551399.mp4"
+    "url": "https://archive.org/download/y-2-mate.is-caminos-de-michoacan-pelicula-completa-1979-0v-zp-2i-sum-j-0-720p-1639973551399/Y2Mate.is%20-%20CAMINOS%20DE%20MICHOACAN%20PELICULA%20COMPLETA%281979%29-0vZP2iSumJ0-720p-1639973551399.mp4",
+    "genres": [
+      "musical",
+      "acción"
+    ]
   },
   {
     "id": 53,
     "title": "ciclón",
     "year": "1978",
     "minutes": 119,
-    "url": "https://archive.org/download/ciclo-n/CICL%C3%93N.ia.mp4"
+    "url": "https://archive.org/download/ciclo-n/CICL%C3%93N.ia.mp4",
+    "genres": [
+      "suspenso",
+      "aventura"
+    ]
   },
   {
     "id": 59,
     "title": "los hermanos del hierro",
     "year": "1961",
     "minutes": 97,
-    "url": "https://archive.org/download/y-2-mate.is-los-hermanos-del-hierro-1961-pelicula-completa-hd-fj-2d-kr-nendo-720p-1639619224325/Y2Mate.is%20-%20Los%20Hermanos%20del%20Hierro%20%281961%29%20%20Pel%C3%ADcula%20completa%20HD-fj2dKrNENdo-720p-1639619224325.mp4"
+    "url": "https://archive.org/download/y-2-mate.is-los-hermanos-del-hierro-1961-pelicula-completa-hd-fj-2d-kr-nendo-720p-1639619224325/Y2Mate.is%20-%20Los%20Hermanos%20del%20Hierro%20%281961%29%20%20Pel%C3%ADcula%20completa%20HD-fj2dKrNENdo-720p-1639619224325.mp4",
+    "genres": [
+      "acción",
+      "drama"
+    ]
   },
   {
     "id": 60,
     "title": "el hijo pródigo",
     "year": "1969",
     "minutes": 104,
-    "url": "https://archive.org/download/y-2-mate.is-el-hijo-prodigo-1968-y-m-kvgra-ygu-720p-1642235441190/Y2Mate.is%20-%20El%20Hijo%20Pr%C3%B3digo%20%281968%29-y_mKvgraYGU-720p-1642235441190.mp4"
+    "url": "https://archive.org/download/y-2-mate.is-el-hijo-prodigo-1968-y-m-kvgra-ygu-720p-1642235441190/Y2Mate.is%20-%20El%20Hijo%20Pr%C3%B3digo%20%281968%29-y_mKvgraYGU-720p-1642235441190.mp4",
+    "genres": [
+      "drama"
+    ]
   },
   {
     "id": 66,
     "title": "los dos rivales",
     "year": "1966",
     "minutes": 83,
-    "url": "https://archive.org/download/y-2-mate.is-antonio-aguilar-los-dos-rivales-pelicula-completa-en-hd-ra-40wbme-sa/Y2Mate.is%20-%20Antonio%20Aguilar%20Los%20Dos%20Rivales%20-%20Pel%C3%ADcula%20Completa%20en%20HD-ra40wbmeSas-1080p-1628386621221.ia.mp4"
+    "url": "https://archive.org/download/y-2-mate.is-antonio-aguilar-los-dos-rivales-pelicula-completa-en-hd-ra-40wbme-sa/Y2Mate.is%20-%20Antonio%20Aguilar%20Los%20Dos%20Rivales%20-%20Pel%C3%ADcula%20Completa%20en%20HD-ra40wbmeSas-1080p-1628386621221.ia.mp4",
+    "genres": [
+      "comedia"
+    ]
   },
   {
     "id": 67,
     "title": "pero sigo siendo el rey",
     "year": "1988",
     "minutes": 106,
-    "url": "https://archive.org/download/y-2-mate.is-pero-sigo-siendo-el-rey-1988-hd-la-vida-del-cantautor-mexicano-jose-/Y2Mate.is%20-%20Pero%20Sigo%20Siendo%20El%20Rey%C2%A0%20%281988%29%20HD%20La%20vida%20del%20cantautor%20mexicano%20Jos%C3%A9%20Alfredo%20Jim%C3%A9nez.-llqVLOekMcg-720p-1629307640804.mp4"
+    "url": "https://archive.org/download/y-2-mate.is-pero-sigo-siendo-el-rey-1988-hd-la-vida-del-cantautor-mexicano-jose-/Y2Mate.is%20-%20Pero%20Sigo%20Siendo%20El%20Rey%C2%A0%20%281988%29%20HD%20La%20vida%20del%20cantautor%20mexicano%20Jos%C3%A9%20Alfredo%20Jim%C3%A9nez.-llqVLOekMcg-720p-1629307640804.mp4",
+    "genres": [
+      "romance",
+      "musical"
+    ]
   },
   {
     "id": 68,
     "title": "¡mátenme porque me muero!",
     "year": "1991",
     "minutes": 93,
-    "url": "https://archive.org/download/y-2-mate.is-matenme-porque-me-muero-1991-h-gp-26-twwj-20-720p-1642220384136/Y2Mate.is%20-%20M%C3%A1tenme%20Porque%20Me%20Muero%20%281991%29-hGp26TWWJ20-720p-1642220384136.mp4"
+    "url": "https://archive.org/download/y-2-mate.is-matenme-porque-me-muero-1991-h-gp-26-twwj-20-720p-1642220384136/Y2Mate.is%20-%20M%C3%A1tenme%20Porque%20Me%20Muero%20%281991%29-hGp26TWWJ20-720p-1642220384136.mp4",
+    "genres": [
+      "comedia"
+    ]
   },
   {
     "id": 75,
     "title": "me caíste del cielo",
     "year": "1975",
     "minutes": 87,
-    "url": "https://archive.org/download/y-2-mate.is-me-caiste-del-cielo-1975-pelicula-completa-hd-ujvz-w-f-baw-720p-1628546979601/Y2Mate.is%20-%20Me%20Ca%C3%ADste%20del%20Cielo%20%281975%29-%20Pel%C3%ADcula%20completa%20HD-UJVzW_f_baw-720p-1628546979601.mp4"
+    "url": "https://archive.org/download/y-2-mate.is-me-caiste-del-cielo-1975-pelicula-completa-hd-ujvz-w-f-baw-720p-1628546979601/Y2Mate.is%20-%20Me%20Ca%C3%ADste%20del%20Cielo%20%281975%29-%20Pel%C3%ADcula%20completa%20HD-UJVzW_f_baw-720p-1628546979601.mp4",
+    "genres": [
+      "romance",
+      "comedia"
+    ]
   },
   {
     "id": 81,
     "title": "rosario",
     "year": "1971",
     "minutes": 111,
-    "url": "https://archive.org/download/y-2-mate.is-rosario-pelicula-completa-q-ce-7-ps-dxqm-1080p-1628223476441/Y2Mate.is%20-%20Rosario%20-%20pel%C3%ADcula%20completa-qCe7-psDXQM-1080p-1628223476441.ia.mp4"
+    "url": "https://archive.org/download/y-2-mate.is-rosario-pelicula-completa-q-ce-7-ps-dxqm-1080p-1628223476441/Y2Mate.is%20-%20Rosario%20-%20pel%C3%ADcula%20completa-qCe7-psDXQM-1080p-1628223476441.ia.mp4",
+    "genres": [
+      "romance",
+      "drama"
+    ]
   },
   {
     "id": 83,
     "title": "la doncella de piedra",
     "year": "1956",
     "minutes": 96,
-    "url": "https://archive.org/download/pelicula-restaurada-la-doncella-de-piedra-1955-elsa-aguirre-victor-manuel-mendoza-flor-silvestre.-1/Pel%C3%ADcula%28Restaurada%29%2CLa%20doncella%20de%20piedra%201955%2C%20Elsa%20Aguirre%2C%20V%C3%ADctor%20Manuel%20Mendoza%2CFlor%20Silvestre.%20%281%29.mp4"
+    "url": "https://archive.org/download/pelicula-restaurada-la-doncella-de-piedra-1955-elsa-aguirre-victor-manuel-mendoza-flor-silvestre.-1/Pel%C3%ADcula%28Restaurada%29%2CLa%20doncella%20de%20piedra%201955%2C%20Elsa%20Aguirre%2C%20V%C3%ADctor%20Manuel%20Mendoza%2CFlor%20Silvestre.%20%281%29.mp4",
+    "genres": [
+      "aventura",
+      "fantasía"
+    ]
   },
   {
     "id": 88,
     "title": "bromas s. a.",
     "year": "1967",
     "minutes": 102,
-    "url": "https://archive.org/download/y-2-mate.is-bromas-s.-a.-1967-bopav-ajslfw-720p-1641879199146-1/Y2Mate.is%20-%20Bromas%20S.A.%20%20%281967%20%29-bopavAJSlfw-720p-1641879199146%20%281%29.mp4"
+    "url": "https://archive.org/download/y-2-mate.is-bromas-s.-a.-1967-bopav-ajslfw-720p-1641879199146-1/Y2Mate.is%20-%20Bromas%20S.A.%20%20%281967%20%29-bopavAJSlfw-720p-1641879199146%20%281%29.mp4",
+    "genres": [
+      "comedia"
+    ]
   },
   {
     "id": 89,
     "title": "el esqueleto de la señora morales",
     "year": "1960",
     "minutes": 84,
-    "url": "https://archive.org/download/el-esqueleto-de-la-senora-morales-1960/El%20esqueleto%20de%20la%20se%C3%B1ora%20Morales%20-%20%281960%29.mp4"
+    "url": "https://archive.org/download/el-esqueleto-de-la-senora-morales-1960/El%20esqueleto%20de%20la%20se%C3%B1ora%20Morales%20-%20%281960%29.mp4",
+    "genres": [
+      "comedia",
+      "suspenso"
+    ]
   },
   {
     "id": 92,
     "title": "los chicos de la guerra",
     "year": "1984",
     "minutes": 99,
-    "url": "https://archive.org/download/los-chicos-de-la-guerra-1984-1080p/Los%20Chicos%20de%20la%20Guerra%20%281984%29%20%5B1080p%5D.mp4"
+    "url": "https://archive.org/download/los-chicos-de-la-guerra-1984-1080p/Los%20Chicos%20de%20la%20Guerra%20%281984%29%20%5B1080p%5D.mp4",
+    "genres": [
+      "drama"
+    ]
   },
   {
     "id": 93,
     "title": "la edad del sol",
     "year": "1999",
     "minutes": 86,
-    "url": "https://archive.org/download/la-edad-del-sol-1999-1080p/La%20edad%20del%20sol%20%281999%29%20%5B1080p%5D.ia.mp4"
+    "url": "https://archive.org/download/la-edad-del-sol-1999-1080p/La%20edad%20del%20sol%20%281999%29%20%5B1080p%5D.ia.mp4",
+    "genres": [
+      "romance",
+      "comedia",
+      "musical"
+    ]
   },
   {
     "id": 95,
     "title": "la cumparsita",
     "year": "1947",
     "minutes": 74,
-    "url": "https://archive.org/download/la-cumparsita-1947/La%20cumparsita%20%281947%29%20mejorado.mp4"
+    "url": "https://archive.org/download/la-cumparsita-1947/La%20cumparsita%20%281947%29%20mejorado.mp4",
+    "genres": [
+      "romance",
+      "musical",
+      "drama"
+    ]
   },
   {
     "id": 96,
     "title": "espaldas mojadas",
     "year": "1955",
     "minutes": 112,
-    "url": "https://archive.org/download/espaldas-mojadas-1955-pelicula-completa-hd/Espaldas%20Mojadas%20%281955%29%20_%20Pel%C3%ADcula%20completa%20HD.ia.mp4"
+    "url": "https://archive.org/download/espaldas-mojadas-1955-pelicula-completa-hd/Espaldas%20Mojadas%20%281955%29%20_%20Pel%C3%ADcula%20completa%20HD.ia.mp4",
+    "genres": [
+      "drama"
+    ]
   },
   {
     "id": 103,
     "title": "el gran robo",
     "year": "1968",
     "minutes": 106,
-    "url": "https://archive.org/download/el-gran-robo-1968-1080p/El%20gran%20robo%20%281968%29%20%5B1080p%5D.ia.mp4"
+    "url": "https://archive.org/download/el-gran-robo-1968-1080p/El%20gran%20robo%20%281968%29%20%5B1080p%5D.ia.mp4",
+    "genres": [
+      "suspenso"
+    ]
   },
   {
     "id": 105,
     "title": "que noche de casamiento",
     "year": "1969",
     "minutes": 79,
-    "url": "https://archive.org/download/que-noche-de-casamiento-1969/Que%20noche%20de%20casamiento%20%281969%29.ia.mp4"
+    "url": "https://archive.org/download/que-noche-de-casamiento-1969/Que%20noche%20de%20casamiento%20%281969%29.ia.mp4",
+    "genres": [
+      "comedia"
+    ]
   },
   {
     "id": 106,
     "title": "juan colorado",
     "year": "1966",
     "minutes": 86,
-    "url": "https://archive.org/download/juan-colorado-1966/Juan%20Colorado%281966%29.mp4"
+    "url": "https://archive.org/download/juan-colorado-1966/Juan%20Colorado%281966%29.mp4",
+    "genres": [
+      "musical",
+      "acción"
+    ]
   },
   {
     "id": 109,
     "title": "mi cielo de andalucia",
     "year": "1942",
     "minutes": 69,
-    "url": "https://archive.org/download/mi-cielo-de-andalucia-1942/Mi%20cielo%20de%20Andalucia%20%281942%29.mp4"
+    "url": "https://archive.org/download/mi-cielo-de-andalucia-1942/Mi%20cielo%20de%20Andalucia%20%281942%29.mp4",
+    "genres": [
+      "romance",
+      "musical"
+    ]
   },
   {
     "id": 112,
     "title": "kermesse",
     "year": "1959",
     "minutes": 81,
-    "url": "https://archive.org/download/kermesse_202108/KERMESSE.ia.mp4"
+    "url": "https://archive.org/download/kermesse_202108/KERMESSE.ia.mp4",
+    "genres": [
+      "drama"
+    ]
   },
   {
     "id": 113,
     "title": "el viento se llevó lo que",
     "year": "1999",
     "minutes": 80,
-    "url": "https://archive.org/download/el-viento-se-llevo-lo-que-1999-1080p/El%20viento%20se%20llev%C3%B3%20lo%20que%20%281999%29%20%5B1080p%5D.ia.mp4"
+    "url": "https://archive.org/download/el-viento-se-llevo-lo-que-1999-1080p/El%20viento%20se%20llev%C3%B3%20lo%20que%20%281999%29%20%5B1080p%5D.ia.mp4",
+    "genres": [
+      "comedia"
+    ]
   },
   {
     "id": 117,
     "title": "gitano",
     "year": "1970",
     "minutes": 89,
-    "url": "https://archive.org/download/gitano-1970-480p/01.%20Gitano%20%281970%29%20%5B1080p%5D.ia.mp4"
+    "url": "https://archive.org/download/gitano-1970-480p/01.%20Gitano%20%281970%29%20%5B1080p%5D.ia.mp4",
+    "genres": [
+      "romance",
+      "musical"
+    ]
   },
   {
     "id": 120,
     "title": "abuso de confianza",
     "year": "1950",
     "minutes": 72,
-    "url": "https://archive.org/download/abuso-de-confianza-1950/Abuso%20de%20confianza%20%281950%29.ia.mp4"
+    "url": "https://archive.org/download/abuso-de-confianza-1950/Abuso%20de%20confianza%20%281950%29.ia.mp4",
+    "genres": [
+      "drama"
+    ]
   },
   {
     "id": 121,
     "title": "eva perón",
     "year": "1996",
     "minutes": 115,
-    "url": "https://archive.org/download/eva-peron-1996-1080p/Eva%20Per%C3%B3n%20%281996%29%20%5B1080p%5D.ia.mp4"
+    "url": "https://archive.org/download/eva-peron-1996-1080p/Eva%20Per%C3%B3n%20%281996%29%20%5B1080p%5D.ia.mp4",
+    "genres": [
+      "drama"
+    ]
   },
   {
     "id": 123,
     "title": "fuiste mía un verano",
     "year": "1969",
     "minutes": 71,
-    "url": "https://archive.org/download/fuiste-mia-un-verano-1969-1080p/Fuiste%20m%C3%ADa%20un%20verano%20%281969%29%20%5B1080p%5D.ia.mp4"
+    "url": "https://archive.org/download/fuiste-mia-un-verano-1969-1080p/Fuiste%20m%C3%ADa%20un%20verano%20%281969%29%20%5B1080p%5D.ia.mp4",
+    "genres": [
+      "romance",
+      "musical"
+    ]
   },
   {
     "id": 124,
     "title": "ángel, la diva y yo",
     "year": "1999",
     "minutes": 87,
-    "url": "https://archive.org/download/angel-la-diva-y-yo-1999-1080p/%C3%81ngel%2C%20la%20diva%20y%20yo%20%281999%29%20%5B1080p%5D.mp4"
+    "url": "https://archive.org/download/angel-la-diva-y-yo-1999-1080p/%C3%81ngel%2C%20la%20diva%20y%20yo%20%281999%29%20%5B1080p%5D.mp4",
+    "genres": [
+      "romance",
+      "comedia"
+    ]
   },
   {
     "id": 125,
     "title": "una mascara para ana",
     "year": "1966",
     "minutes": 78,
-    "url": "https://archive.org/download/una-mascara-para-ana-1966/Una%20mascara%20para%20Ana%20%281966%29.mp4"
+    "url": "https://archive.org/download/una-mascara-para-ana-1966/Una%20mascara%20para%20Ana%20%281966%29.mp4",
+    "genres": [
+      "suspenso"
+    ]
   },
   {
     "id": 126,
     "title": "el mar de lucas",
     "year": "1999",
     "minutes": 85,
-    "url": "https://archive.org/download/el-mar-de-lucas-2000-1080p/El%20mar%20de%20Lucas%20%282000%29%20%5B1080p%5D.ia.mp4"
+    "url": "https://archive.org/download/el-mar-de-lucas-2000-1080p/El%20mar%20de%20Lucas%20%282000%29%20%5B1080p%5D.ia.mp4",
+    "genres": [
+      "comedia"
+    ]
   },
   {
     "id": 129,
     "title": "esperanza",
     "year": "1949",
     "minutes": 101,
-    "url": "https://archive.org/download/esperanza-1949/Esperanza%20%281949%29.mp4"
+    "url": "https://archive.org/download/esperanza-1949/Esperanza%20%281949%29.mp4",
+    "genres": [
+      "drama"
+    ]
   },
   {
     "id": 130,
     "title": "la boda",
     "year": "1964",
     "minutes": 86,
-    "url": "https://archive.org/download/la-boda-1964/La%20boda%20%281964%29.MP4"
+    "url": "https://archive.org/download/la-boda-1964/La%20boda%20%281964%29.MP4",
+    "genres": [
+      "romance"
+    ]
   },
   {
     "id": 133,
     "title": "fantasmas en la patagonia",
     "year": "1997",
     "minutes": 79,
-    "url": "https://archive.org/download/fantasmas-en-la-patagonia-1997-1080p/Fantasmas%20en%20la%20Patagonia%20%281997%29%20%5B1080p%5D.mp4"
+    "url": "https://archive.org/download/fantasmas-en-la-patagonia-1997-1080p/Fantasmas%20en%20la%20Patagonia%20%281997%29%20%5B1080p%5D.mp4",
+    "genres": [
+      "suspenso"
+    ]
   },
   {
     "id": 135,
     "title": "sus ojos se cerraron",
     "year": "1998",
     "minutes": 81,
-    "url": "https://archive.org/download/sus-ojos-se-cerraron-1998-1080p/Sus%20ojos%20se%20cerraron%20%281998%29%20%5B1080p%5D.mp4"
+    "url": "https://archive.org/download/sus-ojos-se-cerraron-1998-1080p/Sus%20ojos%20se%20cerraron%20%281998%29%20%5B1080p%5D.mp4",
+    "genres": [
+      "romance",
+      "musical",
+      "drama"
+    ]
   },
   {
     "id": 137,
     "title": "tango, no me dejes nunca",
     "year": "1998",
     "minutes": 107,
-    "url": "https://archive.org/download/tango-no-me-dejes-nunca-1998-1080p/Tango%2C%20no%20me%20dejes%20nunca%20%281998%29%20%5B1080p%5D.mp4"
+    "url": "https://archive.org/download/tango-no-me-dejes-nunca-1998-1080p/Tango%2C%20no%20me%20dejes%20nunca%20%281998%29%20%5B1080p%5D.mp4",
+    "genres": [
+      "musical",
+      "drama"
+    ]
   },
   {
     "id": 138,
     "title": "simplemente una rosa",
     "year": "1971",
     "minutes": 86,
-    "url": "https://archive.org/download/simplemente-una-rosa-1971-1080p/Simplemente%20una%20rosa%20%281971%29%20%5B1080p%5D.ia.mp4"
+    "url": "https://archive.org/download/simplemente-una-rosa-1971-1080p/Simplemente%20una%20rosa%20%281971%29%20%5B1080p%5D.ia.mp4",
+    "genres": [
+      "romance",
+      "musical"
+    ]
   },
   {
     "id": 139,
     "title": "el hijo del barrio",
     "year": "1940",
     "minutes": 82,
-    "url": "https://archive.org/download/el-hijo-del-barrio-1940/El%20hijo%20del%20barrio%20%281940%29.mp4"
+    "url": "https://archive.org/download/el-hijo-del-barrio-1940/El%20hijo%20del%20barrio%20%281940%29.mp4",
+    "genres": [
+      "drama"
+    ]
   },
   {
     "id": 141,
     "title": "la importancia de ser ladron",
     "year": "1944",
     "minutes": 81,
-    "url": "https://archive.org/download/la-importancia-de-ser-ladron-1944/La%20importancia%20de%20ser%20ladron%20%281944%29.mp4"
+    "url": "https://archive.org/download/la-importancia-de-ser-ladron-1944/La%20importancia%20de%20ser%20ladron%20%281944%29.mp4",
+    "genres": [
+      "comedia"
+    ]
   },
   {
     "id": 142,
     "title": "el heroico bonifacio",
     "year": "1951",
     "minutes": 68,
-    "url": "https://archive.org/download/el-heroico-bonifacio-1951/El%20heroico%20Bonifacio%20%281951%29.mp4"
+    "url": "https://archive.org/download/el-heroico-bonifacio-1951/El%20heroico%20Bonifacio%20%281951%29.mp4",
+    "genres": [
+      "comedia"
+    ]
   },
   {
     "id": 149,
     "title": "besos en la frente",
     "year": "1996",
     "minutes": 91,
-    "url": "https://archive.org/download/besos-en-la-frente-1996-1080p/Besos%20en%20la%20frente%20%281996%29%20%5B1080p%5D.ia.mp4"
+    "url": "https://archive.org/download/besos-en-la-frente-1996-1080p/Besos%20en%20la%20frente%20%281996%29%20%5B1080p%5D.ia.mp4",
+    "genres": [
+      "romance",
+      "comedia"
+    ]
   },
   {
     "id": 151,
     "title": "volver a la vida",
     "year": "1951",
     "minutes": 79,
-    "url": "https://archive.org/download/volver-a-la-vida-1951/Volver%20a%20la%20vida%20%281951%29.mp4"
+    "url": "https://archive.org/download/volver-a-la-vida-1951/Volver%20a%20la%20vida%20%281951%29.mp4",
+    "genres": [
+      "drama"
+    ]
   },
   {
     "id": 153,
     "title": "los extraterrestres",
     "year": "1983",
     "minutes": 76,
-    "url": "https://archive.org/download/los-extraterrestres-1983-1080p/Los%20Extraterrestres%20%281983%29%20%5B1080p%5D.mp4"
+    "url": "https://archive.org/download/los-extraterrestres-1983-1080p/Los%20Extraterrestres%20%281983%29%20%5B1080p%5D.mp4",
+    "genres": [
+      "comedia",
+      "fantasía"
+    ]
   },
   {
     "id": 158,
     "title": "canuto cañete y los 40 ladrones",
     "year": "1964",
     "minutes": 76,
-    "url": "https://archive.org/download/canuto-canete-y-los-40-ladrones-1964-1080p/Canuto%20Ca%C3%B1ete%20y%20los%2040%20Ladrones%20%281964%29%20%5B1080p%5D.ia.mp4"
+    "url": "https://archive.org/download/canuto-canete-y-los-40-ladrones-1964-1080p/Canuto%20Ca%C3%B1ete%20y%20los%2040%20Ladrones%20%281964%29%20%5B1080p%5D.ia.mp4",
+    "genres": [
+      "comedia"
+    ]
   },
   {
     "id": 168,
     "title": "novio, marido y amante",
     "year": "1948",
     "minutes": 74,
-    "url": "https://archive.org/download/novio-marido-y-amante-1948/Novio%2C%20marido%20y%20amante%20%281948%29.ia.mp4"
+    "url": "https://archive.org/download/novio-marido-y-amante-1948/Novio%2C%20marido%20y%20amante%20%281948%29.ia.mp4",
+    "genres": [
+      "romance",
+      "comedia"
+    ]
   },
   {
     "id": 174,
     "title": "mas pobre que una laucha",
     "year": "1955",
     "minutes": 93,
-    "url": "https://archive.org/download/mas-pobre-que-una-laucha-1955/Mas%20pobre%20que%20una%20laucha%20%281955%29.mp4"
+    "url": "https://archive.org/download/mas-pobre-que-una-laucha-1955/Mas%20pobre%20que%20una%20laucha%20%281955%29.mp4",
+    "genres": [
+      "comedia"
+    ]
   },
   {
     "id": 178,
     "title": "el cabo rivero",
     "year": "1938",
     "minutes": 76,
-    "url": "https://archive.org/download/el-cabo-rivero-1938/El%20cabo%20Rivero%20%281938%29.mp4"
+    "url": "https://archive.org/download/el-cabo-rivero-1938/El%20cabo%20Rivero%20%281938%29.mp4",
+    "genres": [
+      "aventura"
+    ]
   },
   {
     "id": 179,
     "title": "busco un marido para mi mujer",
     "year": "1938",
     "minutes": 66,
-    "url": "https://archive.org/download/busco-un-marido-para-mi-mujer-1938/Busco%20un%20marido%20para%20mi%20mujer%20%281938%29.mp4"
+    "url": "https://archive.org/download/busco-un-marido-para-mi-mujer-1938/Busco%20un%20marido%20para%20mi%20mujer%20%281938%29.mp4",
+    "genres": [
+      "comedia"
+    ]
   },
   {
     "id": 184,
     "title": "pajaros sin nido",
     "year": "1940",
     "minutes": 68,
-    "url": "https://archive.org/download/pajaros-sin-nido-1940/Pajaros%20sin%20nido%20%281940%29.ia.mp4"
+    "url": "https://archive.org/download/pajaros-sin-nido-1940/Pajaros%20sin%20nido%20%281940%29.ia.mp4",
+    "genres": [
+      "drama"
+    ]
   },
   {
     "id": 188,
     "title": "son cartas de amor",
     "year": "1943",
     "minutes": 94,
-    "url": "https://archive.org/download/son-cartas-de-amor-1943/Son%20cartas%20de%20amor%20%281943%29.mp4"
+    "url": "https://archive.org/download/son-cartas-de-amor-1943/Son%20cartas%20de%20amor%20%281943%29.mp4",
+    "genres": [
+      "romance"
+    ]
   },
   {
     "id": 189,
     "title": "una atrevida aventurita",
     "year": "1948",
     "minutes": 79,
-    "url": "https://archive.org/download/una-atrevida-aventurita-1948/Una%20atrevida%20aventurita%20%281948%29.mp4"
+    "url": "https://archive.org/download/una-atrevida-aventurita-1948/Una%20atrevida%20aventurita%20%281948%29.mp4",
+    "genres": [
+      "romance",
+      "comedia"
+    ]
   },
   {
     "id": 192,
     "title": "un tipo de sangre",
     "year": "1960",
     "minutes": 79,
-    "url": "https://archive.org/download/un-tipo-de-sangre-1960/Un%20tipo%20de%20sangre%20%281960%29.mp4"
+    "url": "https://archive.org/download/un-tipo-de-sangre-1960/Un%20tipo%20de%20sangre%20%281960%29.mp4",
+    "genres": [
+      "comedia"
+    ]
   },
   {
     "id": 193,
     "title": "luna park",
     "year": "1960",
     "minutes": 81,
-    "url": "https://archive.org/download/luna-park-1960/Luna%20Park%20%281960%29.ia.mp4"
+    "url": "https://archive.org/download/luna-park-1960/Luna%20Park%20%281960%29.ia.mp4",
+    "genres": [
+      "drama"
+    ]
+  },
+  {
+    "id": 9,
+    "title": "viridiana",
+    "year": "",
+    "minutes": 91,
+    "url": "https://archive.org/download/viridiana_202108/Viridiana.mp4",
+    "genres": [
+      "drama"
+    ]
+  },
+  {
+    "id": 18,
+    "title": "la banda del carro rojo",
+    "year": "1978",
+    "minutes": 91,
+    "url": "https://archive.org/download/la-banda-del-carro-rojo-1978-fullscreen/la%20banda%20del%20carro%20rojo%201978%20fullscreen.mp4",
+    "genres": [
+      "acción"
+    ]
+  },
+  {
+    "id": 22,
+    "title": "masacre en el rio tula",
+    "year": "1985",
+    "minutes": 86,
+    "url": "https://archive.org/download/video-4058-masacre-en-el-rio-tula-1985-dvdrip-lat-v.mkv/Video%204058-Masacre%20En%20El%20Rio%20Tula%20%281985%29%20DVDRip%20Lat%20v.mkv.mp4",
+    "genres": [
+      "suspenso"
+    ]
+  },
+  {
+    "id": 24,
+    "title": "las pobres ilegales",
+    "year": "1982",
+    "minutes": 96,
+    "url": "https://archive.org/download/l-4s-pobres-ilegales-1982-1080p/L4s%20Pobres%20ilegales%20%281982%29%201080p.mp4",
+    "genres": [
+      "drama"
+    ]
+  },
+  {
+    "id": 27,
+    "title": "frankenstein",
+    "year": "1931",
+    "minutes": 70,
+    "url": "https://archive.org/download/frankenstein-1931-doblada-al-espanol/Frankenstein%20%281931%29%20Doblada%20al%20espa%C3%B1ol.mp4",
+    "genres": [
+      "terror",
+      "fantasía"
+    ]
+  },
+  {
+    "id": 36,
+    "title": "pistoleros famosos",
+    "year": "1981",
+    "minutes": 96,
+    "url": "https://archive.org/download/copia-de-pistoleros-famosos-1981-1080p/Copia%20de%20Pistoleros%20Famosos%20%281981%29%201080p.mp4",
+    "genres": [
+      "acción"
+    ]
+  },
+  {
+    "id": 39,
+    "title": "el hijo de gabino barrera",
+    "year": "1965",
+    "minutes": 82,
+    "url": "https://archive.org/download/el-hijo-de-gabino-barrera-1964/El%20Hijo%20De%20Gabino%20Barrera%20%281964%29.mp4",
+    "genres": [
+      "acción"
+    ]
+  },
+  {
+    "id": 42,
+    "title": "el beso de la mujer araña",
+    "year": "1985",
+    "minutes": 121,
+    "url": "https://archive.org/download/el-beso-de-la-mujer-arana-1985/El%20beso%20de%20la%20mujer%20ara%C3%B1a%20%281985%29.ia.mp4",
+    "genres": [
+      "drama"
+    ]
+  },
+  {
+    "id": 43,
+    "title": "último deseo",
+    "year": "1976",
+    "minutes": 96,
+    "url": "https://archive.org/download/y-2-mate.is-ultimo-deseo-hd-1976-con-nadiuska-gd-0-ay-7k-2wx-e-720p-1628558015960/Y2Mate.is%20-%20%C3%9Altimo%20deseo%20HD%2C%20%281976%29%20con%20Nadiuska-Gd0AY7k2wxE-720p-1628558015960.mp4",
+    "genres": [
+      "suspenso",
+      "terror"
+    ]
+  },
+  {
+    "id": 45,
+    "title": "la novia de frankenstein",
+    "year": 1935,
+    "minutes": 75,
+    "url": "https://archive.org/download/lp-473-pl/LP473PL.mp4",
+    "genres": [
+      "terror",
+      "fantasía"
+    ]
+  },
+  {
+    "id": 51,
+    "title": "entre hierba, polvo y plomo",
+    "year": "1984",
+    "minutes": 84,
+    "url": "https://archive.org/download/y-2-mate.is-sergio-goiry-entre-hierba-polvo-y-plomo-lxrofy-07130-480p-1637736582664/Y2Mate.is%20-%20SERGIO%20GOIRY%20ENTRE%20HIERBA%20POLVO%20Y%20PLOMO-LXROFY07130-480p-1637736582664.ia.mp4",
+    "genres": [
+      "acción"
+    ]
+  },
+  {
+    "id": 54,
+    "title": "latidos de pánico",
+    "year": "1983",
+    "minutes": 93,
+    "url": "https://archive.org/download/y-2-mate.is-panic-beats-1983-8ma-gp-2i-1v-7o-720p-1628721813479/Y2Mate.is%20-%20Panic%20Beats%201983-8maGp2i1v7o-720p-1628721813479.mp4",
+    "genres": [
+      "suspenso",
+      "terror"
+    ]
+  },
+  {
+    "id": 55,
+    "title": "santo contra la hija de frankenstein",
+    "year": "1972",
+    "minutes": 83,
+    "url": "https://archive.org/download/y-2-mate.is-santo-vs.-la-hija-de-frankestein-1971-ex-yz-tw-4t-qru-720p-1642274373490/Y2Mate.is%20-%20Santo%20vs.%20la%20hija%20de%20Frankestein%20%281971%29-exYzTw4tQRU-720p-1642274373490.mp4",
+    "genres": [
+      "acción",
+      "terror"
+    ]
+  },
+  {
+    "id": 56,
+    "title": "el hombre invisible",
+    "year": "1933",
+    "minutes": 72,
+    "url": "https://archive.org/download/invisible-man-1933-doblada-al-eapanol/Invisible%20Man%20%281933%29%20Doblada%20al%20eapa%C3%B1ol.mp4",
+    "genres": [
+      "terror",
+      "fantasía"
+    ]
+  },
+  {
+    "id": 61,
+    "title": "lucio vázquez",
+    "year": "1968",
+    "minutes": 88,
+    "url": "https://archive.org/download/y-2-mate.is-lucio-vazquez-1968-widescreen-version-aaf-oe-z-8h-jw-720p-1641868309532/Y2Mate.is%20-%20Lucio%20V%C3%A1zquez%281968%29%20WIDESCREEN%20VERSION-AAF-oeZ8hJw-720p-1641868309532.mp4",
+    "genres": [
+      "musical",
+      "acción"
+    ]
+  },
+  {
+    "id": 62,
+    "title": "el santo vs la invasión de los marcianos",
+    "year": "1967",
+    "minutes": 87,
+    "url": "https://archive.org/download/el-santo-vs-la-invasion-de-los-marcianos-1967-pelicula-completa/El%20Santo%20vs%20La%20Invasi%C3%B3n%20de%20los%20Marcianos%2C%201967%20_%20Pel%C3%ADcula%20Completa.mp4",
+    "genres": [
+      "acción",
+      "aventura",
+      "fantasía"
+    ]
+  },
+  {
+    "id": 63,
+    "title": "santo en la venganza de la momia",
+    "year": "1971",
+    "minutes": 91,
+    "url": "https://archive.org/download/y-2-mate.is-santo-en-la-venganza-de-la-momia-1970-u-ru-uqp-tymh-i-720p-1642274259429/Y2Mate.is%20-%20Santo%20en%20La%20venganza%20de%20la%20momia%20%281970%29-uRuUqpTYmhI-720p-1642274259429.mp4",
+    "genres": [
+      "acción",
+      "aventura",
+      "terror"
+    ]
+  },
+  {
+    "id": 64,
+    "title": "la muerte cruzó el río bravo",
+    "year": "1984",
+    "minutes": 100,
+    "url": "https://archive.org/download/y-2-mate.is-la-muerte-cruzo-el-rio-bravo-1984-r-cp-as-4-13q-a-720p-1642223440816/Y2Mate.is%20-%20La%20Muerte%20Cruz%C3%B3%20El%20R%C3%ADo%20Bravo%20%281984%29-rCpAS4-13qA-720p-1642223440816.mp4",
+    "genres": [
+      "acción"
+    ]
+  },
+  {
+    "id": 65,
+    "title": "la noche avanza",
+    "year": "1952",
+    "minutes": 89,
+    "url": "https://archive.org/download/la-noche-avanza-1952-1080p/La%20noche%20avanza%20%281952%29%20%281080p%29.mp4",
+    "genres": [
+      "suspenso",
+      "drama"
+    ]
+  },
+  {
+    "id": 69,
+    "title": "santo en el museo de cera",
+    "year": "1963",
+    "minutes": 92,
+    "url": "https://archive.org/download/y-2-mate.is-santo-en-el-museo-de-cera-1963-w-6ww-fmsdon-8-720p-1642296719251/Y2Mate.is%20-%20Santo%20en%20el%20museo%20de%20cera%20%281963%29-W6wwFmsdon8-720p-1642296719251.mp4",
+    "genres": [
+      "acción",
+      "terror"
+    ]
+  },
+  {
+    "id": 71,
+    "title": "jacinto el tullido",
+    "year": "1984",
+    "minutes": 74,
+    "url": "https://archive.org/download/y-2-mate.is-jacinto-el-tullido-gerardo-reyes-pelicula-completa-p-7ww-l-bb-rb-a-1080p-1629696942070/Y2Mate.is%20-%20%F0%9F%8E%AC%20JACINTO%20EL%20TULLIDO%20%28GERARDO%20REYES%29-%20PELICULA%20COMPLETA%20%20%F0%9F%8E%A5-P7wwL-BbRbA-1080p-1629696942070.ia.mp4",
+    "genres": [
+      "drama"
+    ]
+  },
+  {
+    "id": 74,
+    "title": "llámenme mike",
+    "year": 1979,
+    "minutes": 104,
+    "url": "https://archive.org/download/llamenme-mike/Ll%C3%A1menme%20Mike%20%281979%29%20Pel%C3%ADcula%20Mexicana.mp4",
+    "genres": [
+      "comedia"
+    ]
+  },
+  {
+    "id": 76,
+    "title": "la noche de los muertos vivientes",
+    "year": "1968",
+    "minutes": 96,
+    "url": "https://archive.org/download/night-of-the-living-dead-1968-doblada-al-espanol/Night%20of%20the%20Living%20Dead%20%281968%29%20Doblada%20al%20espa%C3%B1ol.mp4",
+    "genres": [
+      "terror"
+    ]
+  },
+  {
+    "id": 77,
+    "title": "espiritismo",
+    "year": "1962",
+    "minutes": 93,
+    "url": "https://archive.org/download/y-2-mate.is-espiritismo-h-5yvs-usm-kj-8-1080p-1629307352975/Y2Mate.is%20-%20Espiritismo-h5yvsUsmKj8-1080p-1629307352975.ia.mp4",
+    "genres": [
+      "terror"
+    ]
+  },
+  {
+    "id": 80,
+    "title": "santo contra el cerebro del mal",
+    "year": "1958",
+    "minutes": 71,
+    "url": "https://archive.org/download/y-2-mate.is-santo-contra-el-cerebro-del-mal-1958-nzxv-10-xznpw-720p-1642274471939/Y2Mate.is%20-%20Santo%20contra%20el%20cerebro%20del%20mal%20%281958%29-NZXV10XZNpw-720p-1642274471939.mp4",
+    "genres": [
+      "acción"
+    ]
+  },
+  {
+    "id": 82,
+    "title": "lauro puñales",
+    "year": "1969",
+    "minutes": 89,
+    "url": "https://archive.org/download/lauro-punales-1966-widescreen-version/Lauro%20Pu%C3%B1ales%20%281966%29%20WIDESCREEN%20VERSION.mp4",
+    "genres": [
+      "acción"
+    ]
+  },
+  {
+    "id": 86,
+    "title": "king kong",
+    "year": "1933",
+    "minutes": 100,
+    "url": "https://archive.org/download/king-kong-1933-espanol_202401/King%20Kong%20-1933-%20Espa%C3%B1ol.mp4",
+    "genres": [
+      "aventura",
+      "fantasía"
+    ]
+  },
+  {
+    "id": 94,
+    "title": "una bala es mi testigo",
+    "year": "1960",
+    "minutes": 89,
+    "url": "https://archive.org/download/y-2-mate.is-una-bala-es-mi-testigo-pelicula-completa-de-gaston-santos-cdb-5gn-jy/Y2Mate.is%20-%20Una%20bala%20es%20mi%20testigo%20-%20pel%C3%ADcula%20completa%20de%20Gast%C3%B3n%20Santos-CDb5gnJY8wc-1080p-1628228433724.ia.mp4",
+    "genres": [
+      "acción"
+    ]
+  },
+  {
+    "id": 110,
+    "title": "desafío al coraje",
+    "year": "1982",
+    "minutes": 59,
+    "url": "https://archive.org/download/desafio-al-coraje-1982-1080p/Desaf%C3%ADo%20al%20coraje%20%281982%29%20%5B1080p%5D.mp4",
+    "genres": [
+      "acción",
+      "aventura"
+    ]
+  },
+  {
+    "id": 115,
+    "title": "los cuatro secretos",
+    "year": "1976",
+    "minutes": 64,
+    "url": "https://archive.org/download/los-cuatro-secretos-1976-1080p/Los%20cuatro%20secretos%20%281976%29%20%5B1080p%5D.ia.mp4",
+    "genres": [
+      "suspenso"
+    ]
+  },
+  {
+    "id": 122,
+    "title": "el infierno tan temido",
+    "year": "1980",
+    "minutes": 109,
+    "url": "https://archive.org/download/el-infierno-tan-temido-1980-1080p/El%20infierno%20tan%20temido%20%281980%29%20%5B1080p%5D.ia.mp4",
+    "genres": [
+      "suspenso",
+      "drama"
+    ]
+  },
+  {
+    "id": 127,
+    "title": "historias de amor, de locura y de muerte",
+    "year": "1996",
+    "minutes": 95,
+    "url": "https://archive.org/download/historias-de-amor-de-locura-y-de-muerte-1996-1080p/Historias%20de%20amor%2C%20de%20locura%20y%20de%20muerte%20%281996%29%20%5B1080p%5D.ia.mp4",
+    "genres": [
+      "romance",
+      "drama"
+    ]
+  },
+  {
+    "id": 136,
+    "title": "el general y la fiebre",
+    "year": "1993",
+    "minutes": 80,
+    "url": "https://archive.org/download/el-general-y-la-fiebre-1993-1080p/El%20general%20y%20la%20fiebre%20%281993%29%20%5B1080p%5D.ia.mp4",
+    "genres": [
+      "drama"
+    ]
+  },
+  {
+    "id": 140,
+    "title": "la venganza",
+    "year": "1999",
+    "minutes": 86,
+    "url": "https://archive.org/download/la-venganza-1999-1080p/La%20venganza%20%281999%29%20%5B1080p%5D.ia.mp4",
+    "genres": [
+      "suspenso"
+    ]
+  },
+  {
+    "id": 145,
+    "title": "surcos de sangre",
+    "year": "1950",
+    "minutes": 81,
+    "url": "https://archive.org/download/surcos-de-sangre-1950/Surcos%20de%20sangre%20%281950%29.ia.mp4",
+    "genres": [
+      "drama"
+    ]
+  },
+  {
+    "id": 147,
+    "title": "sotto voce",
+    "year": "1996",
+    "minutes": 80,
+    "url": "https://archive.org/download/sotto-voce-1996-1080p/Sotto%20voce%20%281996%29%20%5B1080p%5D.ia.mp4",
+    "genres": [
+      "suspenso"
+    ]
+  },
+  {
+    "id": 159,
+    "title": "vidas marcadas",
+    "year": "1942",
+    "minutes": 78,
+    "url": "https://archive.org/download/vidas-marcadas-1942/Vidas%20marcadas%20%281942%29.ia.mp4",
+    "genres": [
+      "drama"
+    ]
+  },
+  {
+    "id": 177,
+    "title": "extermineitors ii: la venganza del dragón",
+    "year": "1990",
+    "minutes": 76,
+    "url": "https://archive.org/download/extermineitors-ii-la-venganza-del-dragon-1990-43-1080p/Extermineitors%20II%2C%20la%20venganza%20del%20drag%C3%B3n%20%281990%29%20%5B4-3%5D%20%5B1080p%5D.ia.mp4",
+    "genres": [
+      "comedia",
+      "acción"
+    ]
+  },
+  {
+    "id": 186,
+    "title": "extermineitors iv: como hermanos gemelos",
+    "year": "1992",
+    "minutes": 89,
+    "url": "https://archive.org/download/extermineitors-iv-como-hermanos-gemelos-1992-1080p/Extermineitors%20IV%2C%20como%20hermanos%20gemelos%20%281992%29%20%5B1080p%5D.mp4",
+    "genres": [
+      "comedia",
+      "acción"
+    ]
+  },
+  {
+    "id": 187,
+    "title": "la mujer y la selva",
+    "year": "1941",
+    "minutes": 50,
+    "url": "https://archive.org/download/la-mujer-y-la-selva-1941/La%20mujer%20y%20la%20selva%20%281941%29.ia.mp4",
+    "genres": [
+      "aventura"
+    ]
   }
 ]

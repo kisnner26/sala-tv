@@ -16,3 +16,11 @@ assert.deepEqual(browse(items,saved,3),[items[0]])
 assert.deepEqual(browse(items,saved,0,{order:2}),items)
 for(const url of ['https://archive.org.evil/download/a/b.mp4','https://archive.org/embed/a','http://archive.org/download/a/b.mp4','javascript:alert(1)'])
   assert.throws(()=>streamURL(url))
+const fs = require('node:fs')
+const catalog = JSON.parse(fs.readFileSync('app/catalog.js','utf8').split(' = ')[1])
+assert.equal(new Set(catalog.map(f=>f.id)).size,catalog.length)
+for(const f of catalog){
+  assert.ok(f.genres.length && f.minutes>0 && f.title)
+  assert.ok(fs.existsSync('app/art/'+f.id+'.jpg'))
+  streamURL(f.url)
+}
