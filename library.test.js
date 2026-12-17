@@ -1,0 +1,7 @@
+const {selectFilms, resume} = require('./app/library')
+const assert = require('node:assert/strict')
+const films = [{id:1},{id:2},{id:3}]
+const saved = {1:{time:20,date:1,favorite:true},3:{time:10,date:2}}
+assert.deepEqual(selectFilms(films,saved,1),[films[2],films[0]])
+assert.deepEqual(selectFilms(films,saved,2),[films[0]])
+assert.deepEqual([2,15.9,99].map(t=>resume(t,100)),[0,15,0])
