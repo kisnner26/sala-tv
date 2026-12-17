@@ -2,6 +2,8 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://archive.org; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src https://archive.org https://*.archive.org; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<link rel="preconnect" href="https://archive.org">
 <title>sala</title>
 <link rel="stylesheet" href="style.css">
 <header><strong><i></i>sala</strong>
@@ -16,8 +18,9 @@
 </article>
 <section><h2></h2><div id="rail"></div></section>
 </main>
-<aside hidden><video playsinline></video><output></output></aside>
+<aside hidden><video playsinline preload="metadata"></video><output><span></span><progress max="1"></progress></output></aside>
 <script src="catalog.js"></script>
 <script src="library.js"></script>
+<script src="player.js"></script>
 <script src="app.js"></script>
 </html>

@@ -3,13 +3,13 @@ const tabs = Array.from(document.querySelectorAll('nav button'))
 const video = $('video'), player = $('aside'), rail = $('#rail')
 let saved = {}, section = 0, index = 0, list = films, timer, previous
 try { saved = JSON.parse(localStorage.sala || '{}') } catch {}
-function update(data) {
-  const id = list[index].id
+function update(data,id=list[index].id) {
   saved[id] = Object.assign({}, saved[id], data)
   try { localStorage.sala = JSON.stringify(saved) } catch {}
 }
 function details() {
   const film = list[index]
+  playback.prepare(film)
   document.body.classList.toggle("alternate", !!film && film.id!==34)
   if(film) document.body.style.setProperty("--art","url(art/"+film.id+".jpg)")
   $('article div').style.display = film ? 'flex' : 'none'
@@ -52,58 +52,17 @@ $('#save').onclick=()=>{
 function clock(s) {
   return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
 }
-function message(text) {
-  clearTimeout(timer)
-  $('output').hidden = false
-  $('output').textContent = text || clock(video.currentTime)+' / '+clock(video.duration||0)+'   ·   ok para '+(video.paused?'continuar':'pausar')+'   ·   izquierda y derecha para saltar 15 s'
-  if (!text && !video.paused) timer=setTimeout(()=>$('output').hidden=true,3000)
-}
-function persist() {
-  if (!player.hidden && video.readyState>=1 && video.currentTime>0)
-    update({time:resume(video.currentTime,video.duration),date:Date.now()})
-}
-function closePlayer() {
-  persist()
-  player.hidden=true
-  video.pause()
-  video.removeAttribute('src')
-  video.load()
-  render(previous)
-}
-function failed() {
-  if (!player.hidden) message('no se pudo reproducir. pulsá atrás para elegir otra película.')
-}
+const playback=createPlayer((id,data)=>update(data,id),()=>render(previous))
 function play() {
   previous=document.activeElement.className==='card'?'rail':$('#play')
-  player.hidden=false
-  message('cargando película…')
-  video.src=list[index].url
-  video.play().catch(failed)
+  playback.open(list[index],saved[list[index].id]?.time)
 }
 $('#play').onclick=play
-video.onloadedmetadata=()=>{
-  const time=saved[list[index].id]?.time
-  if(time && time<video.duration) video.currentTime=time
-}
-video.onplaying=()=>message()
-video.onwaiting=()=>message('cargando película…')
-video.onerror=failed
-video.onended=closePlayer
-video.onpause=()=>{persist();message()}
-setInterval(persist,5000)
-document.onvisibilitychange=()=>{if(document.hidden) video.pause()}
 document.onkeydown=e=>{
   const k=e.keyCode, back=[8,27,10009].includes(k)
   if(!player.hidden){
     e.preventDefault()
-    if(back || k===413) return closePlayer()
-    if([13,32,10252,415,19].includes(k)){
-      if(k===19 || (!video.paused && k!==415)) video.pause()
-      else video.play().catch(failed)
-    }
-    if((k===37 || k===39) && video.duration)
-      video.currentTime=Math.max(0,Math.min(video.duration,video.currentTime+(k===37?-15:15)))
-    if(!video.error && video.readyState) message()
+    if(!e.repeat || k===37 || k===39) playback.key(k)
     return
   }
   const el=document.activeElement, tab=tabs.indexOf(el), card=el.className==='card'

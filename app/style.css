@@ -30,3 +30,4 @@ video{object-fit:contain}
 output{position:absolute;bottom:8%;left:10%;width:80%;padding:1.5vw;text-align:center}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 body.alternate:before{background:linear-gradient(0deg,#0c0b11,transparent 80%),linear-gradient(90deg,#100e13ed,#100e1333),var(--art) center/cover;filter:blur(.65vw);transform:scale(1.05)}
+progress{display:block;width:100%;height:.65vw;margin-top:1vw;accent-color:#ffc184} [hidden]{display:none!important}
