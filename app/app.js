@@ -19,7 +19,7 @@ device.onclick=()=>{
     'plataforma · '+readDevice(()=>webapis.productinfo.getModelCode()),
     'tizen · '+readDevice(()=>tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version'))
   ]:['vista previa en navegador']
-  lines.push('sala 1.2 · '+films.length+' películas', 'ok reproduce o pausa · atrás vuelve', 'izquierda y derecha saltan 15 segundos')
+  lines.push('sala 1.3 · '+films.length+' películas', 'ok reproduce o pausa · atrás vuelve', 'izquierda y derecha saltan 15 segundos')
   panel.textContent=lines.join('\n')
   const close=document.createElement('button')
   close.textContent='volver'
@@ -53,12 +53,7 @@ function selection(){
   return upcoming.filter(f=>
     (!filters.wish || saved[f.id]?.wish) &&
     (!filters.year || filters.year===f.year) &&
-    normalizeTitle([f.title,f.alias,f.director].join(' ')).includes(term))
-}
-function toggleWish(){
-  const film=list[index]
-  update({wish:!saved[film.id]?.wish})
-  render('rail')
+    normalizeTitle([f.title,f.local,f.alias,f.director].join(' ')).includes(term))
 }
 $('#wishlist').onclick=()=>{filters.wish=!filters.wish;apply($('#wishlist'))}
 $('#year').onclick=()=>{
@@ -68,6 +63,56 @@ $('#year').onclick=()=>{
 }
 const tabFor=tab=>Number(tab.dataset.tab||0)
 const active=()=>tabs.find(tab=>tabFor(tab)===section)
+const sheet=$('#sheet')
+let sheetOrigin
+function refreshSheet(){
+  const f=list[index], state=saved[f.id]||{}
+  const queued=f.url?state.later:state.wish
+  $('#queue').textContent=queued?'quitar de mi lista':f.url?'ver después':'guardar estreno'
+  $('#queue').setAttribute('aria-pressed',!!queued)
+  $('#like').setAttribute('aria-pressed',state.rating===1)
+  $('#dislike').setAttribute('aria-pressed',state.rating===-1)
+  const info=[f.url?'disponible ahora':'sin reproducción',queued?'guardada':'',state.rating===1?'te gusta':state.rating===-1?'no te gusta':'']
+  if($('#plot').scrollHeight>$('#plot').clientHeight)info.push('subí o bajá para leer')
+  $('#status').textContent=info.filter(Boolean).join('  ·  ')
+}
+function openSheet(){
+  const f=list[index]
+  sheetOrigin=section===7?'rail':$('#more')
+  sheet.hidden=false
+  $('#still').src=f.art || (f.id===208?'wing.jpg':f.id===34?'hero.jpg':'art/'+f.id+'.jpg')
+  $('#filmTitle').textContent=f.title
+  $('#meta').textContent=[f.year,f.director||f.minutes+' min',...f.genres.slice(0,2)].filter(Boolean).join(' · ')
+  $('#plot').textContent=f.plot
+  $('#plot').scrollTop=0
+  $('#watch').hidden=!f.url
+  $('#watch').textContent=saved[f.id]?.time?'continuar':'reproducir'
+  refreshSheet()
+  visible($('#choices'))[0].focus()
+}
+function closeSheet(){
+  sheet.hidden=true
+  const id=list[index].id
+  const position=selection().findIndex(f=>f.id===id)
+  if(position>=0)index=position
+  render(sheetOrigin)
+}
+function queue(){
+  const f=list[index], state=saved[f.id]||{}
+  update(f.url?{later:state.later?0:Date.now()}:{wish:!state.wish})
+  if(sheet.hidden)render($('#later'))
+  else refreshSheet()
+}
+$('#later').onclick=$('#queue').onclick=queue
+$('#more').onclick=openSheet
+$('#dismiss').onclick=closeSheet
+$('#watch').onclick=()=>{sheet.hidden=true;play()}
+for(const [selector,value] of [['#like',1],['#dislike',-1]]){
+  $(selector).onclick=()=>{
+    update({rating:saved[list[index].id]?.rating===value?0:value})
+    refreshSheet()
+  }
+}
 function clock(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
 function details(){
   const film=list[index]
@@ -76,8 +121,8 @@ function details(){
     $('article div').style.display='none'
     $('h1').textContent=film?film.title:'sin resultados'
     $('h2').textContent='sin reproducción · '+list.length+' fichas'
-    $('em').textContent=film?'ok para '+(saved[film.id]?.wish?'quitar':'guardar')+'   ·   página '+(1+Math.floor(index/15))+' de '+Math.ceil(list.length/15):'probá otro filtro'
-    $('p').textContent=film?'dirección · '+film.director:''
+    $('em').textContent=film?'ok para ver ficha'+'   ·   página '+(1+Math.floor(index/15))+' de '+Math.ceil(list.length/15):'probá otro filtro'
+    $('p').textContent=film?film.plot:''
     return
   }
   document.body.classList.toggle('alternate',!!film && film.id!==34 && film.id!==208)
@@ -87,8 +132,12 @@ function details(){
   $('small').textContent=film?[film.year,film.minutes+' min',film.short?'corto · blender studio':'',...film.genres].filter(Boolean).join('   ·   '):''
   $('h1').textContent=film?film.title:grid()?'sin resultados':active().textContent
   $('h1').style.fontSize=film && film.title.length>17?'4.2vw':''
-  $('p').textContent=!film?['','aquí aparecerán las películas que dejés a medias.','guardá una película desde inicio.','aquí aparecerán las películas que veás.'][section]||'ya exploraste todos los títulos disponibles.':
-    film.reason?film.reason:film.id===208?'un gato inventor intenta terminar su máquina voladora mientras su compañero le pone el taller de cabeza.':film.id===34?'en la sierra de oaxaca, tizoc conoce a maría. entre los dos nace un amor que desafía a sus familias.':''
+  $('p').textContent=film ? (film.reason?film.reason+' · ':'')+film.plot :
+    ({1:'aquí aparecerán las películas que dejés a medias.',2:'guardá una película desde inicio.',3:'aquí aparecerán las películas que veás.',8:'elegí ver después en la ficha de una película.'})[section]||'ya exploraste todos los títulos disponibles.'
+  if(film){
+    $('#later').textContent=saved[film.id]?.later?'en tu lista':'ver después'
+    $('#later').setAttribute('aria-pressed',!!saved[film.id]?.later)
+  }
   $('em').textContent=film?(grid()?[film.year,film.minutes+' min',film.short?'corto · blender studio':'',...film.genres].filter(Boolean).join('  ·  '):(index+1)+' / '+list.length):''
   $('h2').textContent=grid()?(list.length?'página '+(1+Math.floor(index/15))+' de '+Math.ceil(list.length/15)+'    ·    '+list.length+' títulos':'probá otro título o limpiá los filtros'):film?(section?active().textContent:'disponibles ahora'):''
   if(!film)return
@@ -124,12 +173,13 @@ function render(target){
     card.className='card'
     card.dataset.index=start+i
     if(section===7){
-      card.innerHTML='<strong></strong><small></small>'
-      card.firstChild.textContent=film.title
+      card.innerHTML='<img alt=""><strong></strong><small></small>'
+      card.firstChild.src=film.art
+      card.children[1].textContent=film.title
       card.lastChild.textContent=film.year+' · '+(saved[film.id]?.wish?'guardada':film.director)
       card.setAttribute('aria-pressed',!!saved[film.id]?.wish)
       card.onfocus=()=>{index=start+i;details()}
-      card.onclick=()=>{index=start+i;toggleWish()}
+      card.onclick=()=>{index=start+i;openSheet()}
       rail.appendChild(card)
       return
     }
@@ -207,6 +257,15 @@ document.onkeydown=e=>{
     if(!back && ![13,32,37,38,39,40,413,415,19,10252].includes(k))return
     e.preventDefault()
     if(!e.repeat || k===37 || k===39) playback.key(k)
+    return
+  }
+  if(!sheet.hidden){
+    if(back){e.preventDefault();closeSheet()}
+    else if(k===9 || (k>=37 && k<=40)){
+      e.preventDefault()
+      if(k===38 || k===40)$('#plot').scrollTop+=(k===38?-1:1)*$('#plot').clientHeight*.8
+      else move(visible($('#choices')),document.activeElement,k===37?-1:1)
+    }
     return
   }
   const el=document.activeElement, card=el.classList.contains('card')

@@ -7,7 +7,7 @@
 <title>sala</title>
 <link rel="stylesheet" href="style.css">
 <header><strong><img class="brand" src="icon.png" alt="">sala</strong>
-<nav><button>inicio</button><button data-tab="4">catálogo</button><button data-tab="5">buscar</button><button data-tab="1">seguir viendo</button><button data-tab="2">favoritas</button><button data-tab="3">historial</button><button data-tab="6">para ti</button><button data-tab="7">próximas</button></nav>
+<nav><button>inicio</button><button data-tab="4">catálogo</button><button data-tab="5">buscar</button><button data-tab="1">seguir viendo</button><button data-tab="8">ver después</button><button data-tab="2">favoritas</button><button data-tab="3">historial</button><button data-tab="6">para ti</button><button data-tab="7">próximas</button></nav>
 <button id="device" aria-label="información del equipo"><time></time> <span>info</span></button></header>
 <main>
 <div id="tools" hidden>
@@ -19,10 +19,16 @@
 <small></small>
 <h1></h1>
 <p></p>
-<div><button id="play"><b></b><span></span></button><button id="save"></button><button id="restart">desde el inicio</button><button id="remove">quitar del historial</button><button id="random">al azar</button></div>
+<div><button id="play"><b></b><span></span></button><button id="save"></button><button id="more">ficha</button><button id="later">ver después</button><button id="restart">desde el inicio</button><button id="remove">quitar del historial</button><button id="random">al azar</button></div>
 </article>
 <section><h2></h2><em></em><div id="rail"></div></section>
 </main>
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="filmTitle">
+<div class="panel">
+<img alt="" id="still">
+<div class="copy"><small id="meta"></small><h2 id="filmTitle"></h2><div id="plot"></div><div id="status"></div></div>
+<div id="choices"><button id="watch"></button><button id="queue"></button><button id="like">me gusta</button><button id="dislike">no me gusta</button><button id="dismiss">volver</button></div>
+</div></div>
 <aside hidden><video playsinline preload="metadata"></video><output><span></span><progress max="1"></progress></output></aside>
 <script src="catalog.js"></script>
 <script src="upcoming.js"></script>
