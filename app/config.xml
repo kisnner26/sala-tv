@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="https://kisnnerq.neocities.org/sala" version="1.0.0" viewmodes="maximized">
+  <tizen:application id="SalaCinema.Sala" package="SalaCinema" required_version="6.5"/>
+  <name>sala</name>
+  <content src="index.html"/>
+  <icon src="icon.png"/>
+  <access origin="https://archive.org" subdomains="true"/>
+  <tizen:privilege name="http://tizen.org/privilege/internet"/>
+  <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+  <tizen:profile name="tv-samsung"/>
+  <tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable" hwkey-event="enable"/>
+</widget>
