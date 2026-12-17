@@ -34,3 +34,35 @@ function streamURL(url) {
   return source.href
 }
 if(typeof module !== 'undefined') Object.assign(module.exports,{browse,streamURL})
+
+// El historial permanece en el televisor. Una visita breve no implica interés.
+function recommend(catalog, upcoming, saved, now=Date.now()) {
+  const weights=new Map()
+  for(const film of [...catalog,...upcoming]){
+    const state=saved[film.id]
+    if(!state) continue
+    const progress=state.date ? (state.time ? Math.min(1,state.time/(film.minutes*60)) : 1) : 0
+    const age=Math.max(0,now-(state.date||now))/86400000
+    const signal=(state.favorite?3:0)+(state.wish?1.5:0)+
+      (progress>=.1 ? 2*progress*Math.pow(.5,age/60) : 0)
+    for(const genre of film.genres){
+      weights.set(genre,(weights.get(genre)||0)+signal/film.genres.length)
+    }
+  }
+  const pool=catalog.filter(f=>!saved[f.id]?.date && !saved[f.id]?.favorite).map(f=>{
+    const best=f.genres.slice().sort((a,b)=>(weights.get(b)||0)-(weights.get(a)||0))[0]
+    const score=(weights.get(best)||0)
+    return {...f,score,best,reason:score?'por tu interés en '+best:'para descubrir'}
+  })
+  const picks=[], counts=new Map()
+  while(pool.length && picks.length<30){
+    const rank=f=>f.score/((counts.get(f.best)||0)+1)+
+      .35/((counts.get(f.best)||0)+1)+.001*(Number(f.year)||1900)
+    const pos=pool.reduce((i,f,j)=>rank(f)>rank(pool[i])?j:i,0)
+    const [pick]=pool.splice(pos,1)
+    counts.set(pick.best,(counts.get(pick.best)||0)+1)
+    picks.push(pick)
+  }
+  return picks
+}
+if(typeof module!=='undefined') module.exports.recommend=recommend

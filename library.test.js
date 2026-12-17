@@ -24,3 +24,12 @@ for(const f of catalog){
   assert.ok(fs.existsSync('app/art/'+f.id+'.jpg'))
   streamURL(f.url)
 }
+const {recommend}=require('./app/library')
+const sample=['acción','romance','terror','acción','romance'].map((g,i)=>({id:i,genres:[g],minutes:100,year:2020}))
+const wish=[{id:'x',genres:['terror']}]
+assert.equal(recommend(sample,wish,{x:{wish:true}})[0].id,2)
+assert.equal(recommend(sample,wish,{1:{favorite:true}})[0].id,4)
+assert.equal(recommend(sample,wish,{0:{date:100,time:0}},100)[0].id,3)
+assert.equal(recommend(sample,wish,{0:{date:100,time:12}},100)[0].reason,'para descubrir')
+assert.equal(recommend(sample,wish,{0:{date:100},1:{favorite:true}}).length,3)
+assert.equal(recommend([],[],{}).length,0)
