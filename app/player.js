@@ -1,6 +1,12 @@
 function createPlayer(save, onClose, adjacent) {
   const layer = document.querySelector('aside')
-  const video = layer.querySelector('video')
+  // El marco local nunca recibe HTML ni scripts de los proveedores.
+  const doc=layer.querySelector('iframe').contentDocument
+  const video=doc.createElement('video')
+  video.playsInline=true
+  video.preload='metadata'
+  video.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:contain'
+  doc.body.appendChild(video)
   const output = layer.querySelector('output')
   const bar = layer.querySelector('progress')
   let film, start, failed, watchdog, hide, warm, generation = 0
@@ -45,7 +51,7 @@ function createPlayer(save, onClose, adjacent) {
     if (!failed && cursor<0 && !video.paused && video.readyState>=2) hide=setTimeout(()=>output.hidden=true,3000)
   }
   function persist() {
-    if (film && video.currentTime>=5 && Number.isFinite(video.duration))
+    if (film && video.currentTime>=5 && plausibleDuration(film.minutes,video.duration))
       save(film.id,{time:resume(video.currentTime,video.duration),date:Date.now()})
   }
   function fail() {
@@ -66,6 +72,10 @@ function createPlayer(save, onClose, adjacent) {
     watchdog=setTimeout(fail,30000)
   }
   function seekStart() {
+    if(film && !plausibleDuration(film.minutes,video.duration)){
+      fail()
+      return false
+    }
     if (film && start && video.duration>start) {
       video.currentTime=start
       start=0
@@ -91,7 +101,7 @@ function createPlayer(save, onClose, adjacent) {
     try {
       const url=streamURL(backup?item.fallback:item.url)
       if(refresh || video.src!==url) video.src=url
-      else if(video.readyState) seekStart()
+      else if(video.readyState && seekStart()===false)return
       run()
     } catch { fail() }
   }

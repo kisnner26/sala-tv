@@ -22,10 +22,10 @@ section{bottom:5.5vh}
 h2{font-size:1.72vw;margin:0 0 1.4vw}
 .card{flex:none;position:relative;width:17vw;height:10.8vw;padding:0;margin-right:1.25vw;overflow:hidden;border-radius:1.15vw;text-align:left;transition:transform .18s}
 .card:focus{transform:scale(1.035)}
-img,.card span,video,aside{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;object-fit:cover}
+img,.card span,aside iframe,aside{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;object-fit:cover}
 .card span{display:flex;align-items:end;padding:1vw;background:linear-gradient(transparent 25%,#100c13ed);text-shadow:0 1px 5px black}
 aside{background:black}
-video{object-fit:contain}
+aside iframe{border:0;pointer-events:none}
 output{position:absolute;bottom:8%;left:10%;width:80%;padding:1.5vw;text-align:center}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 body.alternate:before{background:linear-gradient(0deg,#0c0b11,transparent 80%),linear-gradient(90deg,#100e13ed,#100e1333),var(--art) center/cover;filter:blur(.65vw);transform:scale(1.05)}
