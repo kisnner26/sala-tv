@@ -1,17 +1,48 @@
-function createPlayer(save, onClose) {
+function createPlayer(save, onClose, adjacent) {
   const layer = document.querySelector('aside')
   const video = layer.querySelector('video')
   const output = layer.querySelector('output')
   const bar = layer.querySelector('progress')
   let film, start, failed, watchdog, hide, warm, generation = 0
+  const strip=document.createElement('div')
+  strip.id='transport'
+  output.appendChild(strip)
+  let cursor=-1
+  const commands=[10232,412,13,417,10233,189,77,187,27]
+  const buttons=['anterior','−15 s','pausar','+15 s','siguiente','vol −','silencio','vol +','salir'].map((label,i)=>{
+    const b=document.createElement('button')
+    b.textContent=label
+    b.tabIndex=-1
+    b.onclick=()=>{cursor=-1;key(commands[i])}
+    strip.appendChild(b)
+    return b
+  })
+  function volume(delta){
+    if(window.tizen) {
+      try {
+        const audio=tizen.tvaudiocontrol
+        if(!delta)audio.setMute(!audio.isMute())
+        else if(delta>0)audio.setVolumeUp()
+        else audio.setVolumeDown()
+        return audio.isMute()?'sin sonido':'volumen '+audio.getVolume()
+      } catch {return 'usá el volumen del mando'}
+    }
+    video.muted=delta?false:!video.muted
+    video.volume=Math.min(1,Math.max(0,video.volume+delta*.05))
+    return video.muted?'sin sonido':'volumen '+Math.round(video.volume*100)+'%'
+  }
   function show(text) {
     clearTimeout(hide)
     output.hidden = false
+    buttons.forEach((b,i)=>b.classList.toggle('selected',cursor===i))
+    buttons[2].textContent=failed?'reintentar':video.paused?'continuar':'pausar'
+    if(failed)text='no se pudo cargar. ok para reintentar · atrás para volver'
+
     output.querySelector('span').textContent = text || film.title + '   ·   ' +
       clock(video.currentTime)+' / '+clock(video.duration||0)+'   ·   ok para '+
-      (video.paused?'continuar':'pausar')+'   ·   izquierda y derecha ±15 s'
+      (video.paused?'continuar':'pausar')+'   ·   abajo para controles'
     bar.hidden = !!text
-    if (!text && !video.paused) hide=setTimeout(()=>output.hidden=true,3000)
+    if (!failed && cursor<0 && !video.paused && video.readyState>=2) hide=setTimeout(()=>output.hidden=true,3000)
   }
   function persist() {
     if (film && video.currentTime>=5 && Number.isFinite(video.duration))
@@ -47,6 +78,7 @@ function createPlayer(save, onClose) {
   function open(item, seconds) {
     clearTimeout(warm)
     generation++
+    cursor=-1
     film=item
     start=seconds||0
     layer.hidden=false
@@ -73,7 +105,23 @@ function createPlayer(save, onClose) {
   }
   function key(k) {
     if([8,27,10009,413].includes(k)) return close()
+    if(k===40)cursor=cursor<0?2:cursor
+    if(k===38)cursor=-1
+    if(cursor>=0 && (k===37 || k===39)){
+      cursor=Math.min(buttons.length-1,Math.max(0,cursor+k-38))
+      return show()
+    }
+    if(k===13 && cursor>=0)k=commands[cursor]
+    if(k===27)return close()
+    if(k===10232 || k===10233){
+      persist()
+      const next=adjacent(k===10232?-1:1)
+      if(!next)return show('solo hay una película en esta lista')
+      return open(next.item,next.seconds)
+    }
+    if([77,187,189,107,109].includes(k))return show(volume(k===77?0:[187,107].includes(k)?1:-1))
     if(failed) {
+      show()
       if(k===13) open(film,video.currentTime||start)
       return
     }
@@ -81,9 +129,11 @@ function createPlayer(save, onClose) {
       if(k===19 || (!video.paused && k!==415)) video.pause()
       else run()
     }
+    if(k===412)k=37
+    if(k===417)k=39
     if((k===37 || k===39) && Number.isFinite(video.duration))
       video.currentTime=Math.max(0,Math.min(video.duration,video.currentTime+(k===37?-15:15)))
-    if(video.readyState) show()
+    show()
   }
   video.onloadedmetadata=seekStart
   video.onplaying=()=>{
@@ -100,7 +150,7 @@ function createPlayer(save, onClose) {
   video.ontimeupdate=()=>{
     if(!film) return
     bar.value=video.currentTime/video.duration||0
-    if(!output.hidden && !bar.hidden && video.paused) show()
+    if(!output.hidden && !bar.hidden && !failed)output.querySelector("span").textContent=film.title+"   ·   "+clock(video.currentTime)+" / "+clock(video.duration||0)+"   ·   abajo para controles"
   }
   video.onwaiting=waiting
   video.onerror=()=>{if(video.error) fail()}

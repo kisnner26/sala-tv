@@ -101,3 +101,6 @@ article h1{font-size:5.9vw}
 #choices [aria-pressed=true]{background:#ffca94;color:#1f1313}
 #choices #watch{background:#fff3dc;color:#1f1313}
 #choices button:focus{outline-offset:.33vw}
+#transport{display:flex;justify-content:center;gap:.45vw;margin-top:1vw}
+#transport button{font-size:1.1vw;padding:.7vw 1vw}
+#transport button.selected{background:#ffc76d;color:#18131a;outline:2px solid white}

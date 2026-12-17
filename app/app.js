@@ -242,6 +242,10 @@ const playback=createPlayer((id,data)=>update(data,id),()=>{
   const position=next.findIndex(f=>f.id===current)
   if(position>=0) index=position
   render(previous)
+},step=>{
+  if(list.length<2)return
+  index=(index+step+list.length)%list.length
+  return {item:list[index],seconds:saved[list[index].id]?.time}
 })
 function play(restart=false){
   if(!list[index]?.url)return
@@ -254,7 +258,7 @@ function move(row,el,delta){(row[row.indexOf(el)+delta]||el).focus()}
 document.onkeydown=e=>{
   const k=e.keyCode, back=[8,27,10009].includes(k)
   if(!player.hidden){
-    if(!back && ![13,32,37,38,39,40,413,415,19,10252].includes(k))return
+    if(!back && ![13,32,37,38,39,40,413,415,19,10252,412,417,10232,10233,77,187,189,107,109].includes(k))return
     e.preventDefault()
     if(!e.repeat || k===37 || k===39) playback.key(k)
     return
@@ -323,7 +327,7 @@ document.onkeydown=e=>{
   }else if(!grid() && k===38)active().focus()
   else render('rail')
 }
-if(window.tizen) for(const key of ['MediaPlayPause','MediaPlay','MediaPause','MediaStop']){
+if(window.tizen) for(const key of ['MediaPlayPause','MediaPlay','MediaPause','MediaStop','MediaTrackPrevious','MediaTrackNext','MediaRewind','MediaFastForward']){
   try{tizen.tvinputdevice.registerKey(key)}catch{}
 }
 function tick(){ $('time').textContent=new Date().toTimeString().slice(0,5) }
