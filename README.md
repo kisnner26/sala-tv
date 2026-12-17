@@ -4,7 +4,11 @@ cine en casa para samsung tizen. abrí [app/index.html](app/index.html) en chrom
 
 ![inicio de sala](sala.jpg)
 
-flechas para navegar, ok para reproducir o pausar, izquierda y derecha para saltar 15 segundos. atrás o esc vuelve al catálogo. las favoritas y el progreso quedan en el dispositivo.
+flechas para navegar, ok para reproducir o pausar, izquierda y derecha para saltar 15 segundos. atrás o esc vuelve al catálogo. abajo abre la barra de controles. elegí anterior, siguiente, volumen o silencio con las flechas y ok. arriba recupera los saltos rápidos. anterior y siguiente recorren la selección actual de forma circular. el volumen físico queda a cargo del televisor.
+
+![ficha de sala](ficha.jpg)
+
+en ficha podés leer la sinopsis, guardar para después y marcar me gusta o no me gusta. los datos quedan en el dispositivo. el icono de desarrollo está en app/icon.png y su diseño editable en design/sala.svg.
 
 ## instalación de desarrollo
 
@@ -30,7 +34,7 @@ pruebas de lógica con `node --test`.
 
 ![catálogo de sala](catalogo.jpg)
 
-112 películas y 4 cortos de blender studio con categorías asignadas manualmente. catálogo abre una página de 15 películas. subí a la fila de filtros para combinar género, duración y títulos sin empezar. ordená por nombre, año o duración. buscar ignora tildes. desde la última fila bajá a las acciones y otra vez para avanzar de página. para retroceder cruzá el primer título hacia la izquierda.
+128 videos con enlace directo, incluidos 15 cortos. de los 13 títulos de 2023 en adelante, casa de orates es el único largometraje. combiná el filtro de año con duración para separar cortos y largometrajes. las 12 incorporaciones independientes incluyen autor y licencia declarada en el catálogo. siete tienen una segunda codificación de respaldo en el mismo servidor. catálogo abre una página de 15 películas. subí a la fila de filtros para combinar género, duración y títulos sin empezar. ordená por nombre, año o duración. buscar ignora tildes. desde la última fila bajá a las acciones y otra vez para avanzar de página. para retroceder cruzá el primer título hacia la izquierda.
 
 el reproductor solo admite enlaces directos mp4 de archive.org. no integra anuncios, ventanas externas ni reproductores de terceros. al mantener la selección durante 800 ms se solicitan los metadatos del video. el tiempo de inicio depende del servidor, la red y la ubicación de los metadatos en el archivo. si falla la carga, ok vuelve a intentar. el contenido grabado en cada archivo puede variar.
 
@@ -40,14 +44,18 @@ para probar en chrome con playwright disponible, ejecutá `node tests/tv.cjs`. a
 
 ## para ti
 
-hasta 30 recomendaciones reproducibles. las favoritas, el porcentaje visto y las fichas guardadas con género conocido suman afinidad. el peso de una reproducción cae a la mitad cada 60 días. los primeros segundos cuentan como exploración si se vio menos del 10 %. la lista alterna géneros y excluye favoritas e historial. sin señales prioriza variedad y año. los datos de gustos se guardan localmente.
+hasta 30 recomendaciones reproducibles. las valoraciones positivas, ver después, las favoritas, el porcentaje visto y las fichas guardadas con género conocido suman afinidad. el peso de una reproducción cae a la mitad cada 60 días. los primeros segundos cuentan como exploración si se vio menos del 10 %. la lista alterna géneros y excluye favoritas e historial. las valoraciones negativas reducen la afinidad con el género. sin señales prioriza variedad y año. los datos de gustos se guardan localmente.
 
 ## próximas
 
 ![fichas de próximas](proximas.jpg)
 
-1.524 fichas independientes del reproductor. ok guarda o quita una ficha. buscá por título o dirección y filtrá por año o guardadas. los títulos están mayormente en inglés. solo una parte tiene género asignado. guardar una ficha no garantiza su llegada ni activa descargas.
+1.524 fichas independientes del reproductor. ok abre la ficha para guardarla o valorarla. buscá por título o dirección y filtrá por año o guardadas. los títulos están mayormente en inglés. solo una parte tiene género asignado. guardar una ficha no garantiza su llegada ni activa descargas.
 
 metadatos adaptados de las listas de wikipedia de [2024](https://en.wikipedia.org/wiki/List_of_American_films_of_2024), [2025](https://en.wikipedia.org/wiki/List_of_American_films_of_2025) y [2026](https://en.wikipedia.org/wiki/List_of_American_films_of_2026), bajo [cc by-sa 4.0](https://creativecommons.org/licenses/by-sa/4.0/). selección estática con títulos normalizados, traducciones parciales y deduplicación por año y título. puede incluir producciones anunciadas con fecha provisional.
 
 los cortos wing it!, coffee run, charge y spring son de [blender studio](https://studio.blender.org/films/). la portada de wing it! es un fotograma del corto.
+
+sinopsis e imágenes de próximas adaptadas en parte de [justwatch](https://www.justwatch.com/). hay 19 portadas de diseño propio. las coincidencias de título y traducciones automáticas pueden contener errores. revisá los derechos antes de distribuir la app.
+
+para la prueba de mando ejecutá `node tests/tv.cjs` con chrome, playwright y ffmpeg disponibles. genera un video temporal de prueba. con `LIVE=1` usa internet archive para probar la reproducción. con `TEST_TITLE='sin retirada'` podés cambiar el título de la prueba.
