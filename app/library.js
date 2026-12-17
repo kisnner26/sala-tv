@@ -1,4 +1,5 @@
 function selectFilms(films, saved, section) {
+  if (section === 8) return films.filter(f => saved[f.id]?.later).sort((a,b)=>saved[b.id].later-saved[a.id].later)
   if (section === 1) return films.filter(f => saved[f.id]?.time > 0)
     .sort((a,b) => saved[b.id].date - saved[a.id].date)
   if (section === 2) return films.filter(f => saved[f.id]?.favorite)
@@ -43,13 +44,13 @@ function recommend(catalog, upcoming, saved, now=Date.now()) {
     if(!state) continue
     const progress=state.date ? (state.time ? Math.min(1,state.time/(film.minutes*60)) : 1) : 0
     const age=Math.max(0,now-(state.date||now))/86400000
-    const signal=(state.favorite?3:0)+(state.wish?1.5:0)+
+    const signal=state.rating===-1 ? -2 : (state.rating===1?4:0)+(state.later?1:0)+(state.favorite?3:0)+(state.wish?1.5:0)+
       (progress>=.1 ? 2*progress*Math.pow(.5,age/60) : 0)
     for(const genre of film.genres){
       weights.set(genre,(weights.get(genre)||0)+signal/film.genres.length)
     }
   }
-  const pool=catalog.filter(f=>!saved[f.id]?.date && !saved[f.id]?.favorite).map(f=>{
+  const pool=catalog.filter(f=>!saved[f.id]?.rating && !saved[f.id]?.date && !saved[f.id]?.favorite).map(f=>{
     const best=f.genres.slice().sort((a,b)=>(weights.get(b)||0)-(weights.get(a)||0))[0]
     const score=(weights.get(best)||0)
     return {...f,score,best,reason:score?'por tu interés en '+best:'para descubrir'}
