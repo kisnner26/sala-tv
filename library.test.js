@@ -43,3 +43,8 @@ assert.equal(recommend(sample,[],{1:{rating:1}})[0].id,4)
 assert.ok(!recommend(sample,[],{1:{rating:-1}}).some(f=>f.id===1))
 assert.equal(recommend(sample,[],{1:{rating:-1}}).at(-1).id,4)
 assert.ok(catalog.every(f=>f.plot.length>40))
+for(const f of future){
+  assert.ok(f.plot.trim().length>25,f.title)
+  assert.match(f.art,/^stills\/[a-z0-9-]+\.jpg$/)
+  assert.ok(fs.statSync('app/'+f.art).size>1000)
+}
