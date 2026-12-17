@@ -30,10 +30,24 @@ pruebas de lógica con `node --test`.
 
 ![catálogo de sala](catalogo.jpg)
 
-112 títulos con categorías asignadas manualmente. catálogo abre una página de 15 películas. subí a la fila de filtros para combinar género, duración y títulos sin empezar. ordená por nombre, año o duración. buscar ignora tildes. desde la última fila bajá a las acciones y otra vez para avanzar de página. para retroceder cruzá el primer título hacia la izquierda.
+112 películas y 4 cortos de blender studio con categorías asignadas manualmente. catálogo abre una página de 15 películas. subí a la fila de filtros para combinar género, duración y títulos sin empezar. ordená por nombre, año o duración. buscar ignora tildes. desde la última fila bajá a las acciones y otra vez para avanzar de página. para retroceder cruzá el primer título hacia la izquierda.
 
 el reproductor solo admite enlaces directos mp4 de archive.org. no integra anuncios, ventanas externas ni reproductores de terceros. al mantener la selección durante 800 ms se solicitan los metadatos del video. el tiempo de inicio depende del servidor, la red y la ubicación de los metadatos en el archivo. si falla la carga, ok vuelve a intentar. el contenido grabado en cada archivo puede variar.
 
 el botón info junto al reloj intenta leer el modelo y la versión de tizen en el televisor. no transmite esos datos. antes de dar la instalación por validada, probá ok, pausa, avance, volver, reanudar después de cerrar la app y recuperar la reproducción después de una desconexión.
 
 para probar en chrome con playwright disponible, ejecutá `node tests/tv.cjs`. agregá `LIVE=1` para probar la recuperación y reanudación con internet. `CAPTURE=1` actualiza las dos capturas.
+
+## para ti
+
+hasta 30 recomendaciones reproducibles. las favoritas, el porcentaje visto y las fichas guardadas con género conocido suman afinidad. el peso de una reproducción cae a la mitad cada 60 días. los primeros segundos cuentan como exploración si se vio menos del 10 %. la lista alterna géneros y excluye favoritas e historial. sin señales prioriza variedad y año. los datos de gustos se guardan localmente.
+
+## próximas
+
+![fichas de próximas](proximas.jpg)
+
+1.524 fichas independientes del reproductor. ok guarda o quita una ficha. buscá por título o dirección y filtrá por año o guardadas. los títulos están mayormente en inglés. solo una parte tiene género asignado. guardar una ficha no garantiza su llegada ni activa descargas.
+
+metadatos adaptados de las listas de wikipedia de [2024](https://en.wikipedia.org/wiki/List_of_American_films_of_2024), [2025](https://en.wikipedia.org/wiki/List_of_American_films_of_2025) y [2026](https://en.wikipedia.org/wiki/List_of_American_films_of_2026), bajo [cc by-sa 4.0](https://creativecommons.org/licenses/by-sa/4.0/). selección estática con títulos normalizados, traducciones parciales y deduplicación por año y título. puede incluir producciones anunciadas con fecha provisional.
+
+los cortos wing it!, coffee run, charge y spring son de [blender studio](https://studio.blender.org/films/). la portada de wing it! es un fotograma del corto.
