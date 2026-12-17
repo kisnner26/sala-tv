@@ -5,3 +5,14 @@ const saved = {1:{time:20,date:1,favorite:true},3:{time:10,date:2}}
 assert.deepEqual(selectFilms(films,saved,1),[films[2],films[0]])
 assert.deepEqual(selectFilms(films,saved,2),[films[0]])
 assert.deepEqual([2,15.9,99].map(t=>resume(t,100)),[0,15,0])
+const {browse,streamURL} = require('./app/library')
+const items = [
+  {id:1,title:'árbol',genres:['drama'],minutes:90,year:2000},
+  {id:2,title:'luz',genres:['drama','acción'],minutes:92,year:1990}
+]
+assert.deepEqual(browse(items,saved,0,{query:'ARBOL',duration:1}),[items[0]])
+assert.deepEqual(browse(items,saved,0,{genre:'acción',unseen:true}),[items[1]])
+assert.deepEqual(browse(items,saved,3),[items[0]])
+assert.deepEqual(browse(items,saved,0,{order:2}),items)
+for(const url of ['https://archive.org.evil/download/a/b.mp4','https://archive.org/embed/a','http://archive.org/download/a/b.mp4','javascript:alert(1)'])
+  assert.throws(()=>streamURL(url))
