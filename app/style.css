@@ -4,7 +4,6 @@ body:before{content:'';position:fixed;top:0;bottom:0;left:0;right:0;z-index:-1;b
 header,nav,article div,button,#rail,strong{display:flex;align-items:center}
 header{margin:4.7vh 5vw;justify-content:space-between}
 strong{font:bold 3.1vw Arial;letter-spacing:-.19vw}
-i{display:inline-block;width:2vw;height:2vw;transform:skew(-19deg);border-left:.53vw solid;border-right:.53vw solid;color:#ffba79;margin-right:.85vw}
 time{font-variant-numeric:tabular-nums}
 nav,button,.card,output{background:rgba(34,26,34,.66);border:1px solid #fff4;border-radius:5vw;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
 nav{padding:.32vw}
@@ -73,3 +72,4 @@ body.future:before{background:radial-gradient(ellipse at top right,#684333,#1815
 .future .card[aria-pressed=true]{color:#ffcf9e;background:#ffb87926;border-color:#ffb879}
 .future article h1{max-width:60vw}
 .future article p{display:block;font-size:1.24vw;margin:0;text-align:right;max-width:30vw}
+.brand{position:static;width:3.65vw;height:3.65vw;margin-right:.45vw;border-radius:25%}
