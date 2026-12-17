@@ -1,7 +1,7 @@
 const films = [
   {
     "id": 208,
-    "title": "wing it! - blender open movie (2023)",
+    "title": "wing it!",
     "year": 2023,
     "minutes": 4,
     "genres": [

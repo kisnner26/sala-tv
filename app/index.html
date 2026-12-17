@@ -7,12 +7,12 @@
 <title>sala</title>
 <link rel="stylesheet" href="style.css">
 <header><strong><i></i>sala</strong>
-<nav><button>inicio</button><button data-tab="4">catálogo</button><button data-tab="5">buscar</button><button data-tab="1">seguir viendo</button><button data-tab="2">favoritas</button><button data-tab="3">historial</button></nav>
+<nav><button>inicio</button><button data-tab="4">catálogo</button><button data-tab="5">buscar</button><button data-tab="1">seguir viendo</button><button data-tab="2">favoritas</button><button data-tab="3">historial</button><button data-tab="6">para ti</button><button data-tab="7">próximas</button></nav>
 <button id="device" aria-label="información del equipo"><time></time> <span>info</span></button></header>
 <main>
 <div id="tools" hidden>
 <input id="search" type="search" maxlength="45" aria-label="buscar película" placeholder="buscar por título">
-<button id="genre">género</button><button id="length">duración</button><button id="order">orden</button><button id="unseen">sin ver</button><button id="reset">limpiar</button>
+<button id="wishlist" hidden>guardadas</button><button id="year" hidden>todos los años</button><button id="genre">género</button><button id="length">duración</button><button id="order">orden</button><button id="unseen">sin ver</button><button id="reset">limpiar</button>
 </div>
 <div id="menu" role="dialog" aria-label="filtros" hidden></div>
 <article>
@@ -25,6 +25,7 @@
 </main>
 <aside hidden><video playsinline preload="metadata"></video><output><span></span><progress max="1"></progress></output></aside>
 <script src="catalog.js"></script>
+<script src="upcoming.js"></script>
 <script src="library.js"></script>
 <script src="player.js"></script>
 <script src="app.js"></script>

@@ -19,7 +19,7 @@ device.onclick=()=>{
     'plataforma · '+readDevice(()=>webapis.productinfo.getModelCode()),
     'tizen · '+readDevice(()=>tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version'))
   ]:['vista previa en navegador']
-  lines.push('sala 1.1 · '+films.length+' películas', 'ok reproduce o pausa · atrás vuelve', 'izquierda y derecha saltan 15 segundos')
+  lines.push('sala 1.2 · '+films.length+' películas', 'ok reproduce o pausa · atrás vuelve', 'izquierda y derecha saltan 15 segundos')
   panel.textContent=lines.join('\n')
   const close=document.createElement('button')
   close.textContent='volver'
@@ -45,23 +45,52 @@ function update(data,id=list[index].id) {
   saved[id]=Object.assign({},saved[id],data)
   try {localStorage.sala=JSON.stringify(saved)} catch {}
 }
-const grid=()=>section>=4
+const grid=()=>[4,5,7].includes(section)
+function selection(){
+  if(section===6)return recommend(films,upcoming,saved)
+  if(section!==7)return browse(films,saved,section,grid()?filters:{})
+  const term=normalizeTitle((filters.query||'').trim())
+  return upcoming.filter(f=>
+    (!filters.wish || saved[f.id]?.wish) &&
+    (!filters.year || filters.year===f.year) &&
+    normalizeTitle([f.title,f.alias,f.director].join(' ')).includes(term))
+}
+function toggleWish(){
+  const film=list[index]
+  update({wish:!saved[film.id]?.wish})
+  render('rail')
+}
+$('#wishlist').onclick=()=>{filters.wish=!filters.wish;apply($('#wishlist'))}
+$('#year').onclick=()=>{
+  const years=[0,2026,2025,2024]
+  filters.year=years[(years.indexOf(filters.year||0)+1)%years.length]
+  apply($('#year'))
+}
 const tabFor=tab=>Number(tab.dataset.tab||0)
 const active=()=>tabs.find(tab=>tabFor(tab)===section)
 function clock(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
 function details(){
   const film=list[index]
-  playback.prepare(film)
-  document.body.classList.toggle('alternate',!!film && film.id!==34)
+  playback.prepare(film?.url?film:null)
+  if(section===7){
+    $('article div').style.display='none'
+    $('h1').textContent=film?film.title:'sin resultados'
+    $('h2').textContent='sin reproducción · '+list.length+' fichas'
+    $('em').textContent=film?'ok para '+(saved[film.id]?.wish?'quitar':'guardar')+'   ·   página '+(1+Math.floor(index/15))+' de '+Math.ceil(list.length/15):'probá otro filtro'
+    $('p').textContent=film?'dirección · '+film.director:''
+    return
+  }
+  document.body.classList.toggle('alternate',!!film && film.id!==34 && film.id!==208)
+  document.body.classList.toggle('wing',film?.id===208)
   if(film) document.body.style.setProperty('--art','url(art/'+film.id+'.jpg)')
   $('article div').style.display=film?'flex':'none'
-  $('small').textContent=film?[film.year,film.minutes+' min',...film.genres].filter(Boolean).join('   ·   '):''
+  $('small').textContent=film?[film.year,film.minutes+' min',film.short?'corto · blender studio':'',...film.genres].filter(Boolean).join('   ·   '):''
   $('h1').textContent=film?film.title:grid()?'sin resultados':active().textContent
   $('h1').style.fontSize=film && film.title.length>17?'4.2vw':''
-  $('p').textContent=!film?['','aquí aparecerán las películas que dejés a medias.','guardá una película desde inicio.','aquí aparecerán las películas que veás.'][section]||'':
-    film.id===34?'en la sierra de oaxaca, tizoc conoce a maría. entre los dos nace un amor que desafía a sus familias.':''
-  $('em').textContent=film?(grid()?[film.year,film.minutes+' min',...film.genres].filter(Boolean).join('  ·  '):(index+1)+' / '+list.length):''
-  $('h2').textContent=grid()?(list.length?'página '+(1+Math.floor(index/15))+' de '+Math.ceil(list.length/15)+'    ·    '+list.length+' títulos':'probá otro título o limpiá los filtros'):film?(section?active().textContent:'cine en español'):''
+  $('p').textContent=!film?['','aquí aparecerán las películas que dejés a medias.','guardá una película desde inicio.','aquí aparecerán las películas que veás.'][section]||'ya exploraste todos los títulos disponibles.':
+    film.reason?film.reason:film.id===208?'un gato inventor intenta terminar su máquina voladora mientras su compañero le pone el taller de cabeza.':film.id===34?'en la sierra de oaxaca, tizoc conoce a maría. entre los dos nace un amor que desafía a sus familias.':''
+  $('em').textContent=film?(grid()?[film.year,film.minutes+' min',film.short?'corto · blender studio':'',...film.genres].filter(Boolean).join('  ·  '):(index+1)+' / '+list.length):''
+  $('h2').textContent=grid()?(list.length?'página '+(1+Math.floor(index/15))+' de '+Math.ceil(list.length/15)+'    ·    '+list.length+' títulos':'probá otro título o limpiá los filtros'):film?(section?active().textContent:'disponibles ahora'):''
   if(!film)return
   const state=saved[film.id]||{}
   $('#play span').textContent=state.time?'continuar '+clock(state.time):'reproducir'
@@ -72,11 +101,17 @@ function details(){
   for(const card of rail.children)card.classList.toggle('current',+card.dataset.index===index)
 }
 function render(target){
-  list=browse(films,saved,section,grid()?filters:{})
+  list=selection()
   index=Math.max(0,Math.min(index,list.length-1))
   document.body.classList.toggle('grid',grid())
   tools.hidden=!grid()
-  search.hidden=section!==5
+  document.body.classList.toggle('future',section===7)
+  search.hidden=section!==5 && section!==7
+  search.placeholder=section===7?'título o dirección':'buscar por título'
+  for(const name of ['genre','order','length','unseen']) $('#'+name).hidden=section===7
+  $('#wishlist').hidden=$('#year').hidden=section!==7
+  $('#wishlist').setAttribute('aria-pressed',!!filters.wish)
+  $('#year').textContent=filters.year||'todos los años'
   tabs.forEach(tab=>tab.setAttribute('aria-current',tab===active()))
   $('#genre').textContent=filters.genre||options.genre[0]
   $('#length').textContent=options.length[filters.duration||0]
@@ -88,6 +123,16 @@ function render(target){
     const card=document.createElement('button')
     card.className='card'
     card.dataset.index=start+i
+    if(section===7){
+      card.innerHTML='<strong></strong><small></small>'
+      card.firstChild.textContent=film.title
+      card.lastChild.textContent=film.year+' · '+(saved[film.id]?.wish?'guardada':film.director)
+      card.setAttribute('aria-pressed',!!saved[film.id]?.wish)
+      card.onfocus=()=>{index=start+i;details()}
+      card.onclick=()=>{index=start+i;toggleWish()}
+      rail.appendChild(card)
+      return
+    }
     card.innerHTML='<img alt=""><span></span><u></u>'
     card.firstChild.src='art/'+film.id+'.jpg'
     card.children[1].textContent=film.title
@@ -99,7 +144,7 @@ function render(target){
   details()
   if(target==='rail')target=rail.children[index-start]
   if(!list.length && !tools.contains(target)) target=grid()?$('#reset'):active()
-  if(!target || target.hidden) target=$('#play')
+  if(!target || target.hidden) target=section===7?search:$('#play')
   target.focus()
 }
 tabs.forEach(tab=>tab.onclick=()=>{
@@ -143,12 +188,13 @@ $('#random').onclick=()=>{
 }
 const playback=createPlayer((id,data)=>update(data,id),()=>{
   const current=list[index].id
-  const next=browse(films,saved,section,grid()?filters:{})
+  const next=selection()
   const position=next.findIndex(f=>f.id===current)
   if(position>=0) index=position
   render(previous)
 })
 function play(restart=false){
+  if(!list[index]?.url)return
   previous=document.activeElement.classList.contains('card')?'rail':$('#play')
   playback.open(list[index],restart?0:saved[list[index].id]?.time)
 }
@@ -202,6 +248,11 @@ document.onkeydown=e=>{
     else if(k===38)active().focus()
     else if(list.length)render('rail')
   }else if(card){
+    if(section===7 && !horizontal){
+      if(k===38 && index<5)return search.focus()
+      index+=k===38?-5:5
+      return render('rail')
+    }
     if(horizontal){index+=delta;render('rail')}
     else if(!grid() || (k===40 && (index%15>=10 || index+5>=list.length)))$('#play').focus()
     else if(k===38 && index%15<5)visible(tools)[0].focus()
