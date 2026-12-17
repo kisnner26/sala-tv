@@ -55,3 +55,8 @@ for(const duration of [3,4]){
   const results=browse(catalog,{},4,{recent:true,duration})
   assert.ok(results.length && results.every(f=>!!f.short===(duration===4)))
 }
+const {plausibleDuration}=require('./app/library')
+assert.equal(plausibleDuration(100,13.068005),false)
+assert.equal(plausibleDuration(100,Infinity),false)
+assert.equal(plausibleDuration(100,5950),true)
+assert.equal(plausibleDuration(1,34),true)

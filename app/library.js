@@ -68,3 +68,9 @@ function recommend(catalog, upcoming, saved, now=Date.now()) {
   return picks
 }
 if(typeof module!=='undefined') module.exports.recommend=recommend
+
+function plausibleDuration(minutes,seconds){
+  return Number.isFinite(seconds) && seconds>0 &&
+    seconds>=Math.max(minutes*30,minutes*60-Math.max(35,minutes*12))
+}
+if(typeof module!=='undefined')module.exports.plausibleDuration=plausibleDuration
