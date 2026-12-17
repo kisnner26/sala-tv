@@ -42,7 +42,7 @@ const {pathToFileURL}=require('node:url')
   assert.ok((await p.locator('p').textContent()).includes('por tu interés'))
   await keys('Escape')
   await p.locator('[data-tab="5"]').click()
-  await p.keyboard.type('wing it')
+  await p.keyboard.type(process.env.TEST_TITLE||'wing it')
   await p.locator('#save').click()
   await p.locator('[data-tab="4"]').click()
   assert.equal(await count(),15)
@@ -60,7 +60,21 @@ const {pathToFileURL}=require('node:url')
   await keys('Enter')
   await p.getByText(/ok para reintentar/).waitFor({timeout:6000})
   await p.unroute('https://archive.org/**')
-  if(process.env.LIVE){
+  if(!process.env.LIVE){
+    const fs=require('node:fs')
+    const file=require('node:path').join(require('node:os').tmpdir(),'sala-'+process.pid+'.mp4')
+    require('node:child_process').execFileSync('ffmpeg',[
+      '-loglevel','error','-f','lavfi','-i','color=black:s=160x90:r=5:d=60',
+      '-c:v','libx264','-movflags','faststart','-g','5',file])
+    const body=fs.readFileSync(file)
+    fs.unlinkSync(file)
+    await p.route('https://archive.org/**',route=>{
+      const offset=Number(route.request().headers().range?.match(/bytes=(\d+)/)?.[1]||0)
+      return route.fulfill({status:206,contentType:'video/mp4',body:body.subarray(offset),
+        headers:{'Accept-Ranges':'bytes','Content-Range':'bytes '+offset+'-'+(body.length-1)+'/'+body.length}})
+    })
+  }
+  {
     await keys('Enter')
     await p.waitForFunction(()=>document.querySelector('video').currentTime>5,null,{timeout:60000})
     await keys('Enter')
