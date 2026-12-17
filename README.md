@@ -27,3 +27,13 @@ tizen package -t wgt -s PERFIL -- app/.buildResult
 selección fija de [internet archive](https://archive.org/details/feature_films). las miniaturas y el fotograma de tizoc proceden de los archivos correspondientes. cada enlace en app/catalog.js identifica la fuente. la disponibilidad, los derechos y el idioma dependen de cada publicación. verificá los permisos antes de redistribuir. los videos se transmiten directamente desde internet.
 
 pruebas de lógica con `node --test`.
+
+![catálogo de sala](catalogo.jpg)
+
+112 títulos con categorías asignadas manualmente. catálogo abre una página de 15 películas. subí a la fila de filtros para combinar género, duración y títulos sin empezar. ordená por nombre, año o duración. buscar ignora tildes. desde la última fila bajá a las acciones y otra vez para avanzar de página. para retroceder cruzá el primer título hacia la izquierda.
+
+el reproductor solo admite enlaces directos mp4 de archive.org. no integra anuncios, ventanas externas ni reproductores de terceros. al mantener la selección durante 800 ms se solicitan los metadatos del video. el tiempo de inicio depende del servidor, la red y la ubicación de los metadatos en el archivo. si falla la carga, ok vuelve a intentar. el contenido grabado en cada archivo puede variar.
+
+el botón info junto al reloj intenta leer el modelo y la versión de tizen en el televisor. no transmite esos datos. antes de dar la instalación por validada, probá ok, pausa, avance, volver, reanudar después de cerrar la app y recuperar la reproducción después de una desconexión.
+
+para probar en chrome con playwright disponible, ejecutá `node tests/tv.cjs`. agregá `LIVE=1` para probar la recuperación y reanudación con internet. `CAPTURE=1` actualiza las dos capturas.
