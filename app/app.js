@@ -1,86 +1,184 @@
 const $ = s => document.querySelector(s)
 const tabs = Array.from(document.querySelectorAll('nav button'))
-const video = $('video'), player = $('aside'), rail = $('#rail')
-let saved = {}, section = 0, index = 0, list = films, timer, previous
-try { saved = JSON.parse(localStorage.sala || '{}') } catch {}
+const player = $('aside'), rail = $('#rail'), menu = $('#menu')
+const search = $('#search'), tools = $('#tools')
+const visible = parent => Array.from(parent.children).filter(el=>!el.hidden)
+const actions = ()=>visible($('article div'))
+const genres = [...new Set(films.flatMap(f=>f.genres))].sort()
+const options = {
+  genre:['todos los géneros',...genres],
+  length:['duración','hasta 90 min','más de 90 min'],
+  order:['orden original','título a–z','más recientes','más cortas']
+}
+let section=0, index=0, list=films, saved={}, filters={}, previous, opener
+try { saved=JSON.parse(localStorage.sala||'{}')||{} } catch {}
 function update(data,id=list[index].id) {
-  saved[id] = Object.assign({}, saved[id], data)
-  try { localStorage.sala = JSON.stringify(saved) } catch {}
+  saved[id]=Object.assign({},saved[id],data)
+  try {localStorage.sala=JSON.stringify(saved)} catch {}
 }
-function details() {
-  const film = list[index]
+const grid=()=>section>=4
+const tabFor=tab=>Number(tab.dataset.tab||0)
+const active=()=>tabs.find(tab=>tabFor(tab)===section)
+function clock(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
+function details(){
+  const film=list[index]
   playback.prepare(film)
-  document.body.classList.toggle("alternate", !!film && film.id!==34)
-  if(film) document.body.style.setProperty("--art","url(art/"+film.id+".jpg)")
-  $('article div').style.display = film ? 'flex' : 'none'
-  $('small').textContent = film ? [film.year, film.minutes+' min','internet archive'].filter(Boolean).join('   ·   ') : ''
-  $('h1').textContent = film ? film.title : tabs[section].textContent
-  $('h1').style.fontSize = film && film.title.length > 17 ? '4.2vw' : ''
-  $('p').textContent = !film ? (section===1 ? 'aquí aparecerán las películas que dejés a medias.' : 'guardá una película desde inicio.') :
-    film.id===34 ? 'en la sierra de oaxaca, tizoc conoce a maría. entre los dos nace un amor que desafía a sus familias.' : ''
-  if (!film) return
-  const state = saved[film.id] || {}
-  $('#play span').textContent = state.time ? 'continuar desde '+clock(state.time) : 'reproducir'
-  $('#save').textContent = state.favorite ? 'quitar de favoritas' : '+ favoritas'
-  $('h2').textContent = (section ? tabs[section].textContent : 'cine en español')+'  ·  '+(index+1)+' / '+list.length
+  document.body.classList.toggle('alternate',!!film && film.id!==34)
+  if(film) document.body.style.setProperty('--art','url(art/'+film.id+'.jpg)')
+  $('article div').style.display=film?'flex':'none'
+  $('small').textContent=film?[film.year,film.minutes+' min',...film.genres].filter(Boolean).join('   ·   '):''
+  $('h1').textContent=film?film.title:grid()?'sin resultados':active().textContent
+  $('h1').style.fontSize=film && film.title.length>17?'4.2vw':''
+  $('p').textContent=!film?['','aquí aparecerán las películas que dejés a medias.','guardá una película desde inicio.','aquí aparecerán las películas que veás.'][section]||'':
+    film.id===34?'en la sierra de oaxaca, tizoc conoce a maría. entre los dos nace un amor que desafía a sus familias.':''
+  $('em').textContent=film?(grid()?[film.year,film.minutes+' min',...film.genres].filter(Boolean).join('  ·  '):(index+1)+' / '+list.length):''
+  $('h2').textContent=grid()?(list.length?'página '+(1+Math.floor(index/15))+' de '+Math.ceil(list.length/15)+'    ·    '+list.length+' títulos':'probá otro título o limpiá los filtros'):film?(section?active().textContent:'cine en español'):''
+  if(!film)return
+  const state=saved[film.id]||{}
+  $('#play span').textContent=state.time?'continuar '+clock(state.time):'reproducir'
+  $('#save').textContent=state.favorite?'quitar de favoritas':'+ favoritas'
+  $('#restart').hidden=!state.time
+  $('#remove').hidden=section!==3 && section!==1
+  $('#random').hidden=list.length<2 || (section!==0 && !grid())
+  for(const card of rail.children)card.classList.toggle('current',+card.dataset.index===index)
 }
-function render(target) {
-  list = selectFilms(films,saved,section)
-  index = Math.max(0,Math.min(index,list.length-1))
-  tabs.forEach((tab,i)=>tab.setAttribute('aria-current',i===section))
-  rail.textContent = $('h2').textContent = ''
-  const start = Math.max(0,Math.min(index-2,list.length-5))
-  list.slice(start,start+5).forEach((f,i)=>{
-    const card = document.createElement('button')
-    card.className = 'card'
-    card.innerHTML = '<img alt=""><span></span>'
-    card.firstChild.src = 'art/'+f.id+'.jpg'
-    card.lastChild.textContent = f.title
-    card.onfocus = () => { index=start+i; details() }
-    card.onclick = () => { index=start+i; details(); play() }
+function render(target){
+  list=browse(films,saved,section,grid()?filters:{})
+  index=Math.max(0,Math.min(index,list.length-1))
+  document.body.classList.toggle('grid',grid())
+  tools.hidden=!grid()
+  search.hidden=section!==5
+  tabs.forEach(tab=>tab.setAttribute('aria-current',tab===active()))
+  $('#genre').textContent=filters.genre||options.genre[0]
+  $('#length').textContent=options.length[filters.duration||0]
+  $('#order').textContent=options.order[filters.order||0]
+  $('#unseen').setAttribute('aria-pressed',!!filters.unseen)
+  rail.textContent=''
+  const start=grid()?15*Math.floor(index/15):Math.max(0,Math.min(index-2,list.length-5))
+  list.slice(start,start+(grid()?15:5)).forEach((film,i)=>{
+    const card=document.createElement('button')
+    card.className='card'
+    card.dataset.index=start+i
+    card.innerHTML='<img alt=""><span></span><u></u>'
+    card.firstChild.src='art/'+film.id+'.jpg'
+    card.children[1].textContent=film.title
+    card.lastChild.style.width=Math.min(100,(saved[film.id]?.time||0)/(film.minutes*.6))+'%'
+    card.onfocus=()=>{index=start+i;details()}
+    card.onclick=()=>{index=start+i;details();play()}
     rail.appendChild(card)
   })
   details()
-  if (!list.length) tabs[section].focus()
-  else (target==='rail' ? rail.children[index-start] : target).focus()
+  if(target==='rail')target=rail.children[index-start]
+  if(!list.length && !tools.contains(target)) target=grid()?$('#reset'):active()
+  if(!target || target.hidden) target=$('#play')
+  target.focus()
 }
-tabs.forEach((tab,i)=>tab.onclick=()=>{ section=i; index=0; render($('#play')) })
+tabs.forEach(tab=>tab.onclick=()=>{
+  section=tabFor(tab)
+  filters={}
+  search.value=''
+  index=0
+  render(section===5?search:grid()?'rail':$('#play'))
+})
+function apply(target){index=0;render(target)}
+search.oninput=()=>{filters.query=search.value;apply(search)}
+$('#reset').onclick=()=>{filters={};search.value='';apply($('#reset'))}
+$('#unseen').onclick=()=>{filters.unseen=!filters.unseen;apply($('#unseen'))}
+for(const key of Object.keys(options)){
+  const control=$('#'+key)
+  control.onclick=()=>{
+    opener=control
+    menu.textContent=''
+    menu.hidden=false
+    options[key].forEach((label,i)=>{
+      const button=document.createElement('button')
+      button.textContent=label
+      button.onclick=()=>{
+        filters[key==='length'?'duration':key]=key==='genre'?genres[i-1]:i
+        menu.hidden=true
+        apply(control)
+      }
+      menu.appendChild(button)
+      if(label===control.textContent)button.focus()
+    })
+  }
+}
 $('#save').onclick=()=>{
   update({favorite:!saved[list[index].id]?.favorite})
   render($('#save'))
 }
-function clock(s) {
-  return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
+$('#remove').onclick=()=>{update({date:0,time:0});render($('#play'))}
+$('#random').onclick=()=>{
+  index=(index+1+Math.floor(Math.random()*(list.length-1)))%list.length
+  render(grid()?'rail':$('#play'))
 }
-const playback=createPlayer((id,data)=>update(data,id),()=>render(previous))
-function play() {
-  previous=document.activeElement.className==='card'?'rail':$('#play')
-  playback.open(list[index],saved[list[index].id]?.time)
+const playback=createPlayer((id,data)=>update(data,id),()=>{
+  const current=list[index].id
+  const next=browse(films,saved,section,grid()?filters:{})
+  const position=next.findIndex(f=>f.id===current)
+  if(position>=0) index=position
+  render(previous)
+})
+function play(restart=false){
+  previous=document.activeElement.classList.contains('card')?'rail':$('#play')
+  playback.open(list[index],restart?0:saved[list[index].id]?.time)
 }
-$('#play').onclick=play
+$('#play').onclick=()=>play()
+$('#restart').onclick=()=>play(true)
+function move(row,el,delta){(row[row.indexOf(el)+delta]||el).focus()}
 document.onkeydown=e=>{
   const k=e.keyCode, back=[8,27,10009].includes(k)
   if(!player.hidden){
+    if(!back && ![13,32,37,38,39,40,413,415,19,10252].includes(k))return
     e.preventDefault()
     if(!e.repeat || k===37 || k===39) playback.key(k)
     return
   }
-  const el=document.activeElement, tab=tabs.indexOf(el), card=el.className==='card'
+  const el=document.activeElement, card=el.classList.contains('card')
+  if(!menu.hidden){
+    if(back){e.preventDefault();menu.hidden=true;opener.focus()}
+    if(k>=37 && k<=40){
+      e.preventDefault()
+      move(visible(menu),el,[-1,-3,1,3][k-37])
+    }
+    return
+  }
+  if(el===search){
+    if(k===13 || k===65376){e.preventDefault();return render('rail')}
+    if(k===8 || (k===37 && search.selectionStart) || (k===39 && search.selectionEnd<search.value.length))return
+  }
   if(back){
     e.preventDefault()
-    if(card) $('#play').focus()
-    else if(section) tabs[0].click()
+    if(section) tabs[0].click()
+    else if(card) $('#play').focus()
     else if(window.tizen) tizen.application.getCurrentApplication().exit()
     return
   }
-  if(k<37 || k>40) return
+  if(k<37 || k>40)return
   e.preventDefault()
-  if(k===38) return (card?$('#play'):tabs[section]).focus()
-  if(k===40) return tab>=0 ? el.click() : render('rail')
-  const delta=k-38
-  if(tab>=0) (tabs[tab+delta]||el).focus()
-  else if(card){index+=delta;render('rail')}
-  else $(delta>0?'#save':'#play').focus()
+  const horizontal=k===37 || k===39, delta=k-38
+  if(tabs.includes(el)){
+    if(horizontal)move(tabs,el,delta)
+    else if(k===40){
+      if(el!==active())el.click()
+      else if(grid())visible(tools)[0].focus()
+      else if(list.length)$('#play').focus()
+    }
+  }else if(tools.contains(el)){
+    if(horizontal)move(visible(tools),el,delta)
+    else if(k===38)active().focus()
+    else if(list.length)render('rail')
+  }else if(card){
+    if(horizontal){index+=delta;render('rail')}
+    else if(!grid() || (k===40 && (index%15>=10 || index+5>=list.length)))$('#play').focus()
+    else if(k===38 && index%15<5)visible(tools)[0].focus()
+    else {index+=k===38?-5:5;render('rail')}
+  }else if(horizontal)move(actions(),el,delta)
+  else if(grid() && k===40 && (Math.floor(index/15)+1)*15<list.length){
+    index=(Math.floor(index/15)+1)*15
+    render('rail')
+  }else if(!grid() && k===38)active().focus()
+  else render('rail')
 }
 if(window.tizen) for(const key of ['MediaPlayPause','MediaPlay','MediaPause','MediaStop']){
   try{tizen.tvinputdevice.registerKey(key)}catch{}

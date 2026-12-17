@@ -31,3 +31,32 @@ output{position:absolute;bottom:8%;left:10%;width:80%;padding:1.5vw;text-align:c
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 body.alternate:before{background:linear-gradient(0deg,#0c0b11,transparent 80%),linear-gradient(90deg,#100e13ed,#100e1333),var(--art) center/cover;filter:blur(.65vw);transform:scale(1.05)}
 progress{display:block;width:100%;height:.65vw;margin-top:1vw;accent-color:#ffc184} [hidden]{display:none!important}
+nav button{padding:.9vw 1.25vw;font-size:1.32vw}
+article button{font-size:1.42vw;padding:1.1vw 1.55vw}
+article h1{max-width:78vw}
+.card span{align-items:flex-end;line-height:1.12}
+.card.current{border:2px solid #ffc184}
+.card u{position:absolute;bottom:0;height:.3vw;background:#ffc184}
+em{position:absolute;right:0;top:0;font:1.3vw/2vw Arial;color:#ebdaca}
+#tools{display:flex;align-items:center;margin:0 5vw}
+#tools>*{margin-right:1vw;padding:.8vw 1.2vw;font-size:1.25vw}
+input{width:21vw;background:#211b21;border:1px solid #fff5;color:white;border-radius:2vw}
+input:focus{outline:.23vw solid #ffc184}
+input::placeholder{color:#e5d7ce}
+#menu{position:fixed;inset:0;z-index:2;display:grid;place-content:center;grid-template-columns:repeat(3,21vw);gap:1.5vw;background:#0c0910e8}
+#menu button{justify-content:center;padding:1.5vw}
+button[aria-pressed=true]{background:#ffcd99;color:#211b21}
+.grid:before{opacity:.32}
+.grid article{bottom:4.5vh;display:flex;align-items:center;justify-content:space-between}
+.grid article h1{font:600 1.65vw Arial!important;letter-spacing:0;max-width:39vw;margin:0}
+.grid article p,.grid small{display:none}
+.grid article button{font-size:1.22vw;margin:0 0 0 1vw}
+.grid section{top:26vh;bottom:auto}
+.grid #rail{display:grid;grid-template-columns:repeat(5,17vw);gap:1.1vw 1.25vw}
+.grid .card{height:9.2vw;margin:0}
+.grid h2{font-size:1.45vw;margin-bottom:1vw}
+.grid header{margin-bottom:3vh}
+.grid .card span{font-size:1.22vw}
+.grid .card:focus{transform:none}
+#menu button:focus{background:#fff3df;color:#20141a}
+@media(max-aspect-ratio: 3/2){.grid section{top:24vh}.grid .card{height:14vh}}

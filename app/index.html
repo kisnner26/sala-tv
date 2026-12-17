@@ -7,16 +7,21 @@
 <title>sala</title>
 <link rel="stylesheet" href="style.css">
 <header><strong><i></i>sala</strong>
-<nav><button>inicio</button><button>seguir viendo</button><button>favoritas</button></nav>
+<nav><button>inicio</button><button data-tab="4">catálogo</button><button data-tab="5">buscar</button><button data-tab="1">seguir viendo</button><button data-tab="2">favoritas</button><button data-tab="3">historial</button></nav>
 <time></time></header>
 <main>
+<div id="tools" hidden>
+<input id="search" type="search" maxlength="45" aria-label="buscar película" placeholder="buscar por título">
+<button id="genre">género</button><button id="length">duración</button><button id="order">orden</button><button id="unseen">sin ver</button><button id="reset">limpiar</button>
+</div>
+<div id="menu" role="dialog" aria-label="filtros" hidden></div>
 <article>
 <small></small>
 <h1></h1>
 <p></p>
-<div><button id="play"><b></b><span></span></button><button id="save"></button></div>
+<div><button id="play"><b></b><span></span></button><button id="save"></button><button id="restart">desde el inicio</button><button id="remove">quitar del historial</button><button id="random">al azar</button></div>
 </article>
-<section><h2></h2><div id="rail"></div></section>
+<section><h2></h2><em></em><div id="rail"></div></section>
 </main>
 <aside hidden><video playsinline preload="metadata"></video><output><span></span><progress max="1"></progress></output></aside>
 <script src="catalog.js"></script>
