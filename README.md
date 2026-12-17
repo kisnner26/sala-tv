@@ -59,3 +59,9 @@ los cortos wing it!, coffee run, charge y spring son de [blender studio](https:/
 sinopsis e imágenes de próximas adaptadas en parte de [justwatch](https://www.justwatch.com/). hay 19 portadas de diseño propio. las coincidencias de título y traducciones automáticas pueden contener errores. revisá los derechos antes de distribuir la app.
 
 para la prueba de mando ejecutá `node tests/tv.cjs` con chrome, playwright y ffmpeg disponibles. genera un video temporal de prueba. con `LIVE=1` usa internet archive para probar la reproducción. con `TEST_TITLE='sin retirada'` podés cambiar el título de la prueba.
+
+## aislamiento del reproductor
+
+sala crea el elemento de video dentro de un marco local vacío con sandbox. la app conserva acceso al elemento para manejarlo con el mando. el marco no permite scripts, ventanas emergentes ni navegación superior. solo se admiten archivos mp4 del catálogo en internet archive. una duración demasiado corta activa la copia alternativa si existe. esta comprobación no identifica publicidad grabada dentro de una película ni verifica su identidad.
+
+ejecutá `node tests/isolation.cjs` con playwright y chrome. admite rutas adicionales de archivos html o mp4 breves para simular respuestas incorrectas de ambas fuentes. las pruebas verifican el rechazo, la ausencia de ventanas y la permanencia en sala.
