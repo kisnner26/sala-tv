@@ -9,7 +9,8 @@ const films = [
       "aventura"
     ],
     "url": "https://archive.org/download/wing_it/wing_it.ia.mp4",
-    "short": true
+    "short": true,
+    "plot": "un inventor obsesionado con el orden recibe a un aspirante a piloto capaz de convertir su taller en una pista de despegue."
   },
   {
     "id": 200,
@@ -20,7 +21,8 @@ const films = [
       "romance"
     ],
     "url": "https://archive.org/download/coffee-run/Coffee%20Run.ia.mp4",
-    "short": true
+    "short": true,
+    "plot": "una taza de café y una carrera por la ciudad despiertan recuerdos de una relación que terminó mal."
   },
   {
     "id": 202,
@@ -31,7 +33,8 @@ const films = [
       "acción"
     ],
     "url": "https://archive.org/download/charge_202601/Charge.ia.mp4",
-    "short": true
+    "short": true,
+    "plot": "un padre entra en una fábrica de robots en busca de la energía que necesita para mantener con vida a su hijo."
   },
   {
     "id": 204,
@@ -43,7 +46,8 @@ const films = [
       "aventura"
     ],
     "url": "https://archive.org/download/spring_202601/Spring.ia.mp4",
-    "short": true
+    "short": true,
+    "plot": "una pastora y su perro se internan en la montaña para despertar a los espíritus que cambian las estaciones."
   },
   {
     "id": 34,
@@ -54,7 +58,8 @@ const films = [
     "genres": [
       "romance",
       "drama"
-    ]
+    ],
+    "plot": "en la sierra de oaxaca, tizoc se enamora de maría, una joven de la ciudad. un regalo entre los dos provoca un malentendido fatal."
   },
   {
     "id": 26,
@@ -65,7 +70,8 @@ const films = [
     "genres": [
       "fantasía",
       "drama"
-    ]
+    ],
+    "plot": "después de ver frankenstein en el cine de su pueblo, ana busca a la criatura en una casa abandonada."
   },
   {
     "id": 50,
@@ -76,7 +82,8 @@ const films = [
     "genres": [
       "suspenso",
       "drama"
-    ]
+    ],
+    "plot": "una manicurista descubre que su hermana gemela ha heredado una fortuna y concibe un plan para ocupar su lugar."
   },
   {
     "id": 97,
@@ -87,7 +94,8 @@ const films = [
     "genres": [
       "romance",
       "musical"
-    ]
+    ],
+    "plot": "un detective sigue a la esposa de un cliente en un crucero sin saber que una cantante la ha sustituido."
   },
   {
     "id": 49,
@@ -98,7 +106,8 @@ const films = [
     "genres": [
       "aventura",
       "fantasía"
-    ]
+    ],
+    "plot": "desde su palacio en las nubes, santa claus prepara los regalos mientras un diablo intenta arruinar la navidad."
   },
   {
     "id": 58,
@@ -109,7 +118,8 @@ const films = [
     "genres": [
       "aventura",
       "drama"
-    ]
+    ],
+    "plot": "un ingeniero recién separado dirige la construcción de una vía férrea a través del desierto mexicano."
   },
   {
     "id": 85,
@@ -120,7 +130,8 @@ const films = [
     "genres": [
       "suspenso",
       "drama"
-    ]
+    ],
+    "plot": "una mujer seduce a hombres adinerados para conseguir información. una cadena de muertes despierta las sospechas de un psicólogo."
   },
   {
     "id": 91,
@@ -131,7 +142,8 @@ const films = [
     "genres": [
       "romance",
       "musical"
-    ]
+    ],
+    "plot": "un ranchero ambicioso amenaza con arrebatarle a alberto la casa que ha pertenecido a su familia durante generaciones."
   },
   {
     "id": 170,
@@ -141,7 +153,8 @@ const films = [
     "url": "https://archive.org/download/el-misterio-de-la-puerta-del-sol_1930/el-misterio-de-la-puerta-del-sol_1930.ia.mp4",
     "genres": [
       "suspenso"
-    ]
+    ],
+    "plot": "dos trabajadores de una imprenta madrileña sueñan con ser estrellas del cine sonoro y buscan una forma de hacerse famosos."
   },
   {
     "id": 8,
@@ -153,7 +166,8 @@ const films = [
       "romance",
       "musical",
       "drama"
-    ]
+    ],
+    "plot": "tras el asesinato de su padre, un joven se une a la revolución y vuelve a encontrarse con el amor de su infancia."
   },
   {
     "id": 10,
@@ -164,7 +178,8 @@ const films = [
     "genres": [
       "musical",
       "drama"
-    ]
+    ],
+    "plot": "dos hombres de orígenes distintos se enfrentan por una mujer y trasladan su rivalidad a la mesa de juego."
   },
   {
     "id": 13,
@@ -174,7 +189,8 @@ const films = [
     "url": "https://archive.org/download/y-2-mate.is-pelicula-entre-monjas-anda-el-diablo-hf-8e-py-apymc-480p-1639444135763/Y2Mate.is%20-%20Pel%C3%ADcula%20entre%20monjas%20anda%20el%20diablo-Hf8ePyAPymc-480p-1639444135763.ia.mp4",
     "genres": [
       "comedia"
-    ]
+    ],
+    "plot": "un gallero apodado el diablo se enamora de una joven que está a punto de entrar al convento."
   },
   {
     "id": 14,
@@ -184,7 +200,8 @@ const films = [
     "url": "https://archive.org/download/y-2-mate.is-dios-los-cri-a-vicente-ferna-ndez-2un-nusz-24-qy-480p-1639113956059/Y2Mate.is%20-%20%F0%9F%8E%AC%20DIOS%20LOS%20CR%C3%8DA%20%20%20%E2%AD%90%EF%B8%8F%20VICENTE%20FERN%C3%81NDEZ%20%E2%AD%90%EF%B8%8F-2unNusz24QY-480p-1639113956059.ia.mp4",
     "genres": [
       "comedia"
-    ]
+    ],
+    "plot": "dos amigos intentan estafar a una mujer para quedarse con su dinero, pero pronto pierden el control del engaño."
   },
   {
     "id": 15,
@@ -194,7 +211,8 @@ const films = [
     "url": "https://archive.org/download/GolpeDeEstadio/Golpe%20De%20Estadio.mp4",
     "genres": [
       "comedia"
-    ]
+    ],
+    "plot": "en un pueblo colombiano, guerrilleros y policías negocian una tregua para poder ver un partido decisivo de la selección."
   },
   {
     "id": 17,
@@ -205,7 +223,8 @@ const films = [
     "genres": [
       "musical",
       "acción"
-    ]
+    ],
+    "plot": "al volver a casa, un joven encuentra a su padre asesinado. su madre le exige que encuentre al culpable."
   },
   {
     "id": 19,
@@ -215,7 +234,8 @@ const films = [
     "url": "https://archive.org/download/el-diablo-el-santo-y-el-tonto-1987-widescreen-version/El%20Diablo%2C%20El%20Santo%20Y%20El%20Tonto%281987%29%20WIDESCREEN%20VERSION.mp4",
     "genres": [
       "comedia"
-    ]
+    ],
+    "plot": "antes de morir, un hacendado revela a su hijo que tiene dos hermanos. reunirlos resultará más complicado de lo esperado."
   },
   {
     "id": 20,
@@ -225,7 +245,8 @@ const films = [
     "url": "https://archive.org/download/y-2-mate.is-pelicula-fantoche-con-joaquin-cordero-y-lilia-michel.-cine-mexicano-/Y2Mate.is%20-%20Pel%C3%ADcula%20Fantoche%20con%20Joaqu%C3%ADn%20Cordero%20y%20Lilia%20Michel.%20%20Cine%20Mexicano-bwwGbFK0TlE-720p-1629775979953%20%281%29.mp4",
     "genres": [
       "comedia"
-    ]
+    ],
+    "plot": "un muchacho desea una vida que su padre no puede pagar. una revista lo mete en problemas y pone a prueba la relación entre ambos."
   },
   {
     "id": 23,
@@ -236,7 +257,8 @@ const films = [
     "genres": [
       "comedia",
       "musical"
-    ]
+    ],
+    "plot": "ganar un auto en una rifa le abre a un hombre las puertas de una vida llena de conquistas y enredos."
   },
   {
     "id": 30,
@@ -247,7 +269,8 @@ const films = [
     "genres": [
       "musical",
       "acción"
-    ]
+    ],
+    "plot": "un joven sin fortuna se enamora de la hija de un hombre rico y tiene que enfrentarse a un rival celoso."
   },
   {
     "id": 40,
@@ -257,7 +280,8 @@ const films = [
     "url": "https://archive.org/download/lajungladeasfalto/La%20jungla%20de%20asfalto.mp4",
     "genres": [
       "suspenso"
-    ]
+    ],
+    "plot": "un grupo de especialistas prepara el robo de una joyería. una cadena de errores empieza a deshacer el plan."
   },
   {
     "id": 44,
@@ -268,7 +292,8 @@ const films = [
     "genres": [
       "comedia",
       "acción"
-    ]
+    ],
+    "plot": "álvaro y mariana roban un caballo de gran valor y lo pintan de negro para despistar a su dueño."
   },
   {
     "id": 48,
@@ -279,7 +304,8 @@ const films = [
     "genres": [
       "musical",
       "acción"
-    ]
+    ],
+    "plot": "acusado de la desaparición de la hija de un terrateniente, un hombre busca las pistas que pueden demostrar su inocencia."
   },
   {
     "id": 53,
@@ -290,7 +316,8 @@ const films = [
     "genres": [
       "suspenso",
       "aventura"
-    ]
+    ],
+    "plot": "los sobrevivientes de un ciclón quedan a la deriva en un barco. el hambre y la sed empiezan a dividirlos."
   },
   {
     "id": 59,
@@ -301,7 +328,8 @@ const films = [
     "genres": [
       "acción",
       "drama"
-    ]
+    ],
+    "plot": "una viuda cría a sus hijos para que venguen el asesinato de su padre. los hermanos tendrán que decidir qué hacer con esa herencia."
   },
   {
     "id": 60,
@@ -311,7 +339,8 @@ const films = [
     "url": "https://archive.org/download/y-2-mate.is-el-hijo-prodigo-1968-y-m-kvgra-ygu-720p-1642235441190/Y2Mate.is%20-%20El%20Hijo%20Pr%C3%B3digo%20%281968%29-y_mKvgraYGU-720p-1642235441190.mp4",
     "genres": [
       "drama"
-    ]
+    ],
+    "plot": "un abogado trama la muerte de un cantante para cobrar su seguro, pero el engaño empieza a desmoronarse."
   },
   {
     "id": 66,
@@ -321,7 +350,8 @@ const films = [
     "url": "https://archive.org/download/y-2-mate.is-antonio-aguilar-los-dos-rivales-pelicula-completa-en-hd-ra-40wbme-sa/Y2Mate.is%20-%20Antonio%20Aguilar%20Los%20Dos%20Rivales%20-%20Pel%C3%ADcula%20Completa%20en%20HD-ra40wbmeSas-1080p-1628386621221.ia.mp4",
     "genres": [
       "comedia"
-    ]
+    ],
+    "plot": "el heredero de una familia en apuros se ve obligado a lidiar con los descendientes de sus antiguos rivales."
   },
   {
     "id": 67,
@@ -332,7 +362,8 @@ const films = [
     "genres": [
       "romance",
       "musical"
-    ]
+    ],
+    "plot": "la vida de josé alfredo jiménez, desde sus primeros pasos en la música ranchera hasta los excesos que acompañaron a la fama."
   },
   {
     "id": 68,
@@ -342,7 +373,8 @@ const films = [
     "url": "https://archive.org/download/y-2-mate.is-matenme-porque-me-muero-1991-h-gp-26-twwj-20-720p-1642220384136/Y2Mate.is%20-%20M%C3%A1tenme%20Porque%20Me%20Muero%20%281991%29-hGp26TWWJ20-720p-1642220384136.mp4",
     "genres": [
       "comedia"
-    ]
+    ],
+    "plot": "un falso adivino hereda una hacienda y se enfrenta a un cacique dispuesto a espantarlo para quedarse con ella."
   },
   {
     "id": 75,
@@ -353,7 +385,8 @@ const films = [
     "genres": [
       "romance",
       "comedia"
-    ]
+    ],
+    "plot": "un hombre auxilia al dueño de una taquería en un momento desesperado. el encuentro cambia la suerte de los dos."
   },
   {
     "id": 81,
@@ -364,7 +397,8 @@ const films = [
     "genres": [
       "romance",
       "drama"
-    ]
+    ],
+    "plot": "una actriz debe dispararle a su esposo en el escenario cada noche. fuera del teatro, él le ha sido infiel con una compañera."
   },
   {
     "id": 83,
@@ -375,7 +409,8 @@ const films = [
     "genres": [
       "aventura",
       "fantasía"
-    ]
+    ],
+    "plot": "al volver a venezuela, una joven ayuda a una comunidad que la identifica con la protagonista de una antigua leyenda."
   },
   {
     "id": 88,
@@ -385,7 +420,8 @@ const films = [
     "url": "https://archive.org/download/y-2-mate.is-bromas-s.-a.-1967-bopav-ajslfw-720p-1641879199146-1/Y2Mate.is%20-%20Bromas%20S.A.%20%20%281967%20%29-bopavAJSlfw-720p-1641879199146%20%281%29.mp4",
     "genres": [
       "comedia"
-    ]
+    ],
+    "plot": "un millonario excéntrico reúne a un grupo de jóvenes para organizar bromas que pronto se salen de control."
   },
   {
     "id": 89,
@@ -396,7 +432,8 @@ const films = [
     "genres": [
       "comedia",
       "suspenso"
-    ]
+    ],
+    "plot": "un taxidermista harto de su matrimonio empieza a despertar sospechas cuando su esposa desaparece."
   },
   {
     "id": 92,
@@ -406,7 +443,8 @@ const films = [
     "url": "https://archive.org/download/los-chicos-de-la-guerra-1984-1080p/Los%20Chicos%20de%20la%20Guerra%20%281984%29%20%5B1080p%5D.mp4",
     "genres": [
       "drama"
-    ]
+    ],
+    "plot": "tres jóvenes argentinos enviados a las malvinas intentan recuperar su vida cotidiana al regresar de la guerra."
   },
   {
     "id": 93,
@@ -418,7 +456,8 @@ const films = [
       "romance",
       "comedia",
       "musical"
-    ]
+    ],
+    "plot": "unas vacaciones llevan a la cantante soledad a un viaje con amigos en el que intenta pasar por una chica cualquiera."
   },
   {
     "id": 95,
@@ -430,7 +469,8 @@ const films = [
       "romance",
       "musical",
       "drama"
-    ]
+    ],
+    "plot": "un periodista y cantante de tangos pierde la memoria mientras cubre la primera guerra mundial."
   },
   {
     "id": 96,
@@ -440,7 +480,8 @@ const films = [
     "url": "https://archive.org/download/espaldas-mojadas-1955-pelicula-completa-hd/Espaldas%20Mojadas%20%281955%29%20_%20Pel%C3%ADcula%20completa%20HD.ia.mp4",
     "genres": [
       "drama"
-    ]
+    ],
+    "plot": "perseguido por la policía, rafael cruza la frontera de estados unidos y busca trabajo sin documentos."
   },
   {
     "id": 103,
@@ -450,7 +491,8 @@ const films = [
     "url": "https://archive.org/download/el-gran-robo-1968-1080p/El%20gran%20robo%20%281968%29%20%5B1080p%5D.ia.mp4",
     "genres": [
       "suspenso"
-    ]
+    ],
+    "plot": "un audaz plan de robo pone en la mira una colección de joyas y enfrenta a sus autores con una seguridad formidable."
   },
   {
     "id": 105,
@@ -460,7 +502,8 @@ const films = [
     "url": "https://archive.org/download/que-noche-de-casamiento-1969/Que%20noche%20de%20casamiento%20%281969%29.ia.mp4",
     "genres": [
       "comedia"
-    ]
+    ],
+    "plot": "un padre italiano pone obstáculos a los pretendientes de sus cuatro hijas hasta que aparece un conde."
   },
   {
     "id": 106,
@@ -471,7 +514,8 @@ const films = [
     "genres": [
       "musical",
       "acción"
-    ]
+    ],
+    "plot": "juan quiere casarse con silvia, pero el padre de la muchacha tiene otros planes para ella."
   },
   {
     "id": 109,
@@ -482,7 +526,8 @@ const films = [
     "genres": [
       "romance",
       "musical"
-    ]
+    ],
+    "plot": "un telegrama hace creer a unos padres que su hijo aprobó el examen final. el estudiante debe lidiar con la confusión."
   },
   {
     "id": 112,
@@ -492,7 +537,8 @@ const films = [
     "url": "https://archive.org/download/kermesse_202108/KERMESSE.ia.mp4",
     "genres": [
       "drama"
-    ]
+    ],
+    "plot": "un camionero se enamora de la reina de una fiesta popular mientras el prometido de ella se interesa por otra mujer."
   },
   {
     "id": 113,
@@ -502,7 +548,8 @@ const films = [
     "url": "https://archive.org/download/el-viento-se-llevo-lo-que-1999-1080p/El%20viento%20se%20llev%C3%B3%20lo%20que%20%281999%29%20%5B1080p%5D.ia.mp4",
     "genres": [
       "comedia"
-    ]
+    ],
+    "plot": "una taxista porteña acaba en un pueblo de la patagonia donde las películas se proyectan con los rollos desordenados."
   },
   {
     "id": 117,
@@ -513,7 +560,8 @@ const films = [
     "genres": [
       "romance",
       "musical"
-    ]
+    ],
+    "plot": "acusado de un crimen que no cometió, el hijo de un trabajador de feria huye en busca de refugio."
   },
   {
     "id": 120,
@@ -523,7 +571,8 @@ const films = [
     "url": "https://archive.org/download/abuso-de-confianza-1950/Abuso%20de%20confianza%20%281950%29.ia.mp4",
     "genres": [
       "drama"
-    ]
+    ],
+    "plot": "una estudiante de derecho se hace pasar por la hija de una antigua conocida de un abogado para conseguir su protección."
   },
   {
     "id": 121,
@@ -533,7 +582,8 @@ const films = [
     "url": "https://archive.org/download/eva-peron-1996-1080p/Eva%20Per%C3%B3n%20%281996%29%20%5B1080p%5D.ia.mp4",
     "genres": [
       "drama"
-    ]
+    ],
+    "plot": "el ascenso de eva duarte desde los escenarios hasta el centro de la política argentina culmina en una batalla por la vicepresidencia."
   },
   {
     "id": 123,
@@ -544,7 +594,8 @@ const films = [
     "genres": [
       "romance",
       "musical"
-    ]
+    ],
+    "plot": "un cantante recuerda el camino que lo llevó de una infancia humilde al éxito sobre el escenario."
   },
   {
     "id": 124,
@@ -555,7 +606,8 @@ const films = [
     "genres": [
       "romance",
       "comedia"
-    ]
+    ],
+    "plot": "en buenos aires, un documentalista sin esperanzas decide filmar su último acto y encuentra motivos para cambiar el guion."
   },
   {
     "id": 125,
@@ -565,7 +617,8 @@ const films = [
     "url": "https://archive.org/download/una-mascara-para-ana-1966/Una%20mascara%20para%20Ana%20%281966%29.mp4",
     "genres": [
       "suspenso"
-    ]
+    ],
+    "plot": "un director de cine le prohíbe actuar a su esposa. ella decide escapar para recuperar el control de su vida."
   },
   {
     "id": 126,
@@ -575,7 +628,8 @@ const films = [
     "url": "https://archive.org/download/el-mar-de-lucas-2000-1080p/El%20mar%20de%20Lucas%20%282000%29%20%5B1080p%5D.ia.mp4",
     "genres": [
       "comedia"
-    ]
+    ],
+    "plot": "al celebrar sus cincuenta años, un restaurador recibe la visita de una mujer y un niño que resulta ser su nieto."
   },
   {
     "id": 129,
@@ -585,7 +639,8 @@ const films = [
     "url": "https://archive.org/download/esperanza-1949/Esperanza%20%281949%29.mp4",
     "genres": [
       "drama"
-    ]
+    ],
+    "plot": "varias familias de inmigrantes se enfrentan a la dureza del campo mientras intentan fundar una colonia en argentina."
   },
   {
     "id": 130,
@@ -595,7 +650,8 @@ const films = [
     "url": "https://archive.org/download/la-boda-1964/La%20boda%20%281964%29.MP4",
     "genres": [
       "romance"
-    ]
+    ],
+    "plot": "un viudo regresa al pueblo donde asesinaron a su esposa la noche de bodas. los vecinos se oponen a que vuelva a casarse."
   },
   {
     "id": 133,
@@ -605,7 +661,8 @@ const films = [
     "url": "https://archive.org/download/fantasmas-en-la-patagonia-1997-1080p/Fantasmas%20en%20la%20Patagonia%20%281997%29%20%5B1080p%5D.mp4",
     "genres": [
       "suspenso"
-    ]
+    ],
+    "plot": "los habitantes de sierra grande cuentan cómo cambió su pueblo patagónico tras el cierre de la mina de hierro."
   },
   {
     "id": 135,
@@ -617,7 +674,8 @@ const films = [
       "romance",
       "musical",
       "drama"
-    ]
+    ],
+    "plot": "una inmigrante española enamorada de la voz de gardel conoce a un cantante que se parece demasiado a su ídolo."
   },
   {
     "id": 137,
@@ -628,7 +686,8 @@ const films = [
     "genres": [
       "musical",
       "drama"
-    ]
+    ],
+    "plot": "en plena crisis sentimental, un director prepara un espectáculo de tango y se enamora de una bailarina del elenco."
   },
   {
     "id": 138,
@@ -639,7 +698,8 @@ const films = [
     "genres": [
       "romance",
       "musical"
-    ]
+    ],
+    "plot": "un cantante en la cima de su carrera se pregunta si la vida que lleva merece el precio de la fama."
   },
   {
     "id": 139,
@@ -649,7 +709,8 @@ const films = [
     "url": "https://archive.org/download/el-hijo-del-barrio-1940/El%20hijo%20del%20barrio%20%281940%29.mp4",
     "genres": [
       "drama"
-    ]
+    ],
+    "plot": "un joven llega a buenos aires para estudiar derecho y encuentra en un vecino el apoyo que necesita para seguir adelante."
   },
   {
     "id": 141,
@@ -659,7 +720,8 @@ const films = [
     "url": "https://archive.org/download/la-importancia-de-ser-ladron-1944/La%20importancia%20de%20ser%20ladron%20%281944%29.mp4",
     "genres": [
       "comedia"
-    ]
+    ],
+    "plot": "un empleado de conducta impecable termina acusado de un fraude millonario por culpa de su hermano."
   },
   {
     "id": 142,
@@ -669,7 +731,8 @@ const films = [
     "url": "https://archive.org/download/el-heroico-bonifacio-1951/El%20heroico%20Bonifacio%20%281951%29.mp4",
     "genres": [
       "comedia"
-    ]
+    ],
+    "plot": "una banda de delincuentes convierte a un dependiente fanfarrón en héroe público para aprovecharse de su nueva reputación."
   },
   {
     "id": 149,
@@ -680,7 +743,8 @@ const films = [
     "genres": [
       "romance",
       "comedia"
-    ]
+    ],
+    "plot": "una escritora madura se enamora de un joven músico y debe hacer frente a los prejuicios de su entorno."
   },
   {
     "id": 151,
@@ -690,7 +754,8 @@ const films = [
     "url": "https://archive.org/download/volver-a-la-vida-1951/Volver%20a%20la%20vida%20%281951%29.mp4",
     "genres": [
       "drama"
-    ]
+    ],
+    "plot": "tras la segunda guerra mundial, un marino italiano intenta empezar de nuevo en argentina."
   },
   {
     "id": 153,
@@ -701,7 +766,8 @@ const films = [
     "genres": [
       "comedia",
       "fantasía"
-    ]
+    ],
+    "plot": "dos amigos se encuentran con un visitante de otro planeta y acaban envueltos en una persecución disparatada."
   },
   {
     "id": 158,
@@ -711,7 +777,8 @@ const films = [
     "url": "https://archive.org/download/canuto-canete-y-los-40-ladrones-1964-1080p/Canuto%20Ca%C3%B1ete%20y%20los%2040%20Ladrones%20%281964%29%20%5B1080p%5D.ia.mp4",
     "genres": [
       "comedia"
-    ]
+    ],
+    "plot": "canuto cañete se pone a investigar una red de ladrones y descubre que su talento para meterse en líos sigue intacto."
   },
   {
     "id": 168,
@@ -722,7 +789,8 @@ const films = [
     "genres": [
       "romance",
       "comedia"
-    ]
+    ],
+    "plot": "una mujer se casa por impulso con un hombre mayor y después se enamora del hijo de su marido."
   },
   {
     "id": 174,
@@ -732,7 +800,8 @@ const films = [
     "url": "https://archive.org/download/mas-pobre-que-una-laucha-1955/Mas%20pobre%20que%20una%20laucha%20%281955%29.mp4",
     "genres": [
       "comedia"
-    ]
+    ],
+    "plot": "una secretaria de origen humilde se enamora del empresario de perfumes para el que trabaja."
   },
   {
     "id": 178,
@@ -742,7 +811,8 @@ const films = [
     "url": "https://archive.org/download/el-cabo-rivero-1938/El%20cabo%20Rivero%20%281938%29.mp4",
     "genres": [
       "aventura"
-    ]
+    ],
+    "plot": "en tiempos de rosas, un cabo federal sirve de enlace entre dos enamorados."
   },
   {
     "id": 179,
@@ -752,7 +822,8 @@ const films = [
     "url": "https://archive.org/download/busco-un-marido-para-mi-mujer-1938/Busco%20un%20marido%20para%20mi%20mujer%20%281938%29.mp4",
     "genres": [
       "comedia"
-    ]
+    ],
+    "plot": "para cobrar una herencia, una joven se casa con un ladrón que entra en su casa. juntos buscan un marido más adecuado."
   },
   {
     "id": 184,
@@ -762,7 +833,8 @@ const films = [
     "url": "https://archive.org/download/pajaros-sin-nido-1940/Pajaros%20sin%20nido%20%281940%29.ia.mp4",
     "genres": [
       "drama"
-    ]
+    ],
+    "plot": "al morir su padre, una joven queda en la miseria. un antiguo novio reaparece cuando está a punto de rendirse."
   },
   {
     "id": 188,
@@ -772,7 +844,8 @@ const films = [
     "url": "https://archive.org/download/son-cartas-de-amor-1943/Son%20cartas%20de%20amor%20%281943%29.mp4",
     "genres": [
       "romance"
-    ]
+    ],
+    "plot": "un empleado chantajea con unas cartas a la hija de su jefe y termina enamorándose de ella."
   },
   {
     "id": 189,
@@ -783,7 +856,8 @@ const films = [
     "genres": [
       "romance",
       "comedia"
-    ]
+    ],
+    "plot": "los dueños de un hotel en el sur intentan convencer a un comprador desprevenido de que haga negocio con ellos."
   },
   {
     "id": 192,
@@ -793,7 +867,8 @@ const films = [
     "url": "https://archive.org/download/un-tipo-de-sangre-1960/Un%20tipo%20de%20sangre%20%281960%29.mp4",
     "genres": [
       "comedia"
-    ]
+    ],
+    "plot": "un hombre de un grupo sanguíneo poco común acaba con un abrigo en el que unos carteristas esconden su botín."
   },
   {
     "id": 193,
@@ -803,7 +878,8 @@ const films = [
     "url": "https://archive.org/download/luna-park-1960/Luna%20Park%20%281960%29.ia.mp4",
     "genres": [
       "drama"
-    ]
+    ],
+    "plot": "un boxeador sueña con pelear en el luna park, pero los negocios que rodean el ring amenazan su oportunidad."
   },
   {
     "id": 9,
@@ -813,7 +889,8 @@ const films = [
     "url": "https://archive.org/download/viridiana_202108/Viridiana.mp4",
     "genres": [
       "drama"
-    ]
+    ],
+    "plot": "una novicia visita a su tío antes de tomar los votos. tras una tragedia, abre la finca familiar a un grupo de mendigos."
   },
   {
     "id": 18,
@@ -823,7 +900,8 @@ const films = [
     "url": "https://archive.org/download/la-banda-del-carro-rojo-1978-fullscreen/la%20banda%20del%20carro%20rojo%201978%20fullscreen.mp4",
     "genres": [
       "acción"
-    ]
+    ],
+    "plot": "agobiados por las deudas familiares, dos hermanos aceptan transportar un cargamento ilegal en un auto rojo."
   },
   {
     "id": 22,
@@ -833,7 +911,8 @@ const films = [
     "url": "https://archive.org/download/video-4058-masacre-en-el-rio-tula-1985-dvdrip-lat-v.mkv/Video%204058-Masacre%20En%20El%20Rio%20Tula%20%281985%29%20DVDRip%20Lat%20v.mkv.mp4",
     "genres": [
       "suspenso"
-    ]
+    ],
+    "plot": "policías corruptos persiguen a un grupo de jóvenes en una historia inspirada en los crímenes del río tula."
   },
   {
     "id": 24,
@@ -843,7 +922,8 @@ const films = [
     "url": "https://archive.org/download/l-4s-pobres-ilegales-1982-1080p/L4s%20Pobres%20ilegales%20%281982%29%201080p.mp4",
     "genres": [
       "drama"
-    ]
+    ],
+    "plot": "unas trabajadoras migrantes se enfrentan a la explotación y la violencia de quienes controlan su empleo."
   },
   {
     "id": 27,
@@ -854,7 +934,8 @@ const films = [
     "genres": [
       "terror",
       "fantasía"
-    ]
+    ],
+    "plot": "el doctor frankenstein consigue dar vida a un cuerpo construido con restos humanos y pierde el control de su creación."
   },
   {
     "id": 36,
@@ -864,7 +945,8 @@ const films = [
     "url": "https://archive.org/download/copia-de-pistoleros-famosos-1981-1080p/Copia%20de%20Pistoleros%20Famosos%20%281981%29%201080p.mp4",
     "genres": [
       "acción"
-    ]
+    ],
+    "plot": "después de vengar a su hermano, un pistolero se infiltra en el peligroso mundo del contrabando."
   },
   {
     "id": 39,
@@ -874,7 +956,8 @@ const films = [
     "url": "https://archive.org/download/el-hijo-de-gabino-barrera-1964/El%20Hijo%20De%20Gabino%20Barrera%20%281964%29.mp4",
     "genres": [
       "acción"
-    ]
+    ],
+    "plot": "el hijo de gabino barrera reúne a los campesinos para enfrentarse a los responsables de la muerte de su padre."
   },
   {
     "id": 42,
@@ -884,7 +967,8 @@ const films = [
     "url": "https://archive.org/download/el-beso-de-la-mujer-arana-1985/El%20beso%20de%20la%20mujer%20ara%C3%B1a%20%281985%29.ia.mp4",
     "genres": [
       "drama"
-    ]
+    ],
+    "plot": "dos presos muy distintos comparten celda. las películas que uno le cuenta al otro se convierten en su refugio."
   },
   {
     "id": 43,
@@ -895,7 +979,8 @@ const films = [
     "genres": [
       "suspenso",
       "terror"
-    ]
+    ],
+    "plot": "un grupo protegido en un sótano durante una catástrofe nuclear descubre que los sobrevivientes de la superficie han perdido la vista."
   },
   {
     "id": 45,
@@ -906,7 +991,8 @@ const films = [
     "genres": [
       "terror",
       "fantasía"
-    ]
+    ],
+    "plot": "un científico presiona a frankenstein para que cree una compañera para su criatura."
   },
   {
     "id": 51,
@@ -916,7 +1002,8 @@ const films = [
     "url": "https://archive.org/download/y-2-mate.is-sergio-goiry-entre-hierba-polvo-y-plomo-lxrofy-07130-480p-1637736582664/Y2Mate.is%20-%20SERGIO%20GOIRY%20ENTRE%20HIERBA%20POLVO%20Y%20PLOMO-LXROFY07130-480p-1637736582664.ia.mp4",
     "genres": [
       "acción"
-    ]
+    ],
+    "plot": "un joven sigue los pasos de su padre en el narcotráfico y hereda también a sus enemigos."
   },
   {
     "id": 54,
@@ -927,7 +1014,8 @@ const films = [
     "genres": [
       "suspenso",
       "terror"
-    ]
+    ],
+    "plot": "un hombre lleva a su esposa enferma a la antigua mansión familiar, donde la esperan pesadillas cada vez más reales."
   },
   {
     "id": 55,
@@ -938,7 +1026,8 @@ const films = [
     "genres": [
       "acción",
       "terror"
-    ]
+    ],
+    "plot": "la hija de frankenstein necesita la sangre de santo para completar su fórmula de juventud y envía a sus criaturas a capturarlo."
   },
   {
     "id": 56,
@@ -949,7 +1038,8 @@ const films = [
     "genres": [
       "terror",
       "fantasía"
-    ]
+    ],
+    "plot": "un investigador descubre cómo volverse invisible, pero el experimento altera su mente y lo vuelve peligroso."
   },
   {
     "id": 61,
@@ -960,7 +1050,8 @@ const films = [
     "genres": [
       "musical",
       "acción"
-    ]
+    ],
+    "plot": "tras vengar la muerte de zapata, un revolucionario se reencuentra con su amor de juventud en el campo enemigo."
   },
   {
     "id": 62,
@@ -972,7 +1063,8 @@ const films = [
       "acción",
       "aventura",
       "fantasía"
-    ]
+    ],
+    "plot": "unos visitantes de marte amenazan a la humanidad con sus poderes. santo se interpone entre ellos y la tierra."
   },
   {
     "id": 63,
@@ -984,7 +1076,8 @@ const films = [
       "acción",
       "aventura",
       "terror"
-    ]
+    ],
+    "plot": "una expedición abre la tumba de un guerrero azteca. santo debe averiguar qué hay detrás de una serie de muertes."
   },
   {
     "id": 64,
@@ -994,7 +1087,8 @@ const films = [
     "url": "https://archive.org/download/y-2-mate.is-la-muerte-cruzo-el-rio-bravo-1984-r-cp-as-4-13q-a-720p-1642223440816/Y2Mate.is%20-%20La%20Muerte%20Cruz%C3%B3%20El%20R%C3%ADo%20Bravo%20%281984%29-rCpAS4-13qA-720p-1642223440816.mp4",
     "genres": [
       "acción"
-    ]
+    ],
+    "plot": "el hijo del hombre más rico del pueblo se cree intocable hasta que sus abusos desatan una venganza."
   },
   {
     "id": 65,
@@ -1005,7 +1099,8 @@ const films = [
     "genres": [
       "suspenso",
       "drama"
-    ]
+    ],
+    "plot": "un campeón de pelota vasca acostumbrado a manipular a quienes lo rodean se enfrenta a un chantaje antes de un partido."
   },
   {
     "id": 69,
@@ -1016,7 +1111,8 @@ const films = [
     "genres": [
       "acción",
       "terror"
-    ]
+    ],
+    "plot": "santo investiga una serie de secuestros que lo llevan al museo de cera de un misterioso doctor."
   },
   {
     "id": 71,
@@ -1026,7 +1122,8 @@ const films = [
     "url": "https://archive.org/download/y-2-mate.is-jacinto-el-tullido-gerardo-reyes-pelicula-completa-p-7ww-l-bb-rb-a-1080p-1629696942070/Y2Mate.is%20-%20%F0%9F%8E%AC%20JACINTO%20EL%20TULLIDO%20%28GERARDO%20REYES%29-%20PELICULA%20COMPLETA%20%20%F0%9F%8E%A5-P7wwL-BbRbA-1080p-1629696942070.ia.mp4",
     "genres": [
       "drama"
-    ]
+    ],
+    "plot": "jacinto asegura que siempre dispara en defensa propia. cada nuevo duelo hace que su versión resulte menos convincente."
   },
   {
     "id": 74,
@@ -1036,7 +1133,8 @@ const films = [
     "url": "https://archive.org/download/llamenme-mike/Ll%C3%A1menme%20Mike%20%281979%29%20Pel%C3%ADcula%20Mexicana.mp4",
     "genres": [
       "comedia"
-    ]
+    ],
+    "plot": "un policía encarcelado injustamente sale de prisión convencido de que es el detective de sus novelas favoritas."
   },
   {
     "id": 76,
@@ -1046,7 +1144,8 @@ const films = [
     "url": "https://archive.org/download/night-of-the-living-dead-1968-doblada-al-espanol/Night%20of%20the%20Living%20Dead%20%281968%29%20Doblada%20al%20espa%C3%B1ol.mp4",
     "genres": [
       "terror"
-    ]
+    ],
+    "plot": "un grupo de desconocidos se refugia en una granja de pensilvania mientras los muertos rodean la casa."
   },
   {
     "id": 77,
@@ -1056,7 +1155,8 @@ const films = [
     "url": "https://archive.org/download/y-2-mate.is-espiritismo-h-5yvs-usm-kj-8-1080p-1629307352975/Y2Mate.is%20-%20Espiritismo-h5yvsUsmKj8-1080p-1629307352975.ia.mp4",
     "genres": [
       "terror"
-    ]
+    ],
+    "plot": "una mujer acepta tres deseos del diablo sin imaginar el precio que tendrá cada uno."
   },
   {
     "id": 80,
@@ -1066,7 +1166,8 @@ const films = [
     "url": "https://archive.org/download/y-2-mate.is-santo-contra-el-cerebro-del-mal-1958-nzxv-10-xznpw-720p-1642274471939/Y2Mate.is%20-%20Santo%20contra%20el%20cerebro%20del%20mal%20%281958%29-NZXV10XZNpw-720p-1642274471939.mp4",
     "genres": [
       "acción"
-    ]
+    ],
+    "plot": "un científico secuestra a un agente encubierto y le lava el cerebro para usarlo en sus planes criminales."
   },
   {
     "id": 82,
@@ -1076,7 +1177,8 @@ const films = [
     "url": "https://archive.org/download/lauro-punales-1966-widescreen-version/Lauro%20Pu%C3%B1ales%20%281966%29%20WIDESCREEN%20VERSION.mp4",
     "genres": [
       "acción"
-    ]
+    ],
+    "plot": "en el pueblo natal de zapata, la lucha revolucionaria de lauro puñales choca con los intereses de los poderosos."
   },
   {
     "id": 86,
@@ -1087,7 +1189,8 @@ const films = [
     "genres": [
       "aventura",
       "fantasía"
-    ]
+    ],
+    "plot": "un equipo de cine descubre en una isla a un simio gigantesco y decide llevarlo a nueva york."
   },
   {
     "id": 94,
@@ -1097,7 +1200,8 @@ const films = [
     "url": "https://archive.org/download/y-2-mate.is-una-bala-es-mi-testigo-pelicula-completa-de-gaston-santos-cdb-5gn-jy/Y2Mate.is%20-%20Una%20bala%20es%20mi%20testigo%20-%20pel%C3%ADcula%20completa%20de%20Gast%C3%B3n%20Santos-CDb5gnJY8wc-1080p-1628228433724.ia.mp4",
     "genres": [
       "acción"
-    ]
+    ],
+    "plot": "un forastero llega al pueblo en busca de quienes asesinaron a sus padrinos."
   },
   {
     "id": 110,
@@ -1108,7 +1212,8 @@ const films = [
     "genres": [
       "acción",
       "aventura"
-    ]
+    ],
+    "plot": "un fugitivo busca refugio en la finca de un hombre respetable que esconde una banda de delincuentes."
   },
   {
     "id": 115,
@@ -1118,7 +1223,8 @@ const films = [
     "url": "https://archive.org/download/los-cuatro-secretos-1976-1080p/Los%20cuatro%20secretos%20%281976%29%20%5B1080p%5D.ia.mp4",
     "genres": [
       "suspenso"
-    ]
+    ],
+    "plot": "tres hermanos viajan con la imaginación para descubrir los secretos del agua, el fuego, el aire y la tierra."
   },
   {
     "id": 122,
@@ -1129,7 +1235,8 @@ const films = [
     "genres": [
       "suspenso",
       "drama"
-    ]
+    ],
+    "plot": "tras separarse de su esposo, una actriz le envía fotografías íntimas que convierten el resentimiento en una forma de tortura."
   },
   {
     "id": 127,
@@ -1140,7 +1247,8 @@ const films = [
     "genres": [
       "romance",
       "drama"
-    ]
+    ],
+    "plot": "varios relatos inspirados en horacio quiroga exploran el momento en que el deseo y la obsesión se vuelven peligrosos."
   },
   {
     "id": 136,
@@ -1150,7 +1258,8 @@ const films = [
     "url": "https://archive.org/download/el-general-y-la-fiebre-1993-1080p/El%20general%20y%20la%20fiebre%20%281993%29%20%5B1080p%5D.ia.mp4",
     "genres": [
       "drama"
-    ]
+    ],
+    "plot": "en sus últimas horas, el general belgrano revive episodios de su vida entre los delirios de la fiebre."
   },
   {
     "id": 140,
@@ -1160,7 +1269,8 @@ const films = [
     "url": "https://archive.org/download/la-venganza-1999-1080p/La%20venganza%20%281999%29%20%5B1080p%5D.ia.mp4",
     "genres": [
       "suspenso"
-    ]
+    ],
+    "plot": "un empleado de un laboratorio descubre una trama de corrupción que convierte su trabajo en una amenaza para su familia."
   },
   {
     "id": 145,
@@ -1170,7 +1280,8 @@ const films = [
     "url": "https://archive.org/download/surcos-de-sangre-1950/Surcos%20de%20sangre%20%281950%29.ia.mp4",
     "genres": [
       "drama"
-    ]
+    ],
+    "plot": "tras la ruina de su familia, un joven intenta sacar adelante las tierras que le quedan trabajando de sol a sol."
   },
   {
     "id": 147,
@@ -1180,7 +1291,8 @@ const films = [
     "url": "https://archive.org/download/sotto-voce-1996-1080p/Sotto%20voce%20%281996%29%20%5B1080p%5D.ia.mp4",
     "genres": [
       "suspenso"
-    ]
+    ],
+    "plot": "una heredera sospecha que su padre fue asesinado durante una función de cine e investiga su muerte con ayuda de un médico."
   },
   {
     "id": 159,
@@ -1190,7 +1302,8 @@ const films = [
     "url": "https://archive.org/download/vidas-marcadas-1942/Vidas%20marcadas%20%281942%29.ia.mp4",
     "genres": [
       "drama"
-    ]
+    ],
+    "plot": "dos estafadores acostumbrados a vivir de sus engaños se convierten en rivales al enamorarse de la misma mujer."
   },
   {
     "id": 177,
@@ -1201,7 +1314,8 @@ const films = [
     "genres": [
       "comedia",
       "acción"
-    ]
+    ],
+    "plot": "una nueva amenaza obliga a los extermineitors a volver a la acción contra un enemigo decidido a vengarse."
   },
   {
     "id": 186,
@@ -1212,7 +1326,8 @@ const films = [
     "genres": [
       "comedia",
       "acción"
-    ]
+    ],
+    "plot": "dos hombres de aspecto muy distinto descubren un parentesco inesperado y se ven envueltos en una misión peligrosa."
   },
   {
     "id": 187,
@@ -1222,6 +1337,7 @@ const films = [
     "url": "https://archive.org/download/la-mujer-y-la-selva-1941/La%20mujer%20y%20la%20selva%20%281941%29.ia.mp4",
     "genres": [
       "aventura"
-    ]
+    ],
+    "plot": "una mujer acaba secuestrada tras una partida de cartas y se enamora del hombre que la retiene."
   }
 ]

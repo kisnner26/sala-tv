@@ -42,3 +42,4 @@ assert.deepEqual(selectFilms(sample,{1:{later:120},2:{later:170}},8),[sample[2],
 assert.equal(recommend(sample,[],{1:{rating:1}})[0].id,4)
 assert.ok(!recommend(sample,[],{1:{rating:-1}}).some(f=>f.id===1))
 assert.equal(recommend(sample,[],{1:{rating:-1}}).at(-1).id,4)
+assert.ok(catalog.every(f=>f.plot.length>40))
