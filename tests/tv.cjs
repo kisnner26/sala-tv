@@ -12,6 +12,8 @@ const {pathToFileURL}=require('node:url')
   const count=()=>p.locator('.card').count()
   const url=pathToFileURL(process.cwd()+'/app/index.html').href
   await p.goto(url)
+  await p.locator("#device").click()
+  await keys("Escape","ArrowDown","ArrowDown")
   if(process.env.CAPTURE)await p.screenshot({path:'sala.jpg'})
   await keys('ArrowRight','Enter','ArrowUp','ArrowRight','Enter')
   assert.equal(await count(),15)

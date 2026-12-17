@@ -1,4 +1,33 @@
 const $ = s => document.querySelector(s)
+const device=$('#device')
+if(window.tizen){
+  const api=document.createElement('script')
+  api.src='$WEBAPIS/webapis/webapis.js'
+  document.head.appendChild(api)
+}
+function readDevice(getter){
+  try{return getter() || 'sin datos'}catch{return 'sin datos'}
+}
+device.onclick=()=>{
+  opener=device
+  menu.textContent=''
+  menu.hidden=false
+  const panel=document.createElement('div')
+  panel.className='info'
+  const lines=window.tizen?[
+    'modelo · '+readDevice(()=>webapis.productinfo.getModel()),
+    'plataforma · '+readDevice(()=>webapis.productinfo.getModelCode()),
+    'tizen · '+readDevice(()=>tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version'))
+  ]:['vista previa en navegador']
+  lines.push('sala 1.1 · '+films.length+' películas', 'ok reproduce o pausa · atrás vuelve', 'izquierda y derecha saltan 15 segundos')
+  panel.textContent=lines.join('\n')
+  const close=document.createElement('button')
+  close.textContent='volver'
+  close.onclick=()=>{menu.hidden=true;device.focus()}
+  panel.appendChild(close)
+  menu.appendChild(panel)
+  close.focus()
+}
 const tabs = Array.from(document.querySelectorAll('nav button'))
 const player = $('aside'), rail = $('#rail'), menu = $('#menu')
 const search = $('#search'), tools = $('#tools')
@@ -136,6 +165,7 @@ document.onkeydown=e=>{
   }
   const el=document.activeElement, card=el.classList.contains('card')
   if(!menu.hidden){
+    if(k===9){e.preventDefault();return}
     if(back){e.preventDefault();menu.hidden=true;opener.focus()}
     if(k>=37 && k<=40){
       e.preventDefault()
@@ -157,8 +187,11 @@ document.onkeydown=e=>{
   if(k<37 || k>40)return
   e.preventDefault()
   const horizontal=k===37 || k===39, delta=k-38
-  if(tabs.includes(el)){
-    if(horizontal)move(tabs,el,delta)
+  if(el===device){
+    if(k===37)tabs[tabs.length-1].focus()
+    if(k===40)active().focus()
+  }else if(tabs.includes(el)){
+    if(horizontal)move([...tabs,device],el,delta)
     else if(k===40){
       if(el!==active())el.click()
       else if(grid())visible(tools)[0].focus()
