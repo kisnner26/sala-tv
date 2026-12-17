@@ -50,6 +50,9 @@ function createPlayer(save, onClose, adjacent) {
   }
   function fail() {
     if (!film || failed) return
+    if(film.fallback && video.src===streamURL(film.url)){
+      return open(film,video.currentTime||start,true)
+    }
     failed=true
     clearTimeout(watchdog)
     persist()
@@ -75,7 +78,7 @@ function createPlayer(save, onClose, adjacent) {
       if(current===generation && error.name!=='AbortError') fail()
     })
   }
-  function open(item, seconds) {
+  function open(item, seconds, backup=false) {
     clearTimeout(warm)
     generation++
     cursor=-1
@@ -86,7 +89,7 @@ function createPlayer(save, onClose, adjacent) {
     failed=false
     waiting()
     try {
-      const url=streamURL(item.url)
+      const url=streamURL(backup?item.fallback:item.url)
       if(refresh || video.src!==url) video.src=url
       else if(video.readyState) seekStart()
       run()
