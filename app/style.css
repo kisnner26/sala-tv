@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+body{margin:0;background:#100e13;color:#fff7ed;font:1.55vw 'Avenir Next',Arial,sans-serif;overflow:hidden}
+body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(0deg,#0c0b11 2%,rgba(16,11,16,.78) 27%,transparent 65%,#100c1255),linear-gradient(90deg,#120d14ef,#150f18a8 36%,transparent 74%),url(hero.jpg) center top/cover}
+header,nav,article div,button,#rail,strong{display:flex;align-items:center}
+header{margin:4.7vh 5vw;justify-content:space-between}
+strong{font:bold 3.1vw Arial;letter-spacing:-.19vw}
+i{display:inline-block;width:2vw;height:2vw;transform:skew(-19deg);border-left:.53vw solid;border-right:.53vw solid;color:#ffba79;margin-right:.85vw}
+time{font-variant-numeric:tabular-nums}
+nav,button,.card,output{background:rgba(34,26,34,.66);border:1px solid #fff4;border-radius:5vw;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+nav{padding:.32vw}
+button{color:inherit;font:600 1.38vw Arial;padding:1vw 1.65vw;cursor:pointer}
+nav button{background:transparent;border:none;backdrop-filter:none}
+nav [aria-current=true]{background:#fff2}
+button:focus{outline:.23vw solid #ffc184;outline-offset:.27vw}
+article,section{position:absolute;left:5vw;right:5vw;bottom:37vh}
+small{color:#ffcb98;letter-spacing:.17em;text-transform:uppercase;font:bold 1.16vw Arial}
+h1{font:normal 6.9vw/1 Georgia,serif;letter-spacing:-.055em;margin:1vw 0;text-shadow:0 2px 15px #0005}
+p{margin:1vw 0 2vw;max-width:44vw;line-height:1.4;text-shadow:0 1px 6px #000}
+article button{margin-right:1.2vw;padding:1.15vw 2vw;font-size:1.55vw}
+#play{background:#fff4e6;color:#20171a}
+b{border:.65vw solid transparent;border-left:1vw solid;margin-right:.22vw}
+section{bottom:5.5vh}
+h2{font-size:1.72vw;margin:0 0 1.4vw}
+.card{flex:none;position:relative;width:17vw;height:10.8vw;padding:0;margin-right:1.25vw;overflow:hidden;border-radius:1.15vw;text-align:left;transition:transform .18s}
+.card:focus{transform:scale(1.035)}
+img,.card span,video,aside{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card span{display:flex;align-items:end;padding:1vw;background:linear-gradient(transparent 25%,#100c13ed);text-shadow:0 1px 5px black}
+aside{background:black}
+video{object-fit:contain}
+output{position:absolute;bottom:8%;left:10%;width:80%;padding:1.5vw;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body.alternate:before{background:linear-gradient(0deg,#0c0b11,transparent 80%),linear-gradient(90deg,#100e13ed,#100e1333),var(--art) center/cover;filter:blur(.65vw);transform:scale(1.05)}

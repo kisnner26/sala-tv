@@ -15,7 +15,7 @@ const films = [
   },
   {
     "id": 50,
-    "title": "la otra –",
+    "title": "la otra",
     "year": "1946",
     "minutes": 98,
     "url": "https://archive.org/download/la-otra-1946-hd/La%20Otra%20-%20%281946%29%20-%20HD.ia.mp4"
@@ -225,7 +225,7 @@ const films = [
   },
   {
     "id": 89,
-    "title": "el esqueleto de la señora morales –",
+    "title": "el esqueleto de la señora morales",
     "year": "1960",
     "minutes": 84,
     "url": "https://archive.org/download/el-esqueleto-de-la-senora-morales-1960/El%20esqueleto%20de%20la%20se%C3%B1ora%20Morales%20-%20%281960%29.mp4"
