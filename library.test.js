@@ -23,6 +23,7 @@ for(const f of catalog){
   assert.ok(f.genres.length && f.minutes>0 && f.title)
   assert.ok(fs.existsSync('app/art/'+f.id+'.jpg'))
   streamURL(f.url)
+  if(f.fallback)streamURL(f.fallback)
 }
 const {recommend}=require('./app/library')
 const sample=['acción','romance','terror','acción','romance'].map((g,i)=>({id:i,genres:[g],minutes:100,year:2020}))
@@ -47,4 +48,10 @@ for(const f of future){
   assert.ok(f.plot.trim().length>25,f.title)
   assert.match(f.art,/^stills\/[a-z0-9-]+\.jpg$/)
   assert.ok(fs.statSync('app/'+f.art).size>1000)
+}
+const recent=browse(catalog,{},4,{recent:true})
+assert.ok(recent.every(f=>f.year>=2023))
+for(const duration of [3,4]){
+  const results=browse(catalog,{},4,{recent:true,duration})
+  assert.ok(results.length && results.every(f=>!!f.short===(duration===4)))
 }

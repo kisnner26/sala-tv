@@ -1,5 +1,183 @@
 const films = [
   {
+    "id": 324,
+    "title": "casa de orates",
+    "year": 2025,
+    "minutes": 109,
+    "genres": [
+      "drama"
+    ],
+    "url": "https://archive.org/download/casa-de-orates/Casa%20de%20Orates_12mbps.ia.mp4",
+    "plot": "los días se repiten en un hospital psiquiátrico hasta que cuesta distinguir la rutina de los pacientes de la de sus médicos. una adaptación libre de la sala número seis, de chéjov.",
+    "creator": "Nico Castañeda",
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "short": false,
+    "fallback": "https://archive.org/download/casa-de-orates/Casa%20de%20Orates_12mbps.mp4"
+  },
+  {
+    "id": 385,
+    "title": "¡visite eternia!",
+    "year": 2026,
+    "minutes": 5,
+    "genres": [
+      "animación",
+      "aventura"
+    ],
+    "url": "https://archive.org/download/visite-eternia-2026/Visite%20Eternia%21%20%282026%29.ia.mp4",
+    "plot": "un grupo de jóvenes cineastas da vida a las figuras de eternia, fotograma a fotograma, en un viaje animado por su universo de fantasía.",
+    "creator": "Fotogramas y Viñetas",
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "short": true,
+    "fallback": "https://archive.org/download/visite-eternia-2026/Visite%20Eternia%21%20%282026%29.mp4"
+  },
+  {
+    "id": 373,
+    "title": "el regalo",
+    "year": 2025,
+    "minutes": 7,
+    "genres": [
+      "fantasía",
+      "drama"
+    ],
+    "url": "https://archive.org/download/el-regalo_202509/El%20regalo-.ia.mp4",
+    "plot": "tras una ruptura, un hombre encuentra una caja que le regaló su abuela cuando era niño. al abrirla descubre una segunda oportunidad para volver al pasado.",
+    "creator": "Leonardo Sandoval /Club de cine Tucumán / Angel's films",
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "short": true,
+    "fallback": "https://archive.org/download/el-regalo_202509/El%20regalo-.mp4"
+  },
+  {
+    "id": 364,
+    "title": "la maldición de geppetto",
+    "year": 2025,
+    "minutes": 12,
+    "genres": [
+      "terror",
+      "fantasía"
+    ],
+    "url": "https://archive.org/download/gepettos-curse-2025-labo-fy-v/Gepetto%C2%B4s%20Curse%20%282025%29%20Labo%20FyV.ia.mp4",
+    "plot": "un artesano consigue darle vida a su creación. lo que parecía un milagro se convierte en una pesadilla en esta versión oscura del cuento de pinocho.",
+    "creator": "Fotogramas y Viñetas",
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "short": true,
+    "fallback": "https://archive.org/download/gepettos-curse-2025-labo-fy-v/Gepetto%C2%B4s%20Curse%20%282025%29%20Labo%20FyV.mp4"
+  },
+  {
+    "id": 374,
+    "title": "el último retrovisor",
+    "year": 2025,
+    "minutes": 2,
+    "genres": [
+      "suspenso"
+    ],
+    "url": "https://archive.org/download/el-ultimo-retrovisor-21-9/El%20ultimo%20%20retrovisor%20%2021%2C9.mp4",
+    "plot": "una mujer sale de una fiesta y se dispone a conducir. antes de arrancar, algo en el espejo retrovisor transforma su viaje de vuelta en una pesadilla.",
+    "creator": "Leonardo Sandoval /Club de cine Tucumán /Angels films",
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "short": true
+  },
+  {
+    "id": 348,
+    "title": "sin retirada",
+    "year": 2024,
+    "minutes": 11,
+    "genres": [
+      "drama"
+    ],
+    "url": "https://archive.org/download/sin-retirada/sin%20retirada.mp4",
+    "plot": "un veterano de malvinas vuelve sobre sus pasos y entrelaza los recuerdos de la escuela con la guerra que marcó su vida.",
+    "creator": "Leonardo sandoval - Club de cine Tucumán - Angel's films",
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "short": true
+  },
+  {
+    "id": 352,
+    "title": "dulce duelo",
+    "year": 2024,
+    "minutes": 3,
+    "genres": [
+      "comedia"
+    ],
+    "url": "https://archive.org/download/dulce-duelo/Dulce%20Duelo%20_.mp4",
+    "plot": "dos rivales avanzan por la llanura con la seriedad de los pistoleros del viejo oeste. el desafío esconde una sorpresa mucho más dulce.",
+    "creator": "Leonardo sandoval - Club de cine Tucumán - Angel's films",
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "short": true
+  },
+  {
+    "id": 399,
+    "title": "a lavandeira",
+    "year": 2024,
+    "minutes": 19,
+    "genres": [
+      "terror"
+    ],
+    "url": "https://archive.org/download/a-lavandeira-2024-labo-fy-v/A%20Lavandeira%20%282024%29%20Labo%20FyV.ia.mp4",
+    "plot": "una leyenda gallega sobre una lavandera cobra vida en un paisaje donde salir a investigar puede costar demasiado caro.",
+    "creator": "Fotogramas y Viñetas",
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "short": true,
+    "fallback": "https://archive.org/download/a-lavandeira-2024-labo-fy-v/A%20Lavandeira%20%282024%29%20Labo%20FyV.mp4"
+  },
+  {
+    "id": 382,
+    "title": "el patio vacío",
+    "year": 2024,
+    "minutes": 1,
+    "genres": [
+      "fantasía"
+    ],
+    "url": "https://archive.org/download/el-patio-vacio/EL%20PATIO%20VACIO.ia.mp4",
+    "plot": "un patio visto en sueños se transforma en un espacio inquietante donde las reglas de lo cotidiano dejan de funcionar.",
+    "creator": "Gabriel Poiré; Marcelo Altalef",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "short": true,
+    "fallback": "https://archive.org/download/el-patio-vacio/EL%20PATIO%20VACIO.mp4"
+  },
+  {
+    "id": 398,
+    "title": "titúlelo volando",
+    "year": 2024,
+    "minutes": 2,
+    "genres": [
+      "fantasía"
+    ],
+    "url": "https://archive.org/download/titu-lelo-volando/TITU%CC%81LELO%20VOLANDO.ia.mp4",
+    "plot": "un sueño de vuelo inspira este recorrido experimental entre nubes y paisajes en el que se pierde la noción de la realidad.",
+    "creator": "Marcelo Altalef; Gabriel Poiré",
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "short": true,
+    "fallback": "https://archive.org/download/titu-lelo-volando/TITU%CC%81LELO%20VOLANDO.mp4"
+  },
+  {
+    "id": 333,
+    "title": "contrasonido",
+    "year": 2023,
+    "minutes": 23,
+    "genres": [
+      "documental"
+    ],
+    "url": "https://archive.org/download/contrasonido/05%20CONTRASONIDO%20-%20Marian%20Ram%C3%A9ntol%20%26%20Cesc%20Fortuny%20-%202023.mp4",
+    "plot": "músicos de barcelona y argentina exploran la escena experimental y las dificultades de encontrar espacios y apoyo para sonidos poco convencionales.",
+    "creator": "La Náusea Producciones",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "short": true
+  },
+  {
+    "id": 311,
+    "title": "no vaya a ser que creas",
+    "year": 2023,
+    "minutes": 3,
+    "genres": [
+      "drama"
+    ],
+    "url": "https://archive.org/download/no-vaya-a-ser-que-creas/No%20vaya%20a%20ser%20que%20creas.mp4",
+    "plot": "las mujeres de una residencia se reúnen para poner en escena un mensaje colectivo contra la violencia hacia las mujeres.",
+    "creator": "Residencia Santa María",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "short": true
+  },
+  {
     "id": 208,
     "title": "wing it!",
     "year": 2023,

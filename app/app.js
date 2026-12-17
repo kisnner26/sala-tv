@@ -36,7 +36,7 @@ const actions = ()=>visible($('article div'))
 const genres = [...new Set(films.flatMap(f=>f.genres))].sort()
 const options = {
   genre:['todos los géneros',...genres],
-  length:['duración','hasta 90 min','más de 90 min'],
+  length:['duración','hasta 90 min','más de 90 min','largometrajes','cortos'],
   order:['orden original','título a–z','más recientes','más cortas']
 }
 let section=0, index=0, list=films, saved={}, filters={}, previous, opener
@@ -129,7 +129,7 @@ function details(){
   document.body.classList.toggle('wing',film?.id===208)
   if(film) document.body.style.setProperty('--art','url(art/'+film.id+'.jpg)')
   $('article div').style.display=film?'flex':'none'
-  $('small').textContent=film?[film.year,film.minutes+' min',film.short?'corto · blender studio':'',...film.genres].filter(Boolean).join('   ·   '):''
+  $('small').textContent=film?[film.year,film.minutes+' min',film.short?'corto':'',...film.genres].filter(Boolean).join('   ·   '):''
   $('h1').textContent=film?film.title:grid()?'sin resultados':active().textContent
   $('h1').style.fontSize=film && film.title.length>17?'4.2vw':''
   $('p').textContent=film ? (film.reason?film.reason+' · ':'')+film.plot :
@@ -138,7 +138,7 @@ function details(){
     $('#later').textContent=saved[film.id]?.later?'en tu lista':'ver después'
     $('#later').setAttribute('aria-pressed',!!saved[film.id]?.later)
   }
-  $('em').textContent=film?(grid()?[film.year,film.minutes+' min',film.short?'corto · blender studio':'',...film.genres].filter(Boolean).join('  ·  '):(index+1)+' / '+list.length):''
+  $('em').textContent=film?(grid()?[film.year,film.minutes+' min',film.short?'corto':'',...film.genres].filter(Boolean).join('  ·  '):(index+1)+' / '+list.length):''
   $('h2').textContent=grid()?(list.length?'página '+(1+Math.floor(index/15))+' de '+Math.ceil(list.length/15)+'    ·    '+list.length+' títulos':'probá otro título o limpiá los filtros'):film?(section?active().textContent:'disponibles ahora'):''
   if(!film)return
   const state=saved[film.id]||{}
@@ -157,7 +157,7 @@ function render(target){
   document.body.classList.toggle('future',section===7)
   search.hidden=section!==5 && section!==7
   search.placeholder=section===7?'título o dirección':'buscar por título'
-  for(const name of ['genre','order','length','unseen']) $('#'+name).hidden=section===7
+  for(const name of ['genre','order','length','unseen','recent']) $('#'+name).hidden=section===7
   $('#wishlist').hidden=$('#year').hidden=section!==7
   $('#wishlist').setAttribute('aria-pressed',!!filters.wish)
   $('#year').textContent=filters.year||'todos los años'
@@ -165,6 +165,7 @@ function render(target){
   $('#genre').textContent=filters.genre||options.genre[0]
   $('#length').textContent=options.length[filters.duration||0]
   $('#order').textContent=options.order[filters.order||0]
+  $('#recent').setAttribute('aria-pressed',!!filters.recent)
   $('#unseen').setAttribute('aria-pressed',!!filters.unseen)
   rail.textContent=''
   const start=grid()?15*Math.floor(index/15):Math.max(0,Math.min(index-2,list.length-5))
@@ -207,6 +208,7 @@ tabs.forEach(tab=>tab.onclick=()=>{
 function apply(target){index=0;render(target)}
 search.oninput=()=>{filters.query=search.value;apply(search)}
 $('#reset').onclick=()=>{filters={};search.value='';apply($('#reset'))}
+$('#recent').onclick=()=>{filters.recent=!filters.recent;apply($('#recent'))}
 $('#unseen').onclick=()=>{filters.unseen=!filters.unseen;apply($('#unseen'))}
 for(const key of Object.keys(options)){
   const control=$('#'+key)
