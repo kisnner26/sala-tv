@@ -105,3 +105,5 @@ si el navegador avisa que se perdió la red, sala aprovecha el video ya descarga
 si el video deja de avanzar con conexión, sala intenta recuperar la posición y usa una fuente alternativa cuando existe. tras varios cortes seguidos, espera a tener más video descargado antes de continuar. una fuente caída o una conexión más lenta que el video aún pueden interrumpirlo.
 
 ejecutá `node tests/recovery.cjs` con chrome, playwright y ffmpeg para simular cortes, congelamiento, saltos, pausa y cambio de película.
+
+si el navegador ofrece un contador de fotogramas que funciona, sala vigila también la imagen. si el reloj avanza 12 segundos sin nuevos fotogramas, intenta volver al último punto visible registrado. no se comparan los píxeles de las escenas. cuando falla la decodificación, sala limita los reintentos automáticos y permite reintentar con ok.
