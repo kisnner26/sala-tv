@@ -106,7 +106,31 @@ const file=require('node:path').join(require('node:os').tmpdir(),'sala-recovery-
     assert.equal(await video.evaluate(v=>v.src),await page.evaluate(()=>streamURL(films[1].url)))
     assert.ok(await video.evaluate(v=>!v.paused && v.currentTime<10))
     await page.keyboard.press('Escape')
-    console.log('recuperación, pausa y cambio de película correctos')
+    // Un error de decodificación persistente no debe generar un bucle.
+    await page.evaluate(()=>playback.open({...films[0],fallback:null},60))
+    const playing=()=>page.waitForFunction(()=>{
+      const v=document.querySelector('iframe').contentDocument.querySelector('video')
+      return v.currentTime>=60 && v.readyState>=2 && !v.paused
+    },null,{timeout:5000})
+    const decoderError=()=>video.evaluate(v=>{
+      Object.defineProperty(v,'error',{configurable:true,value:{code:3}})
+      v.dispatchEvent(new Event('error'))
+      delete v.error
+    })
+    await playing()
+    const initial=runs
+    await decoderError()
+    await playing()
+    assert.ok(runs>initial)
+    const recovered=runs
+    await decoderError()
+    await page.getByText(/ok para reintentar/).waitFor({timeout:2000})
+    await page.waitForTimeout(2000)
+    assert.equal(runs,recovered)
+    await page.keyboard.press('Enter')
+    await playing()
+    await page.keyboard.press('Escape')
+    console.log('recuperación, pausa, cambio de película y límite del decodificador correctos')
   }finally{
     if(fs.existsSync(file))fs.unlinkSync(file)
     await browser.close()
