@@ -10,6 +10,12 @@ flechas para navegar, ok para reproducir o pausar, izquierda y derecha para salt
 
 en ficha podés leer la sinopsis, guardar para después y marcar me gusta o no me gusta. los datos quedan en el dispositivo. el icono de desarrollo está en app/icon.png y su diseño editable en design/sala.svg.
 
+## menú lateral
+
+desde reproducir o la primera película, pulsá izquierda. recorré el menú con arriba y abajo. ok o derecha abre la sección. atrás recupera el foco anterior. en mi biblioteca están seguir viendo, ver después, favoritas e historial.
+
+![menú de sala](menu.jpg)
+
 ## instalación de desarrollo
 
 1. instalá tizen studio con tv extension y samsung certificate extension. conectá mac y tv a la misma red.
@@ -38,7 +44,7 @@ pruebas de lógica con `node --test`.
 
 en la versión 1.4 se añadieron 33 largometrajes. se comprobó el inicio en chrome, la duración declarada, una muestra de audio con detección automática de español y un fotograma a unos 95 segundos del final. son archivos de terceros. esas pruebas no verifican la integridad de todas las escenas, los derechos de los usuarios que subieron el material, la permanencia de los enlaces ni la ausencia de publicidad incrustada.
 
- combiná el filtro de año con duración para separar cortos y largometrajes. las 12 incorporaciones independientes incluyen autor y licencia declarada en el catálogo. siete tienen una segunda codificación de respaldo en el mismo servidor. catálogo abre una página de 15 películas. subí a la fila de filtros para combinar género, duración y títulos sin empezar. ordená por nombre, año o duración. buscar ignora tildes. desde la última fila bajá a las acciones y otra vez para avanzar de página. para retroceder cruzá el primer título hacia la izquierda.
+ combiná el filtro de año con duración para separar cortos y largometrajes. las 12 incorporaciones independientes incluyen autor y licencia declarada en el catálogo. siete tienen una segunda codificación de respaldo en el mismo servidor. películas abre una página de 15 películas. subí a la fila de filtros para combinar género, duración y títulos sin empezar. ordená por nombre, año o duración. buscar ignora tildes. desde la última fila bajá a las acciones y otra vez para avanzar de página. para retroceder cruzá el primer título hacia la izquierda.
 
 el reproductor solo admite enlaces directos mp4 de archive.org. no integra anuncios, ventanas externas ni reproductores de terceros. al mantener la selección durante 800 ms se solicitan los metadatos del video. el tiempo de inicio depende del servidor, la red y la ubicación de los metadatos en el archivo. si falla la carga, ok vuelve a intentar. el contenido grabado en cada archivo puede variar.
 
