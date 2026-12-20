@@ -41,7 +41,11 @@
 <div class="copy"><small id="meta"></small><h2 id="filmTitle"></h2><div id="plot"></div><div id="status"></div></div>
 <div id="choices"><button id="watch"></button><button id="queue"></button><button id="like">me gusta</button><button id="dislike">no me gusta</button><button id="dismiss">volver</button></div>
 </div></div>
-<aside hidden><iframe title="reproductor" sandbox="allow-same-origin" tabindex="-1" referrerpolicy="no-referrer"></iframe><output><span></span><progress max="1"></progress></output></aside>
+<aside hidden><iframe title="reproductor" sandbox="allow-same-origin" tabindex="-1" referrerpolicy="no-referrer"></iframe><div id="controls" role="group" aria-label="reproducción">
+<div id="caption"><div id="now"></div><div id="notice" role="status"></div></div>
+<div id="scrub"><span id="elapsed"></span><input type="range" id="timeline" min="0" max="1" step="0.1" value="0" tabindex="-1" aria-label="posición"><span id="remaining"></span></div>
+<div id="transport"><input type="range" min="0" max="100" id="gain" tabindex="-1" aria-label="volumen"></div>
+</div></aside>
 <script src="catalog.js"></script>
 <script src="upcoming.js"></script>
 <script src="library.js"></script>
