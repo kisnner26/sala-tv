@@ -383,3 +383,30 @@ function createPlayer(save, onClose, adjacent) {
     },800)
   }}
 }
+
+// Solo confiar en contadores que ya hayan demostrado que avanzan.
+function frameMonitor(){
+  let previous, lastTime, lastSample, confirmed=false
+  function reset(){
+    previous=lastTime=lastSample=undefined
+    confirmed=false
+  }
+  function sample(frames,time){
+    if(!Number.isFinite(frames) || frames<0 || !Number.isFinite(time)){
+      reset()
+      return
+    }
+    if(previous===undefined || frames<previous || time<lastSample || time-lastSample>2){
+      confirmed=false
+      lastTime=time
+    }else if(frames>previous){
+      confirmed=true
+      lastTime=time
+    }
+    previous=frames
+    lastSample=time
+    if(confirmed && time-lastTime>=12)return lastTime
+  }
+  return {sample,reset}
+}
+if(typeof module!=='undefined')module.exports={frameMonitor}
