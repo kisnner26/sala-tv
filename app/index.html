@@ -6,9 +6,21 @@
 <link rel="preconnect" href="https://archive.org">
 <title>sala</title>
 <link rel="stylesheet" href="style.css">
-<header><strong><img class="brand" src="icon.png" alt="">sala</strong>
-<nav><button>inicio</button><button data-tab="4">catálogo</button><button data-tab="5">buscar</button><button data-tab="1">seguir viendo</button><button data-tab="8">ver después</button><button data-tab="2">favoritas</button><button data-tab="3">historial</button><button data-tab="6">para ti</button><button data-tab="7">próximas</button></nav>
-<button id="device" aria-label="información del equipo"><time></time> <span>info</span></button></header>
+<header><strong><img class="brand" src="icon.png" alt="">sala</strong><time></time></header>
+<nav aria-label="principal">
+<button data-tab="0" aria-label="inicio"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg><span>inicio</span></button>
+<button data-tab="5" aria-label="buscar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17L22 22M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10"/></svg><span>buscar</span></button>
+<button data-tab="4" aria-label="películas"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4H21V20H3ZM7 4V20M17 4V20M3 9H7M17 9H21M3 15H7M17 15H21"/></svg><span>películas</span></button>
+<button data-tab="6" aria-label="para ti"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 3Q11 12 2 13Q11 13 11 22Q12 13 20 13Q11 12 11 3ZM19 2V8M16 5H22"/></svg><span>para ti</span></button>
+<button data-tab="7" aria-label="próximas"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5H20V21H4ZM8 3V7M16 3V7M4 10H20M8 15H12"/></svg><span>próximas</span></button>
+<button id="library" aria-label="mi biblioteca"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3H19V21L12 16L5 21Z"/></svg><span>mi biblioteca</span></button>
+<button id="device" aria-label="información"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 11V16M12 7V7.5"/></svg><span>información</span></button>
+<button id="returnNav" aria-label="volver"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4M11 5L4 12L11 19"/></svg><span>volver</span></button>
+<button data-tab="1" aria-label="seguir viendo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M10 8L16 12L10 16Z"/></svg><span>seguir viendo</span></button>
+<button data-tab="8" aria-label="ver después"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3H19V21L12 16L5 21Z"/></svg><span>ver después</span></button>
+<button data-tab="2" aria-label="favoritas"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21L3 12C-2 4 8 0 12 7C16 0 26 4 21 12Z"/></svg><span>favoritas</span></button>
+<button data-tab="3" aria-label="historial"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 6V12L16 14"/></svg><span>historial</span></button>
+</nav>
 <main>
 <div id="tools" hidden>
 <input id="search" type="search" maxlength="45" aria-label="buscar película" placeholder="buscar por título">
@@ -19,7 +31,7 @@
 <small></small>
 <h1></h1>
 <p></p>
-<div><button id="play"><b></b><span></span></button><button id="save"></button><button id="more">ficha</button><button id="later">ver después</button><button id="restart">desde el inicio</button><button id="remove">quitar del historial</button><button id="random">al azar</button></div>
+<div><button id="play"><b></b><span></span></button><button id="more"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 11V16M12 7V7.5"/></svg>ficha</button><button id="save"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21L3 12C-2 4 8 0 12 7C16 0 26 4 21 12Z"/></svg></button><button id="later"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3H19V21L12 16L5 21Z"/></svg></button><button id="restart">desde el inicio</button><button id="remove">quitar del historial</button><button id="random" aria-label="al azar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6H6C11 6 13 18 18 18H21M18 15L21 18L18 21M3 18H6L9 15M15 8L17 6H21M18 3L21 6L18 9"/></svg></button></div>
 </article>
 <section><h2></h2><em></em><div id="rail"></div></section>
 </main>

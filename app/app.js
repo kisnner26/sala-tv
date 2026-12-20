@@ -19,7 +19,7 @@ device.onclick=()=>{
     'plataforma · '+readDevice(()=>webapis.productinfo.getModelCode()),
     'tizen · '+readDevice(()=>tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version'))
   ]:['vista previa en navegador']
-  lines.push('sala 1.3 · '+films.length+' películas', 'ok reproduce o pausa · atrás vuelve', 'izquierda y derecha saltan 15 segundos')
+  lines.push('sala 1.5 · '+films.length+' películas', 'ok reproduce o pausa · atrás vuelve', 'izquierda y derecha saltan 15 segundos')
   panel.textContent=lines.join('\n')
   const close=document.createElement('button')
   close.textContent='volver'
@@ -28,7 +28,24 @@ device.onclick=()=>{
   menu.appendChild(panel)
   close.focus()
 }
-const tabs = Array.from(document.querySelectorAll('nav button'))
+const tabs = Array.from(document.querySelectorAll('nav [data-tab]'))
+const sidebar=$('nav')
+const library=$('#library')
+const inLibrary=()=>[1,2,3,8].includes(section)
+function libraryMode(enabled){
+  const buttons=Array.from(sidebar.children)
+  buttons.forEach((button,i)=>button.hidden=(i>=buttons.indexOf($('#returnNav')))!==enabled)
+  library.setAttribute('aria-expanded',enabled)
+  library.setAttribute('aria-current',inLibrary())
+}
+let navOrigin
+function enterNav(){
+  navOrigin=document.activeElement
+  libraryMode(inLibrary())
+  active().focus()
+}
+library.onclick=()=>{libraryMode(true);(inLibrary()?active():$('[data-tab="1"]')).focus()}
+$('#returnNav').onclick=()=>{libraryMode(false);library.focus()}
 const player = $('aside'), rail = $('#rail'), menu = $('#menu')
 const search = $('#search'), tools = $('#tools')
 const visible = parent => Array.from(parent.children).filter(el=>!el.hidden)
@@ -119,6 +136,7 @@ function details(){
   const film=list[index]
   playback.prepare(film?.url?film:null)
   if(section===7){
+    document.body.classList.remove('alternate','wing')
     $('article div').style.display='none'
     $('h1').textContent=film?film.title:'sin resultados'
     $('h2').textContent='sin reproducción · '+list.length+' fichas'
@@ -136,7 +154,7 @@ function details(){
   $('p').textContent=film ? (film.reason?film.reason+' · ':'')+film.plot :
     ({1:'aquí aparecerán las películas que dejés a medias.',2:'guardá una película desde inicio.',3:'aquí aparecerán las películas que veás.',8:'elegí ver después en la ficha de una película.'})[section]||'ya exploraste todos los títulos disponibles.'
   if(film){
-    $('#later').textContent=saved[film.id]?.later?'en tu lista':'ver después'
+    $('#later').setAttribute('aria-label',saved[film.id]?.later?'quitar de mi lista':'ver después')
     $('#later').setAttribute('aria-pressed',!!saved[film.id]?.later)
   }
   $('em').textContent=film?(grid()?[film.year,film.minutes+' min',film.short?'corto':'',...film.genres].filter(Boolean).join('  ·  '):(index+1)+' / '+list.length):''
@@ -144,7 +162,8 @@ function details(){
   if(!film)return
   const state=saved[film.id]||{}
   $('#play span').textContent=state.time?'continuar '+clock(state.time):'reproducir'
-  $('#save').textContent=state.favorite?'quitar de favoritas':'+ favoritas'
+  $('#save').setAttribute('aria-label',state.favorite?'quitar de favoritas':'favoritas')
+  $('#save').setAttribute('aria-pressed',!!state.favorite)
   $('#restart').hidden=!state.time
   $('#remove').hidden=section!==3 && section!==1
   $('#random').hidden=list.length<2 || (section!==0 && !grid())
@@ -162,6 +181,7 @@ function render(target){
   $('#wishlist').hidden=$('#year').hidden=section!==7
   $('#wishlist').setAttribute('aria-pressed',!!filters.wish)
   $('#year').textContent=filters.year||'todos los años'
+  libraryMode(false)
   tabs.forEach(tab=>tab.setAttribute('aria-current',tab===active()))
   $('#genre').textContent=filters.genre||options.genre[0]
   $('#length').textContent=options.length[filters.duration||0]
@@ -197,7 +217,9 @@ function render(target){
   details()
   if(target==='rail')target=rail.children[index-start]
   if(!list.length && !tools.contains(target)) target=grid()?$('#reset'):active()
+  if(sidebar.contains(target))libraryMode(inLibrary())
   if(!target || target.hidden) target=section===7?search:$('#play')
+  navOrigin=null
   target.focus()
 }
 tabs.forEach(tab=>tab.onclick=()=>{
@@ -294,6 +316,24 @@ document.onkeydown=e=>{
     }
     return
   }
+  if(sidebar.contains(el)){
+    if(!back && (k<37 || k>40))return
+    e.preventDefault()
+    if(k===38 || k===40)return move(visible(sidebar),el,k-39)
+    if(back || k===37){
+      if(library.hidden)return $('#returnNav').click()
+      if(navOrigin?.isConnected && !navOrigin.hidden){
+        const origin=navOrigin
+        navOrigin=null
+        libraryMode(false)
+        return origin.focus()
+      }
+      if(!list.length && !grid())return tabs[0].click()
+      return render(grid()?'rail':$('#play'))
+    }
+    if(el===active() && list.length)return render(grid()?'rail':$('#play'))
+    return el.click()
+  }
   if(el===search){
     if(k===13 || k===65376){e.preventDefault();return render('rail')}
     if(k===8 || (k===37 && search.selectionStart) || (k===39 && search.selectionEnd<search.value.length))return
@@ -308,19 +348,10 @@ document.onkeydown=e=>{
   if(k<37 || k>40)return
   e.preventDefault()
   const horizontal=k===37 || k===39, delta=k-38
-  if(el===device){
-    if(k===37)tabs[tabs.length-1].focus()
-    if(k===40)active().focus()
-  }else if(tabs.includes(el)){
-    if(horizontal)move([...tabs,device],el,delta)
-    else if(k===40){
-      if(el!==active())el.click()
-      else if(grid())visible(tools)[0].focus()
-      else if(list.length)$('#play').focus()
-    }
-  }else if(tools.contains(el)){
+  if(k===37 && (el===actions()[0] || el===visible(tools)[0] || (card && index===0)))return enterNav()
+  if(tools.contains(el)){
     if(horizontal)move(visible(tools),el,delta)
-    else if(k===38)active().focus()
+    else if(k===38)enterNav()
     else if(list.length)render('rail')
   }else if(card){
     if(section===7 && !horizontal){
@@ -328,7 +359,10 @@ document.onkeydown=e=>{
       index+=k===38?-5:5
       return render('rail')
     }
-    if(horizontal){index+=delta;render('rail')}
+    if(horizontal){
+      if(k===37 && grid() && index%5===0 && index%15!==0)return enterNav()
+      index+=delta;render('rail')
+    }
     else if(!grid() || (k===40 && (index%15>=10 || index+5>=list.length)))$('#play').focus()
     else if(k===38 && index%15<5)visible(tools)[0].focus()
     else {index+=k===38?-5:5;render('rail')}
@@ -336,7 +370,7 @@ document.onkeydown=e=>{
   else if(grid() && k===40 && (Math.floor(index/15)+1)*15<list.length){
     index=(Math.floor(index/15)+1)*15
     render('rail')
-  }else if(!grid() && k===38)active().focus()
+  }else if(!grid() && k===38)enterNav()
   else render('rail')
 }
 if(window.tizen) for(const key of ['MediaPlayPause','MediaPlay','MediaPause','MediaStop','MediaTrackPrevious','MediaTrackNext','MediaRewind','MediaFastForward']){
