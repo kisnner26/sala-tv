@@ -70,6 +70,249 @@ const films = [
     "quality": "inglés · sin subtítulos en español verificados"
   },
   {
+    "id": "marvel-15",
+    "title": "spider-man",
+    "alias": "el hombre araña marvel",
+    "year": 2002,
+    "minutes": 121,
+    "genres": [
+      "superhéroes",
+      "acción",
+      "ciencia ficción"
+    ],
+    "plot": "una araña modificada le da poderes a peter parker. mientras aprende a usarlos, una tragedia familiar lo obliga a decidir qué clase de héroe quiere ser.",
+    "url": "https://archive.org/download/spider-man-1-1080p-2-75-gb/SpiderMan%201%201080p%202%2C75%20GB.mp4",
+    "quality": "español"
+  },
+  {
+    "id": "marvel-59",
+    "title": "spider-man 2",
+    "alias": "el hombre araña 2 marvel",
+    "year": 2004,
+    "minutes": 136,
+    "genres": [
+      "superhéroes",
+      "acción",
+      "ciencia ficción"
+    ],
+    "plot": "entre los estudios, el trabajo y su vida como héroe, peter empieza a perder sus poderes justo cuando un experimento transforma a otto octavius.",
+    "url": "https://archive.org/download/spider-man.-2.2004.1080p.-blu-ray.-h-264.-aac-rarbg/Spider-man.2.2004.1080p.BluRay.H264.AAC-RARBG.mp4",
+    "quality": "inglés · sin subtítulos en español verificados"
+  },
+  {
+    "id": "marvel-63",
+    "title": "spider-man 3",
+    "alias": "el hombre araña 3 marvel",
+    "year": 2007,
+    "minutes": 139,
+    "genres": [
+      "superhéroes",
+      "acción",
+      "ciencia ficción"
+    ],
+    "plot": "un organismo extraño se adhiere al traje de peter y amplifica sus peores impulsos mientras una pista reabre el caso de la muerte de su tío.",
+    "url": "https://archive.org/download/spider-man.-3.2007.1080p-galeria-descargas/Spider-man.3.2007.1080p-%20GaleriaDescargas.mp4",
+    "quality": "español"
+  },
+  {
+    "id": "marvel-82",
+    "title": "el sorprendente hombre araña",
+    "alias": "the amazing spider-man marvel",
+    "year": 2012,
+    "minutes": 136,
+    "genres": [
+      "superhéroes",
+      "acción",
+      "ciencia ficción"
+    ],
+    "plot": "tras descubrir un maletín de su padre, peter sigue una pista hasta el laboratorio del doctor connors, donde un experimento lo cambia para siempre.",
+    "url": "https://archive.org/download/spider-man-2002_20250830/The%20Amazing%20Spider-Man%20%282012%29.ia.mp4",
+    "quality": "inglés · sin subtítulos en español verificados"
+  },
+  {
+    "id": "marvel-83",
+    "title": "el sorprendente hombre araña 2",
+    "alias": "the amazing spider-man 2 marvel",
+    "year": 2014,
+    "minutes": 142,
+    "genres": [
+      "superhéroes",
+      "acción",
+      "ciencia ficción"
+    ],
+    "plot": "el regreso de harry osborn y la aparición de electro obligan a peter a investigar qué oculta oscorp sobre su familia.",
+    "url": "https://archive.org/download/spider-man-2002_20250830/The%20Amazing%20Spider-Man%202%20Rise%20of%20Electro%20%282014%29.ia.mp4",
+    "quality": "inglés · sin subtítulos en español verificados"
+  },
+  {
+    "id": "marvel-81",
+    "title": "spider-man: de regreso a casa",
+    "alias": "spider-man homecoming marvel",
+    "year": 2017,
+    "minutes": 133,
+    "genres": [
+      "superhéroes",
+      "acción",
+      "ciencia ficción"
+    ],
+    "plot": "peter vuelve al instituto decidido a demostrarle a tony stark que está listo para los vengadores. una red de tráfico de armas alienígenas le da la oportunidad.",
+    "url": "https://archive.org/download/spider-man-2002_20250830/Spider-Man%20Homecoming%20%282017%29.mp4",
+    "quality": "inglés · sin subtítulos en español verificados"
+  },
+  {
+    "id": "marvel-80",
+    "title": "spider-man: lejos de casa",
+    "alias": "spider-man far from home marvel",
+    "year": 2019,
+    "minutes": 129,
+    "genres": [
+      "superhéroes",
+      "acción",
+      "ciencia ficción"
+    ],
+    "plot": "peter quiere disfrutar de un viaje escolar por europa, pero nick fury necesita su ayuda para detener a unas criaturas que arrasan ciudades enteras.",
+    "url": "https://archive.org/download/spider-man-2002_20250830/Spider-Man%20Far%20from%20Home%20%282019%29.mp4",
+    "quality": "inglés · sin subtítulos en español verificados"
+  },
+  {
+    "id": "marvel-77",
+    "title": "spider-man: sin camino a casa",
+    "alias": "spider-man no way home marvel",
+    "year": 2021,
+    "minutes": 148,
+    "genres": [
+      "superhéroes",
+      "acción",
+      "ciencia ficción"
+    ],
+    "plot": "un hechizo para ocultar la identidad de peter falla y abre las puertas de su mundo a enemigos que conocen a otras versiones de spider-man.",
+    "url": "https://archive.org/download/spiderman.-no.-way.-home.-2021.-bluray.-2160p.-av-1.10bit.-ac-3.5.1-uh/Spiderman.No.Way.Home.2021.Bluray.2160p.AV1.10bit.AC3.5.1-UH.mp4",
+    "quality": "inglés · sin subtítulos en español verificados"
+  },
+  {
+    "id": "marvel-5",
+    "title": "spider-man: un nuevo universo",
+    "alias": "spider-man into the spider-verse marvel",
+    "year": 2018,
+    "minutes": 117,
+    "genres": [
+      "superhéroes",
+      "acción",
+      "animación"
+    ],
+    "plot": "miles morales recibe poderes arácnidos y conoce a otros héroes de mundos paralelos. juntos deberán cerrar el portal que amenaza con destruir brooklyn.",
+    "url": "https://archive.org/download/SpidermanUnNuevoUniverso_20190520/spiderman%20un%20nuevo%20universo.mp4",
+    "quality": "español"
+  },
+  {
+    "id": "marvel-64",
+    "title": "spider-man: a través del spider-verso",
+    "alias": "spider-man across the spider-verse marvel",
+    "year": 2023,
+    "minutes": 141,
+    "genres": [
+      "superhéroes",
+      "acción",
+      "animación"
+    ],
+    "plot": "miles vuelve a encontrarse con gwen y descubre una sociedad de héroes arácnidos cuyas reglas ponen en peligro a su familia.",
+    "url": "https://archive.org/download/spider-man.-a.traves.del.-spider-verso.-2023.-web-dl.-720p.-latino/Spider-Man.A.trav%C3%A9s.del.Spider-Verso.%5B2023%5D.%5BWEB-DL.720p.Latino%5D.ia.mp4",
+    "quality": "español"
+  },
+  {
+    "id": "marvel-97",
+    "title": "avengers: era de ultrón",
+    "alias": "vengadores age of ultron marvel",
+    "year": 2015,
+    "minutes": 141,
+    "genres": [
+      "superhéroes",
+      "acción",
+      "ciencia ficción"
+    ],
+    "plot": "tony stark y bruce banner intentan crear un sistema de defensa global. la inteligencia que despiertan llega a una conclusión aterradora sobre la humanidad.",
+    "url": "https://archive.org/download/avengers-age-of-ultron_202612/Avengers_%20Age%20of%20Ultron%20%282015%29.ia.mp4",
+    "quality": "inglés · sin subtítulos en español verificados"
+  },
+  {
+    "id": "marvel-8",
+    "title": "avengers: infinity war",
+    "alias": "vengadores guerra del infinito marvel",
+    "year": 2018,
+    "minutes": 150,
+    "genres": [
+      "superhéroes",
+      "acción",
+      "ciencia ficción"
+    ],
+    "plot": "los vengadores y los guardianes de la galaxia se enfrentan a thanos en distintos frentes para evitar que reúna las seis gemas del infinito.",
+    "url": "https://archive.org/download/avengers.-infinity.-war.-2018./Avengers.Infinity.War.2018.1080p.WEBRip.x264-%5BYTS.AM%5D.mp4",
+    "quality": "inglés · sin subtítulos en español verificados"
+  },
+  {
+    "id": "marvel-89",
+    "title": "avengers: endgame",
+    "alias": "vengadores final del juego marvel",
+    "year": 2019,
+    "minutes": 181,
+    "genres": [
+      "superhéroes",
+      "acción",
+      "ciencia ficción"
+    ],
+    "plot": "los supervivientes de la batalla contra thanos descubren una oportunidad de recuperar a quienes perdieron. para conseguirlo tendrán que volver a momentos clave de su pasado.",
+    "url": "https://archive.org/download/avengers-endgame-1080-p/Avengers_Endgame_1080P.ia.mp4",
+    "quality": "inglés · sin subtítulos en español verificados"
+  },
+  {
+    "id": "marvel-2",
+    "title": "deadpool",
+    "alias": " marvel",
+    "year": 2016,
+    "minutes": 108,
+    "genres": [
+      "superhéroes",
+      "acción",
+      "comedia"
+    ],
+    "plot": "wade wilson acepta un tratamiento experimental para curar su cáncer. cuando el procedimiento le da poderes de regeneración, sale en busca del responsable.",
+    "url": "https://archive.org/download/Deadpool2016_201612/Deadpool%20%282016%29.mp4",
+    "quality": "inglés · sin subtítulos en español verificados"
+  },
+  {
+    "id": "marvel-14",
+    "title": "deadpool 2",
+    "alias": " marvel",
+    "year": 2018,
+    "minutes": 134,
+    "genres": [
+      "superhéroes",
+      "acción",
+      "comedia"
+    ],
+    "plot": "wade reúne un equipo de mutantes para proteger a un adolescente perseguido por un soldado que llega del futuro.",
+    "url": "https://archive.org/download/deadpool.2.2018.1080p.unratedduallatcinecalidad.to_202002/Deadpool.2.2018.1080p.unrated-dual-lat-cinecalidad.to.mp4",
+    "quality": "español"
+  },
+  {
+    "title": "deadpool y wolverine",
+    "year": 2024,
+    "director": "shawn levy",
+    "id": "w2024-deadpool & wolverine",
+    "genres": [
+      "superhéroes",
+      "acción",
+      "comedia"
+    ],
+    "alias": "deadpool & wolverine marvel",
+    "local": "deadpool y lobezno",
+    "plot": "wade tiene que encontrar a una versión de logan dispuesta a acompañarlo en una misión que podría salvar su universo.",
+    "art": "stills/727a92580137.jpg",
+    "minutes": 128,
+    "url": "https://archive.org/download/deadpool-and-wolverine_202611/Deadpool_and_Wolverine.mp4",
+    "quality": "español"
+  },
+  {
     "title": "backrooms: sin salida",
     "year": 2026,
     "director": "kane parsons",
