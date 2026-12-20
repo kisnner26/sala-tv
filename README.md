@@ -75,3 +75,11 @@ para la prueba de mando ejecutá `node tests/tv.cjs` con chrome, playwright y ff
 sala crea el elemento de video dentro de un marco local vacío con sandbox. la app conserva acceso al elemento para manejarlo con el mando. el marco no permite scripts, ventanas emergentes ni navegación superior. solo se admiten archivos mp4 del catálogo en internet archive. una duración demasiado corta activa la copia alternativa si existe. esta comprobación no identifica publicidad grabada dentro de una película ni verifica su identidad.
 
 ejecutá `node tests/isolation.cjs` con playwright y chrome. admite rutas adicionales de archivos html o mp4 breves para simular respuestas incorrectas de ambas fuentes. las pruebas verifican el rechazo, la ausencia de ventanas y la permanencia en sala.
+
+## reproductor
+
+![controles sobre video](reproductor.jpg)
+
+arrastrá la línea de tiempo y soltá para saltar. la izquierda muestra el tiempo transcurrido y la derecha el restante. arrastrá el volumen o tocá el altavoz para silenciar. un clic en el video pausa o reanuda.
+
+con el mando, pulsá abajo para seleccionar los iconos. al llegar a la barra de volumen pulsá ok y ajustá con izquierda y derecha. arriba devuelve el control a los saltos de 15 segundos.
