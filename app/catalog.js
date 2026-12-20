@@ -36,6 +36,24 @@ const films = [
     "quality": "360p · subtítulos integrados"
   },
   {
+    "title": "avengers: doomsday",
+    "year": 2026,
+    "director": "anthony russo, joe russo",
+    "id": "w2026-avengers: doomsday",
+    "genres": [
+      "acción",
+      "suspenso",
+      "ciencia ficción"
+    ],
+    "alias": "",
+    "local": "vengadores: doomsday",
+    "plot": "los héroes más queridos de tres universos distintos son abocados a una colisión catastrófica donde tendrán que hacer frente a la mayor amenaza a su existencia hasta la fecha.",
+    "art": "stills/4e28a69cbe29.jpg",
+    "url": "https://archive.org/download/avengers-doomsday-1003596/Avengers_Doomsday.mp4",
+    "minutes": 142,
+    "quality": "inglés · sin subtítulos verificados · posible recorte"
+  },
+  {
     "title": "backrooms: sin salida",
     "year": 2026,
     "director": "kane parsons",
