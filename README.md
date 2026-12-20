@@ -10,6 +10,14 @@ flechas para navegar, ok para reproducir o pausar, izquierda y derecha para salt
 
 en ficha podés leer la sinopsis, guardar para después y marcar me gusta o no me gusta. los datos quedan en el dispositivo. el icono de desarrollo está en app/icon.png y su diseño editable en design/sala.svg.
 
+## perfiles
+
+al abrir sala por primera vez, elegí un nombre y un avatar. el primer perfil conserva la biblioteca anterior. desde el menú lateral podés cambiar de perfil o administrar hasta seis en el dispositivo. cada uno tiene su propio historial, progreso, favoritos, pendientes y recomendaciones.
+
+podés elegir un icono o cargar una foto si el dispositivo ofrece selector de archivos. el pin opcional de cuatro dígitos limita el acceso desde la interfaz. requiere web crypto y no cifra la biblioteca. no hay sincronización entre dispositivos. borrar los datos de la app elimina los perfiles locales.
+
+para comprobar los perfiles en chrome con playwright ejecutá `node tests/profiles.cjs`.
+
 ## menú lateral
 
 desde reproducir o la primera película, pulsá izquierda. recorré el menú con arriba y abajo. ok o derecha abre la sección. atrás recupera el foco anterior. en mi biblioteca están seguir viendo, ver después, favoritas e historial.
@@ -40,7 +48,9 @@ pruebas de lógica con `node --test`.
 
 ![catálogo de sala](catalogo.jpg)
 
-193 títulos con enlace directo, incluidos 15 cortos. 55 largometrajes son de 2023 en adelante. pulsá estrenos para ver los 23 de 2026. pulsaciones sucesivas muestran 2025, desde 2023 y todo el catálogo. al pasar un título de próximas al catálogo, se conservan las valoraciones y los guardados pasan a ver después.
+535 títulos con enlace directo, incluidos 15 cortos. 87 largometrajes son de 2023 en adelante. pulsá estrenos para ver los 23 de 2026. pulsaciones sucesivas muestran 2025, desde 2023 y todo el catálogo. al pasar un título de próximas al catálogo, se conservan las valoraciones y los guardados pasan a ver después.
+
+en la última ampliación se comprobó el inicio de reproducción en chrome de 342 títulos. el idioma de las 326 incorporaciones del segundo lote no se verificó individualmente.
 
 en seis películas, abrí la ficha y cambiá español por original + sub. es antes de reproducir. la elección se guarda por película y ambas versiones comparten el progreso. los subtítulos están integrados en la imagen. en otras seis incorporaciones solo está disponible la versión subtitulada.
 
