@@ -100,7 +100,7 @@ function openSheet(){
   sheet.hidden=false
   $('#still').src=f.art || (f.id===208?'wing.jpg':f.id===34?'hero.jpg':'art/'+f.id+'.jpg')
   $('#filmTitle').textContent=f.title
-  $('#meta').textContent=[f.year,f.minutes?f.minutes+' min':'',f.director,...f.genres.slice(0,2)].filter(Boolean).join(' · ')
+  $('#meta').textContent=[f.year,f.minutes?f.minutes+' min':'',f.director,f.quality,...f.genres.slice(0,2)].filter(Boolean).join(' · ')
   $('#plot').textContent=f.plot
   $('#plot').scrollTop=0
   $('#watch').hidden=!f.url
@@ -148,7 +148,7 @@ function details(){
   document.body.classList.toggle('wing',film?.id===208)
   if(film) document.body.style.setProperty('--art','url('+(film.art||'art/'+film.id+'.jpg')+')')
   $('article div').style.display=film?'flex':'none'
-  $('small').textContent=film?[film.year,film.minutes+' min',film.short?'corto':'',...film.genres].filter(Boolean).join('   ·   '):''
+  $('small').textContent=film?[film.year,film.minutes+' min',film.short?'corto':'',film.quality,...film.genres].filter(Boolean).join('   ·   '):''
   $('h1').textContent=film?film.title:grid()?'sin resultados':active().textContent
   $('h1').style.fontSize=film && film.title.length>17?'4.2vw':''
   $('p').textContent=film ? (film.reason?film.reason+' · ':'')+film.plot :
@@ -157,7 +157,7 @@ function details(){
     $('#later').setAttribute('aria-label',saved[film.id]?.later?'quitar de mi lista':'ver después')
     $('#later').setAttribute('aria-pressed',!!saved[film.id]?.later)
   }
-  $('em').textContent=film?(grid()?[film.year,film.minutes+' min',film.short?'corto':'',...film.genres].filter(Boolean).join('  ·  '):(index+1)+' / '+list.length):''
+  $('em').textContent=film?(grid()?[film.year,film.minutes+' min',film.short?'corto':'',film.quality,...film.genres].filter(Boolean).join('  ·  '):(index+1)+' / '+list.length):''
   $('h2').textContent=grid()?(list.length?'página '+(1+Math.floor(index/15))+' de '+Math.ceil(list.length/15)+'    ·    '+list.length+' títulos':'probá otro título o limpiá los filtros'):film?(section?active().textContent:'disponibles ahora'):''
   if(!film)return
   const state=saved[film.id]||{}
