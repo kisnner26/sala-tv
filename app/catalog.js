@@ -1,5 +1,41 @@
 const films = [
   {
+    "title": "toy story 5",
+    "year": 2026,
+    "director": "andrew stanton",
+    "id": "w2026-toy story 5",
+    "genres": [
+      "comedia",
+      "acción",
+      "animación",
+      "fantasía"
+    ],
+    "alias": "",
+    "plot": "los juguetes de bonnie se enfrentan a otra amenaza cuando la niña recibe una tableta llamada lilypad, la cual absorbe toda su atención y pone en peligro el juego tradicional. todos deben unirse para competir contra la tecnología y recuperar su lugar.",
+    "art": "stills/f7e57f2f216a.jpg",
+    "url": "https://archive.org/download/toy-story5-espanol-latino/Toy%20Story%205%20-%20Parte%205%20-%201.ia.mp4",
+    "minutes": 96,
+    "quality": "imagen de sala de cine"
+  },
+  {
+    "title": "spider-man: un nuevo día",
+    "year": 2026,
+    "director": "destin daniel cretton",
+    "id": "w2026-spider-man: brand new day",
+    "genres": [
+      "acción",
+      "fantasía",
+      "ciencia ficción"
+    ],
+    "alias": "spider-man: brand new day",
+    "local": "spider-man: un nuevo día",
+    "plot": "han pasado cuatro años desde los acontecimientos de no way home, y peter parker ahora es un adulto que vive completamente solo, ha desaparecido voluntariamente de las vidas y recuerdos de quienes ama. combatiendo el crimen en una nueva york que ya no conoce su nombre, se ha dedicado por completo a proteger su ciudad—un spider-man a tiempo completo—, pero a medida que aumentan las exigencias sobre él, la presión desencadena una evolución física que amenaza su existencia, al mismo tiempo que un extraño nuevo patrón de crímenes da lugar a una de las amenazas más poderosas a las que se ha enfrentado.",
+    "art": "stills/04b0c71c60f9.jpg",
+    "url": "https://archive.org/download/Spiderman-nuevodia/hD2u73NNd6XIIfWF.mp4",
+    "minutes": 136,
+    "quality": "360p · subtítulos integrados"
+  },
+  {
     "title": "backrooms: sin salida",
     "year": 2026,
     "director": "kane parsons",
@@ -272,6 +308,86 @@ const films = [
     "art": "stills/9dc52b4ec7d2.jpg",
     "url": "https://archive.org/download/ver-el-guardian-ultimo-refugio-2026-hd-1080p-latino-ingles-online-torrent-zona-le-ro-s/Ver%20El%20guardi%C3%A1n_%20%C3%9Altimo%20refugio%20%282026%29%20HD%201080p%20%5BLatino_Ingl%C3%A9s%5D%20online%20%5BTorrent%5D%20_%20ZonaLeRoS.ia.mp4",
     "minutes": 107
+  },
+  {
+    "title": "los tipos malos 2",
+    "year": 2025,
+    "director": "pierre perifel",
+    "id": "w2025-the bad guys 2",
+    "genres": [
+      "comedia",
+      "acción",
+      "animación",
+      "crimen"
+    ],
+    "alias": "the bad guys 2",
+    "local": "los tipos malos 2",
+    "plot": "en este nuevo capítulo lleno de acción de la comedia aclamada sobre un equipo de animales criminales de dreamworks animation, los tipos malos se esfuerzan por ser buenos, pero terminan involucrados en un robo de alto riesgo que los lleva por todo el mundo y que es planeado por un nuevo grupo criminal que no vieron venir: las tipas malas.",
+    "art": "stills/02086966c4bb.jpg",
+    "url": "https://archive.org/download/ver-los-tipos-malos-2-2025-online-gratis-en-espanol-ver-peliculas-ultra-f/Ver_Los_Tipos_Malos_2_%282025%29_Online_Gratis_en_Espa%C3%B1ol_-_VerPeliculasUltra_f_.ia.mp4",
+    "minutes": 104
+  },
+  {
+    "title": "marty supreme",
+    "year": 2025,
+    "director": "josh safdie",
+    "id": "w2025-marty supreme",
+    "genres": [
+      "drama",
+      "comedia",
+      "suspenso"
+    ],
+    "alias": "",
+    "plot": "la película sigue la vida de marty mauser, un joven estafador que busca popularizar el ping-pong en estados unidos y se convierte en una leyenda de la disciplina. el personaje está inspirado en marty reisman, un campeón estadounidense del tenis de mesa que fue una de las figuras más prominentes de dicho deporte.",
+    "art": "stills/ec543ff9d204.jpg",
+    "url": "https://archive.org/download/ver-marty-supreme-2025-online-gratis-en-espanol-ver-peliculas-ultra-f/Ver_Marty_Supreme_%282025%29_Online_Gratis_en_Espa%C3%B1ol_-_VerPeliculasUltra_f_.ia.mp4",
+    "minutes": 150
+  },
+  {
+    "title": "five nights at freddy's 2",
+    "year": 2025,
+    "director": "emma tammi",
+    "id": "w2025-five nights at freddy's 2",
+    "genres": [
+      "terror",
+      "suspenso"
+    ],
+    "alias": "",
+    "plot": "un año después de la pesadilla sobrenatural en freddy fazbear's pizza, las historias sobre lo ocurrido allí se han convertido en una leyenda local extravagante, inspirando el primer fazfest del pueblo. con la verdad oculta, abby se escapa para reencontrarse con freddy, bonnie, chica y foxy, desencadenando una serie de eventos aterradores que revelarán oscuros secretos sobre el verdadero origen de freddy's y desatarán un horror oculto durante décadas.",
+    "art": "stills/888bfb779669.jpg",
+    "url": "https://archive.org/download/ver-five-nights-at-freddys-2-2025-online-gratis-en-espanol-ver-peliculas-ultra/Ver_Five_Nights_At_Freddy%E2%80%99s_2_%282025%29_Online_Gratis_en_Espa%C3%B1ol_-_VerPeliculasUltra.ia.mp4",
+    "minutes": 105
+  },
+  {
+    "title": "until dawn",
+    "year": 2025,
+    "director": "david f. sandberg",
+    "id": "w2025-until dawn",
+    "genres": [
+      "terror",
+      "drama",
+      "suspenso"
+    ],
+    "alias": "",
+    "plot": "un año después de la misteriosa desaparición de su hermana melanie, clover y sus amigas se dirigen al remoto valle donde desapareció en busca de respuestas. mientras exploran un centro de visitantes abandonado, son acechadas por un asesino enmascarado que las mata una a una de forma horrible… para después despertar y encontrarse de nuevo al principio de la misma noche.",
+    "art": "stills/c6a890566e3d.jpg",
+    "url": "https://archive.org/download/until-dawn-2025-castellano/Until%20Dawn%202025%20Castellano.mp4",
+    "minutes": 103
+  },
+  {
+    "title": "eddington",
+    "year": 2025,
+    "director": "ari aster",
+    "id": "w2025-eddington",
+    "genres": [
+      "comedia",
+      "drama"
+    ],
+    "alias": "",
+    "plot": "joaquin phoenix, pedro pascal y emma stone lideran esta sátira de ari aster en la que la animosidad entre el sheriff y el alcalde de un pueblo desencadena un caos explosivo que enfrenta a sus habitantes en plena pandemia de 2020.",
+    "art": "stills/25915ebc1406.jpg",
+    "url": "https://archive.org/download/ver-eddington-2025-hd-1080p-latino-ingles-online-torrent-zona-le-ro-s/Ver%20Eddington%20%282025%29%20HD%201080p%20%5BLatino_Ingl%C3%A9s%5D%20online%20%5BTorrent%5D%20_%20ZonaLeRoS.ia.mp4",
+    "minutes": 148
   },
   {
     "title": "lilo y stitch",
