@@ -54,6 +54,22 @@ const films = [
     "quality": "inglés · sin subtítulos verificados · posible recorte"
   },
   {
+    "title": "la otra madre",
+    "year": 2026,
+    "director": "rob savage",
+    "id": "w2026-other mommy",
+    "genres": [
+      "terror",
+      "suspenso"
+    ],
+    "alias": "other mommy",
+    "plot": "bela, una niña de ocho años que vive en un hogar con problemas matrimoniales, enfrenta a una entidad siniestra que sale de su armario. la presencia, a quien llama «otra mamá», se vuelve cada vez más amenazante para ella y su familia.",
+    "art": "stills/f24017568062.jpg",
+    "url": "https://archive.org/download/other-mommy-2026/Other%20Mommy%202026.mp4",
+    "minutes": 94,
+    "quality": "inglés · sin subtítulos en español verificados"
+  },
+  {
     "title": "backrooms: sin salida",
     "year": 2026,
     "director": "kane parsons",
