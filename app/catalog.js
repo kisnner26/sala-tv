@@ -114,7 +114,8 @@ const films = [
     "plot": "una niña robot, creada con el propósito de prevenir la soledad, se propone salvar a una familia de humanos con el corazón roto.",
     "art": "stills/817d860503e2.jpg",
     "url": "https://archive.org/download/klara-y-el-sol-2026-latino/Klara%20y%20el%20sol%20%282026%29%20Latino.mp4",
-    "minutes": 116
+    "minutes": 116,
+    "subtitled": "https://archive.org/download/klara-y-el-sol-2026-subtitulado/Klara%20y%20el%20sol%20%282026%29%20%20Subtitulado.mp4"
   },
   {
     "title": "cómo robar un banco",
@@ -133,7 +134,8 @@ const films = [
     "plot": "un hombre desesperado planea un elaborado atraco contra el corrupto sistema financiero que arruinó su vida, con un grupo que documenta sus actos en redes sociales.",
     "art": "stills/01390a3fdc25.jpg",
     "url": "https://archive.org/download/como-robar-un-banco-2026-latino/C%C3%B3mo%20robar%20un%20banco%20%282026%29%20Latino.mp4",
-    "minutes": 126
+    "minutes": 126,
+    "subtitled": "https://archive.org/download/como-robar-un-banco-2026-subtitulado/C%C3%B3mo%20robar%20un%20banco%20%282026%29%20Subtitulado.mp4"
   },
   {
     "title": "misión bolsa mágica",
@@ -151,7 +153,8 @@ const films = [
     "plot": "cuando una elfa rebelde y con sed de venganza roba el icónico saco rojo de papá noel, la navidad se ve amenazada. con la noche más importante del año a la vuelta de la esquina, papá noel recluta a un ladrón de su \"lista de los malos\", quien rápidamente reúne a un equipo de inadaptados con habilidades delictivas que, con un poco de ayuda de elfos y renos, darán el golpe más insólito de sus vidas.",
     "art": "stills/f08ee1f4460f.jpg",
     "url": "https://archive.org/download/szhd-film-01/Mision%20bolsa%20magica%20%282026%29%20Latino.mp4",
-    "minutes": 114
+    "minutes": 114,
+    "subtitled": "https://archive.org/download/mision-bolsa-magica-2026-subtitulado/Mision%20bolsa%20magica%20%282026%29%20Subtitulado.mp4"
   },
   {
     "title": "hombre de guerra",
@@ -167,7 +170,8 @@ const films = [
     "plot": "cuando una trabajadora humanitaria desaparece en las primeras horas de la guerra en ucrania, un antiguo agente de los navy seal y de la cia cruza el país destrozado para llevarla de vuelta. se enfrenta a mercenarios que se enfrentan a sus casas, líneas de batalla cambiantes y fantasmas que creía haber dejado atrás.",
     "art": "stills/f6b4643925ed.jpg",
     "url": "https://archive.org/download/man-of-war-2026-latino/Man%20of%20War%20%282026%29%20Latino.mp4",
-    "minutes": 111
+    "minutes": 111,
+    "subtitled": "https://archive.org/download/man-of-war-2026-subtitulado/Man%20of%20War%20%282026%29%20Subtitulado.mp4"
   },
   {
     "title": "el criadero",
@@ -195,7 +199,8 @@ const films = [
     ],
     "plot": "dos policías de un pueblo costero de corea del sur intentan proteger a sus vecinos cuando una amenaza desconocida irrumpe en la comunidad.",
     "url": "https://archive.org/download/hope-2026-latino/Hope%20%282026%29%20Latino.mp4",
-    "minutes": 157
+    "minutes": 157,
+    "subtitled": "https://archive.org/download/hope-2026-subtitulado/Hope%20%282026%29%20Subtitulado.mp4"
   },
   {
     "id": 1940,
@@ -207,7 +212,8 @@ const films = [
     ],
     "plot": "el primer ministro noruego desaparece y las pistas de su secuestro conducen a una partida de ajedrez. cada movimiento puede decidir su suerte.",
     "url": "https://archive.org/download/la-nacion-esta-en-jaque-2026-latino/La%20naci%C3%B3n%20est%C3%A1%20en%20jaque%20%282026%29%20Latino.mp4",
-    "minutes": 115
+    "minutes": 115,
+    "subtitled": "https://archive.org/download/la-nacion-esta-en-jaque-2026-subtitulado/La%20naci%C3%B3n%20est%C3%A1%20en%20jaque%20%282026%29%20Subtitulado.mp4"
   },
   {
     "title": "goat: como cabras",
@@ -308,6 +314,37 @@ const films = [
     "art": "stills/9dc52b4ec7d2.jpg",
     "url": "https://archive.org/download/ver-el-guardian-ultimo-refugio-2026-hd-1080p-latino-ingles-online-torrent-zona-le-ro-s/Ver%20El%20guardi%C3%A1n_%20%C3%9Altimo%20refugio%20%282026%29%20HD%201080p%20%5BLatino_Ingl%C3%A9s%5D%20online%20%5BTorrent%5D%20_%20ZonaLeRoS.ia.mp4",
     "minutes": 107
+  },
+  {
+    "title": "proyecto fin del mundo",
+    "year": 2026,
+    "director": "phil lord, christopher miller",
+    "id": "w2026-project hail mary",
+    "genres": [
+      "aventura",
+      "acción",
+      "comedia",
+      "ciencia ficción"
+    ],
+    "alias": "project hail mary",
+    "local": "proyecto salvación",
+    "plot": "el profesor de ciencias ryland grace se despierta en una nave espacial a años luz de casa sin recordar quién es ni cómo ha llegado hasta allí. a medida que recupera la memoria, empieza a descubrir su misión: resolver el enigma de la misteriosa sustancia que provoca la extinción del sol. deberá recurrir a sus conocimientos científicos y a sus ideas poco ortodoxas para salvar todo lo que hay en la tierra de la extinción... pero una amistad inesperada significa que quizá no tenga que hacerlo solo.",
+    "art": "stills/ece0322aeaf1.jpg",
+    "url": "https://archive.org/download/peliculas-bluray.-com-proyecto-fin-del-mundo-2026-hdts-espanol-latino/%5BPeliculasBluray.Com%5D%20Proyecto%20Fin%20del%20Mundo%20%282026%29%20HDTS%20%5BEspan%CC%83ol%20Latino%5D.mp4",
+    "minutes": 151,
+    "quality": "imagen de sala de cine"
+  },
+  {
+    "id": 1107,
+    "title": "bajo tus pies",
+    "year": 2026,
+    "genres": [
+      "suspenso",
+      "terror"
+    ],
+    "plot": "isabel consigue un alquiler inusualmente barato para ella y sus dos hijos. pronto descubre que las tres vecinas del piso de abajo tienen planes para la familia.",
+    "url": "https://archive.org/download/Bajo-tus-pies-2026-a-HD-1080-P-Castellano/Bajo%20tus%20pies%20%282026%29%20%C2%AA%5BHD%201080P%5D%20Castellano.ia.mp4",
+    "minutes": 93
   },
   {
     "title": "los tipos malos 2",
@@ -631,6 +668,154 @@ const films = [
     "license": "https://creativecommons.org/licenses/by-nc/4.0/",
     "short": false,
     "fallback": "https://archive.org/download/casa-de-orates/Casa%20de%20Orates_12mbps.mp4"
+  },
+  {
+    "title": "el último encargo",
+    "year": 2025,
+    "director": "tim story",
+    "id": "w2025-the pickup",
+    "genres": [
+      "acción",
+      "comedia",
+      "crimen"
+    ],
+    "alias": "the pickup",
+    "local": "el último encargo",
+    "plot": "una rutinaria recogida de dinero da un giro salvaje cuando dos incompatibles conductores de camión, russell y travis, son asaltados por despiadados criminales a las órdenes de la hábil mente maestra zoe, cuyos planes van mucho más allá del cargamento de dinero en efectivo. mientras el caos se desata a su alrededor, este improbable dúo tiene que enfrentarse en situaciones de alto riesgo, con personalidades que chocan continuamente y un muy mal día que no deja de empeorar.",
+    "art": "stills/180cde42ac93.jpg",
+    "url": "https://archive.org/download/el-ltimo-encargo-2025-latino/el-ltimo-encargo-2025-%5Blatino%5D.mp4",
+    "minutes": 96
+  },
+  {
+    "title": "los condenados",
+    "year": 2025,
+    "director": "thordur palsson",
+    "id": "w2025-the damned",
+    "genres": [
+      "drama",
+      "terror"
+    ],
+    "alias": "the damned",
+    "local": "los condenados",
+    "plot": "en el siglo xix, una viuda tiene la tarea de tomar una decisión imposible cuando, durante un invierno especialmente cruel, un barco se hunde frente a la costa de su empobrecido pueblo pesquero islandés. cualquier intento de rescatar a los supervivientes del naufragio corre el riesgo de agotar aún más los suministros de los aldeanos hambrientos.",
+    "art": "stills/b85bb01d927c.jpg",
+    "url": "https://archive.org/download/los-condenados-2025-latino/los-condenados-2025-%5Blatino%5D.mp4",
+    "minutes": 89
+  },
+  {
+    "id": 1908,
+    "title": "rose of nevada",
+    "year": 2025,
+    "genres": [
+      "drama",
+      "ciencia ficción"
+    ],
+    "plot": "un barco pesquero regresa a un pueblo de cornualles tres décadas después de desaparecer. dos hombres aceptan embarcarse y vuelven a una época que no les corresponde.",
+    "url": "https://archive.org/download/rose-of-nevada-2026-latino/rose%20of%20nevada%202026%20%5Blatino%5D.mp4",
+    "minutes": 107
+  },
+  {
+    "id": 5562,
+    "title": "kama",
+    "year": 2025,
+    "genres": [
+      "drama",
+      "suspenso"
+    ],
+    "plot": "un hombre visita a quien culpa de la muerte de su esposa. mientras reconstruye lo ocurrido, su deseo de venganza choca con el dolor de la pérdida.",
+    "url": "https://archive.org/download/kama-2025-subtitulado_202612/Kama%20-%202025%20%28Subtitulado%29.mp4",
+    "minutes": 91,
+    "quality": "original · subtítulos en español"
+  },
+  {
+    "id": 5519,
+    "title": "forever peace now",
+    "year": 2025,
+    "genres": [
+      "documental"
+    ],
+    "plot": "entre entrevistas y conferencias, activistas y especialistas examinan el papel de las empresas tecnológicas en los conflictos armados y las posibilidades de construir la paz.",
+    "url": "https://archive.org/download/Forever_Peace_Now_Spanish/FPN_1210_ES.ia.mp4",
+    "minutes": 71,
+    "quality": "original · subtítulos en español"
+  },
+  {
+    "id": 706,
+    "title": "mi perfecto ex",
+    "year": 2024,
+    "genres": [
+      "comedia",
+      "romance"
+    ],
+    "plot": "cata rompe con su novio convencida de que volverá a buscarla. cuando lo encuentra en un hotel, él parece el hombre perfecto y está a punto de casarse con otra.",
+    "url": "https://archive.org/download/mi-perfecto-ex-2024-latino/mi-perfecto-ex-2024-%5Blatino%5D.mp4",
+    "minutes": 84
+  },
+  {
+    "id": 5521,
+    "title": "horror in the high desert 3: firewatch",
+    "year": 2024,
+    "genres": [
+      "terror",
+      "misterio"
+    ],
+    "plot": "un hombre sale a explorar el desierto de nevada durante una serie de incendios. sus grabaciones ofrecen nuevas pistas sobre las desapariciones que sacuden la zona.",
+    "url": "https://archive.org/download/horror-in-the-high-desert-3-firewatch-2024/Horror%20in%20the%20High%20Desert%203_%20Firewatch%20%282024%29.mp4",
+    "minutes": 88,
+    "quality": "original · subtítulos en español"
+  },
+  {
+    "id": 5510,
+    "title": "beau tiene miedo",
+    "year": 2023,
+    "genres": [
+      "comedia",
+      "terror",
+      "drama"
+    ],
+    "plot": "beau intenta regresar a casa tras recibir una noticia sobre su madre. cada tramo del viaje convierte sus miedos más íntimos en situaciones cada vez más absurdas.",
+    "url": "https://archive.org/download/beau-tiene-miedo/Beau%20tiene%20miedo.mp4",
+    "minutes": 179,
+    "alias": "beau is afraid",
+    "quality": "original · subtítulos en español"
+  },
+  {
+    "id": 540,
+    "title": "mi soledad tiene alas",
+    "year": 2023,
+    "genres": [
+      "drama"
+    ],
+    "plot": "dan pinta grafitis y roba joyerías con sus amigos en las afueras de barcelona. el regreso de su padre precipita una huida que pone a prueba sus lealtades.",
+    "url": "https://archive.org/download/mi-soledad-tiene-alas_202609/Mi%20soledad%20tiene%20alas.ia.mp4",
+    "minutes": 102
+  },
+  {
+    "id": 5518,
+    "title": "penguin highway",
+    "year": 2018,
+    "genres": [
+      "animación",
+      "fantasía"
+    ],
+    "plot": "un escolar investiga la aparición de pingüinos en su ciudad, lejos del mar. sus apuntes lo conducen a una misteriosa mujer y a un extraño fenómeno en el bosque.",
+    "url": "https://archive.org/download/peeeeennnguinnnhidddwayysitopoopelsssss/peeeeennnguinnnhidddwayysitopoopelsssss.mp4",
+    "minutes": 117,
+    "quality": "original · subtítulos en español"
+  },
+  {
+    "id": 5516,
+    "title": "the guilty",
+    "year": 2018,
+    "genres": [
+      "suspenso",
+      "drama"
+    ],
+    "plot": "un policía danés que atiende llamadas de emergencia recibe el aviso de una mujer secuestrada. con un teléfono como única herramienta, intenta localizarla antes de que sea tarde.",
+    "url": "https://archive.org/download/den-skyldige-v.-o.-s.-e./Den%20Skyldige%20%28V.O.S.E.%29.ia.mp4",
+    "minutes": 85,
+    "alias": "den skyldige",
+    "quality": "original · subtítulos en español"
   },
   {
     "id": 385,
