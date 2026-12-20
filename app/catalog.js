@@ -381,6 +381,156 @@ const films = [
     "minutes": 93
   },
   {
+    "id": "saw-1",
+    "title": "saw",
+    "year": 2004,
+    "director": "james wan",
+    "genres": [
+      "terror",
+      "suspenso"
+    ],
+    "alias": "saw 1 juego del miedo 1 juego macabro 1",
+    "plot": "dos desconocidos despiertan encadenados en un baño abandonado. entre ellos hay un cadáver y una grabación que les exige descubrir por qué fueron elegidos.",
+    "url": "https://archive.org/download/saw-2004_202604/Saw%202004.ia.mp4",
+    "minutes": 103,
+    "quality": "inglés · sin subtítulos en español verificados"
+  },
+  {
+    "id": "saw-2",
+    "title": "saw ii",
+    "year": 2005,
+    "director": "darren lynn bousman",
+    "genres": [
+      "terror",
+      "suspenso"
+    ],
+    "alias": "saw 2 juego del miedo 2 juego macabro 2",
+    "plot": "un detective encuentra a jigsaw, pero su hijo está atrapado con siete extraños en una casa llena de gas. la única pista parece estar en la conversación con el asesino.",
+    "url": "https://archive.org/download/trapped-survival-sequel-2005-1080p/Bousman_Jigsaw_Trap_Sequel_2005_1080p_Multi_Audio_Archive/Saw%202%20Juego%20del%20Miedo%20%5BJuego%20Macabro%202%5D%202005%201080p%20Latino%20Doblaje%20TV%20%5BDVD%5D%20y%20Tercero.mp4",
+    "minutes": 93,
+    "quality": "español"
+  },
+  {
+    "id": "saw-3",
+    "title": "saw iii",
+    "year": 2006,
+    "director": "darren lynn bousman",
+    "genres": [
+      "terror",
+      "suspenso"
+    ],
+    "alias": "saw 3 juego del miedo 3 juego macabro 3",
+    "plot": "una cirujana debe mantener con vida a john kramer mientras otro cautivo afronta una serie de pruebas relacionadas con la muerte de su hijo.",
+    "url": "https://archive.org/download/trapped-survival-trilogy-2006-1080p/Bousman_Jigsaw_Legacy_Part3_2006_1080p_Multi_Dub_Archive/Saw%203%202006%201080p%20Latino%20Original%20Chileno%20y%20RedDoblaje%20Mexicano.mp4",
+    "minutes": 108,
+    "quality": "español"
+  },
+  {
+    "id": "saw-4",
+    "title": "saw iv",
+    "year": 2007,
+    "director": "darren lynn bousman",
+    "genres": [
+      "terror",
+      "suspenso"
+    ],
+    "alias": "saw 4 juego del miedo 4 juego macabro 4",
+    "plot": "tras la muerte de jigsaw, el agente rigg recibe noventa minutos para salvar a dos compañeros. su obsesión por rescatar a los demás puede ser su punto débil.",
+    "url": "https://archive.org/download/trapped-survival-sequel-part4-2007-1080p/Bousman_Jigsaw_Legacy_Part4_2007_1080p_Multi_Dub_Archive/Saw%204%202007%201080p%20Latino%20Doblaje%20Original%20Mexicano%20y%20ReDoblaje%20Mexicano.mp4",
+    "minutes": 93,
+    "quality": "español"
+  },
+  {
+    "id": "saw-5",
+    "title": "saw v",
+    "year": 2008,
+    "director": "david hackl",
+    "genres": [
+      "terror",
+      "suspenso"
+    ],
+    "alias": "saw 5 juego del miedo 5 juego macabro 5",
+    "plot": "mientras cinco desconocidos intentan entender qué los une, el agente strahm sigue las pistas que dejó kramer y sospecha de un compañero.",
+    "url": "https://archive.org/download/trapped-survival-sequel-part5-2008-1080p/Hackl_Jigsaw_Legacy_Part5_2008_1080p_Penta_Dub_Archive/Saw%205%202008%201080p%20Doblaje%201er%20Mex_2do%20Venez_3er%20Mex_4to%20Mex.mp4",
+    "minutes": 92,
+    "quality": "español"
+  },
+  {
+    "id": "saw-6",
+    "title": "saw vi",
+    "year": 2009,
+    "director": "kevin greutert",
+    "genres": [
+      "terror",
+      "suspenso"
+    ],
+    "alias": "saw 6 juego del miedo 6 juego macabro 6",
+    "plot": "un ejecutivo de seguros que decide quién recibe tratamiento debe enfrentar las consecuencias de sus propias reglas en un juego diseñado por kramer.",
+    "url": "https://archive.org/download/trapped-survival-sequel-part6-2009-1080p/Greutert_Jigsaw_Legacy_Part6_2009_1080p_Triple_Dub_Archive/Saw%206%202009%201080p%20Latino%20Doblaje%20Orig%20Mex%20y%20ReDob%20FOX%20y%20RedDob%20Venez%20%5BTheatrical%5D.mp4",
+    "minutes": 91,
+    "quality": "español"
+  },
+  {
+    "id": "saw-7",
+    "title": "saw 3d",
+    "year": 2010,
+    "director": "kevin greutert",
+    "genres": [
+      "terror",
+      "suspenso"
+    ],
+    "alias": "saw 7 juego del miedo 7 juego macabro 7 saw vii el capítulo final",
+    "plot": "un hombre convertido en celebridad por su relato de supervivencia reúne a varias víctimas de jigsaw. una nueva prueba pone en duda su historia.",
+    "url": "https://archive.org/download/trapped-survival-chapter7-2010-1080p/Greutert_Jigsaw_Final_Chapter_2010_1080p_Quad_Dub_Archive/Saw%207%202010%201080p%20Latino%20Venez%20-%20Mex%20DF%20-%20Mex%20Tijuana%20-%20Argentino%20%5BTheatrical%5D%20%281%29.mp4",
+    "minutes": 90,
+    "quality": "español"
+  },
+  {
+    "id": "saw-8",
+    "title": "jigsaw",
+    "year": 2017,
+    "director": "michael spierig y peter spierig",
+    "genres": [
+      "terror",
+      "suspenso"
+    ],
+    "alias": "saw 8 juego del miedo 8 juego macabro 8 saw viii",
+    "plot": "una década después de la muerte de john kramer, una serie de cadáveres lleva su firma. la policía busca a un imitador mientras cinco personas despiertan en un granero.",
+    "url": "https://archive.org/download/jigsaw.-el.-juego.-continua.-2017.720p-dual-lat/Jigsaw.El.Juego.Contin%C3%BAa.2017.720p-Dual-Lat.mp4",
+    "minutes": 92,
+    "quality": "español"
+  },
+  {
+    "id": "saw-9",
+    "title": "espiral: el juego del miedo continúa",
+    "year": 2021,
+    "director": "darren lynn bousman",
+    "genres": [
+      "terror",
+      "suspenso"
+    ],
+    "alias": "saw 9 juego del miedo 9 juego macabro 9 saw ix spiral from the book of saw",
+    "plot": "el detective zeke banks investiga una serie de asesinatos de policías junto a su nuevo compañero. las pistas apuntan a secretos de su propia comisaría.",
+    "url": "https://archive.org/download/spiral-saw_202303/Spiral%20Saw.mp4",
+    "minutes": 93,
+    "quality": "español"
+  },
+  {
+    "id": "saw-10",
+    "title": "saw x",
+    "year": 2023,
+    "director": "kevin greutert",
+    "genres": [
+      "terror",
+      "suspenso"
+    ],
+    "alias": "saw 10 juego del miedo 10 juego macabro 10",
+    "plot": "entre los dos primeros juegos, john kramer viaja a méxico con la esperanza de curarse. cuando descubre que el tratamiento era una estafa, prepara una prueba para los responsables.",
+    "url": "https://archive.org/download/saw-x-2023/SAW%20X%202023%20_%20%D8%B3%D9%86%D8%A7%D8%A8%20%D8%A7%D9%81%D9%84%D8%A7%D9%85%20%D8%AD%D8%B3%D9%8A%D9%86.ia.mp4",
+    "minutes": 118,
+    "quality": "inglés · subtítulos en árabe"
+  },
+  {
     "title": "los tipos malos 2",
     "year": 2025,
     "director": "pierre perifel",
