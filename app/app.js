@@ -170,7 +170,7 @@ function details(){
     $('#later').setAttribute('aria-pressed',!!saved[film.id]?.later)
   }
   $('em').textContent=film?(grid()?[film.year,film.minutes+' min',film.short?'corto':'',film.quality,...film.genres].filter(Boolean).join('  ·  '):(index+1)+' / '+list.length):''
-  $('h2').textContent=grid()?(list.length?'página '+(1+Math.floor(index/15))+' de '+Math.ceil(list.length/15)+'    ·    '+list.length+' títulos':'probá otro título o limpiá los filtros'):film?(section?active().textContent:'disponibles ahora'):''
+  $('h2').textContent=grid()?(list.length?list.length+' títulos':'probá otro título o limpiá los filtros'):film?(section?active().textContent:'todas las películas ↓'):''
   if(!film)return
   const state=saved[film.id]||{}
   $('#play span').textContent=state.time?'continuar '+clock(state.time):'reproducir'
@@ -179,7 +179,8 @@ function details(){
   $('#restart').hidden=!state.time
   $('#remove').hidden=section!==3 && section!==1
   $('#random').hidden=list.length<2 || (section!==0 && !grid())
-  for(const card of rail.children)card.classList.toggle('current',+card.dataset.index===index)
+  rail.querySelector('.current')?.classList.remove('current')
+  rail.children[index]?.classList.add('current')
 }
 function render(target){
   list=selection()
@@ -202,38 +203,49 @@ function render(target){
   $('#recent').setAttribute('aria-pressed',!!(filters.release||filters.recent))
   $('#unseen').setAttribute('aria-pressed',!!filters.unseen)
   rail.textContent=''
-  const start=grid()?15*Math.floor(index/15):Math.max(0,Math.min(index-2,list.length-5))
-  list.slice(start,start+(grid()?15:5)).forEach((film,i)=>{
+  list.forEach((film,i)=>{
     const card=document.createElement('button')
     card.className='card'
-    card.dataset.index=start+i
+    card.dataset.index=i
     if(section===7){
       card.innerHTML='<img alt=""><strong></strong><small></small>'
+      card.firstChild.loading='lazy'
       card.firstChild.src=film.art
       card.children[1].textContent=film.title
       card.lastChild.textContent=film.year+' · '+(saved[film.id]?.wish?'guardada':film.director)
       card.setAttribute('aria-pressed',!!saved[film.id]?.wish)
-      card.onfocus=()=>{index=start+i;details()}
-      card.onclick=()=>{index=start+i;openSheet()}
+      card.onfocus=()=>{index=i;details()}
+      card.onclick=()=>{index=i;openSheet()}
       rail.appendChild(card)
       return
     }
     card.innerHTML='<img alt=""><span></span><u></u>'
+    card.firstChild.loading='lazy'
     card.firstChild.src=film.art||'art/'+film.id+'.jpg'
     card.children[1].textContent=film.title
     card.lastChild.style.width=Math.min(100,(saved[film.id]?.time||0)/(film.minutes*.6))+'%'
-    card.onfocus=()=>{index=start+i;details()}
-    card.onclick=()=>{index=start+i;details();play()}
+    card.onfocus=()=>{index=i;details()}
+    card.onclick=()=>{index=i;details();play()}
     rail.appendChild(card)
   })
   details()
-  if(target==='rail')target=rail.children[index-start]
+  if(target==='rail')target=rail.children[index]
   if(!list.length && !tools.contains(target)) target=grid()?$('#reset'):active()
   if(sidebar.contains(target))libraryMode(inLibrary())
   if(!target || target.hidden) target=section===7?search:$('#play')
   navOrigin=null
+  if(!index){rail.scrollTop=0;$('main').scrollTop=0}
   target.focus()
 }
+function focusMovie(i){
+  const card=rail.children[Math.max(0,Math.min(i,list.length-1))]
+  if(!card)return
+  card.focus({preventScroll:true})
+  card.scrollIntoView({block:'nearest'})
+}
+$('main').addEventListener('focusin',e=>{
+  if(!grid() && e.target.closest('article'))$('main').scrollTop=0
+})
 tabs.forEach(tab=>tab.onclick=()=>{
   section=tabFor(tab)
   filters={}
@@ -367,24 +379,14 @@ document.onkeydown=e=>{
     else if(k===38)enterNav()
     else if(list.length)render('rail')
   }else if(card){
-    if(section===7 && !horizontal){
-      if(k===38 && index<5)return search.focus()
-      index+=k===38?-5:5
-      return render('rail')
-    }
-    if(horizontal){
-      if(k===37 && grid() && index%5===0 && index%15!==0)return enterNav()
-      index+=delta;render('rail')
-    }
-    else if(!grid() || (k===40 && (index%15>=10 || index+5>=list.length)))$('#play').focus()
-    else if(k===38 && index%15<5)visible(tools)[0].focus()
-    else {index+=k===38?-5:5;render('rail')}
+    if(k===37 && index%5===0)return enterNav()
+    if(horizontal)return focusMovie(index+delta)
+    if(k===38 && index<5)return (grid()?visible(tools)[0]:$('#play')).focus()
+    if(k===40 && Math.floor(index/5)===Math.floor((list.length-1)/5))return
+    focusMovie(index+(k===38?-5:5))
   }else if(horizontal)move(actions(),el,delta)
-  else if(grid() && k===40 && (Math.floor(index/15)+1)*15<list.length){
-    index=(Math.floor(index/15)+1)*15
-    render('rail')
-  }else if(!grid() && k===38)enterNav()
-  else render('rail')
+  else if(!grid() && k===38)enterNav()
+  else focusMovie(index)
 }
 if(window.tizen) for(const key of ['MediaPlayPause','MediaPlay','MediaPause','MediaStop','MediaTrackPrevious','MediaTrackNext','MediaRewind','MediaFastForward']){
   try{tizen.tvinputdevice.registerKey(key)}catch{}

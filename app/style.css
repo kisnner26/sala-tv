@@ -165,3 +165,15 @@ backdrop-filter:blur(32px) saturate(150%);-webkit-backdrop-filter:blur(32px) sat
 #gain{width:10vw;--ink:#292b32}
 #gain.selected{outline:.18vw solid #17191e;outline-offset:.32vw}
 #gain.editing{--ink:#da741b}
+
+/* catálogo continuo */
+body:not(.grid) main{position:absolute;top:15vh;bottom:0;left:0;right:0;overflow-y:auto}
+body:not(.grid) section{top:calc(80vh - 14vw);bottom:auto;padding-bottom:5vh}
+#rail{display:grid;grid-template-columns:repeat(5,16.24vw);gap:1.2vw;align-content:start}
+#rail .card{margin:0;scroll-margin-block:1vw;backdrop-filter:none;-webkit-backdrop-filter:none}
+.grid section{bottom:13vh;display:flex;flex-direction:column}
+.grid #rail{overflow-y:auto;overflow-x:hidden;margin:0 -1vw;padding:.6vw 1vw}
+.grid h2{margin-bottom:.35vw}
+main,#rail{scrollbar-width:thin;scrollbar-color:#ffc18488 transparent}
+main::-webkit-scrollbar,#rail::-webkit-scrollbar{width:.4vw}
+main::-webkit-scrollbar-thumb,#rail::-webkit-scrollbar-thumb{background:#ffc18488;border-radius:1vw}
