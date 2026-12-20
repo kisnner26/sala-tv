@@ -21,7 +21,7 @@ const catalog = JSON.parse(fs.readFileSync('app/catalog.js','utf8').split(' = ')
 assert.equal(new Set(catalog.map(f=>f.id)).size,catalog.length)
 for(const f of catalog){
   assert.ok(f.genres.length && f.minutes>0 && f.title)
-  assert.ok(fs.existsSync('app/art/'+f.id+'.jpg'))
+  assert.ok(fs.existsSync('app/'+(f.art||'art/'+f.id+'.jpg')))
   streamURL(f.url)
   if(f.fallback)streamURL(f.fallback)
 }
@@ -38,7 +38,7 @@ const future=JSON.parse(fs.readFileSync('app/upcoming.js','utf8').slice('const u
 assert.ok(future.length>=1000)
 assert.equal(new Set(future.map(f=>f.id)).size,future.length)
 assert.ok(future.every(f=>!f.url && f.title && f.year>=2024))
-assert.deepEqual(future.slice(0,3).map(f=>f.title),['la otra madre','backrooms','obsession'])
+assert.equal(new Set([...future,...catalog].map(f=>f.id)).size,future.length+catalog.length)
 assert.deepEqual(selectFilms(sample,{1:{later:120},2:{later:170}},8),[sample[2],sample[1]])
 assert.equal(recommend(sample,[],{1:{rating:1}})[0].id,4)
 assert.ok(!recommend(sample,[],{1:{rating:-1}}).some(f=>f.id===1))

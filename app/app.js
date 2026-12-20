@@ -41,6 +41,7 @@ const options = {
 }
 let section=0, index=0, list=films, saved={}, filters={}, previous, opener
 try { saved=JSON.parse(localStorage.sala||'{}')||{} } catch {}
+promoteWishes(films,saved,Date.now())
 function update(data,id=list[index].id) {
   saved[id]=Object.assign({},saved[id],data)
   try {localStorage.sala=JSON.stringify(saved)} catch {}
@@ -82,7 +83,7 @@ function openSheet(){
   sheet.hidden=false
   $('#still').src=f.art || (f.id===208?'wing.jpg':f.id===34?'hero.jpg':'art/'+f.id+'.jpg')
   $('#filmTitle').textContent=f.title
-  $('#meta').textContent=[f.year,f.director||f.minutes+' min',...f.genres.slice(0,2)].filter(Boolean).join(' · ')
+  $('#meta').textContent=[f.year,f.minutes?f.minutes+' min':'',f.director,...f.genres.slice(0,2)].filter(Boolean).join(' · ')
   $('#plot').textContent=f.plot
   $('#plot').scrollTop=0
   $('#watch').hidden=!f.url
@@ -127,7 +128,7 @@ function details(){
   }
   document.body.classList.toggle('alternate',!!film && film.id!==34 && film.id!==208)
   document.body.classList.toggle('wing',film?.id===208)
-  if(film) document.body.style.setProperty('--art','url(art/'+film.id+'.jpg)')
+  if(film) document.body.style.setProperty('--art','url('+(film.art||'art/'+film.id+'.jpg')+')')
   $('article div').style.display=film?'flex':'none'
   $('small').textContent=film?[film.year,film.minutes+' min',film.short?'corto':'',...film.genres].filter(Boolean).join('   ·   '):''
   $('h1').textContent=film?film.title:grid()?'sin resultados':active().textContent
@@ -185,7 +186,7 @@ function render(target){
       return
     }
     card.innerHTML='<img alt=""><span></span><u></u>'
-    card.firstChild.src='art/'+film.id+'.jpg'
+    card.firstChild.src=film.art||'art/'+film.id+'.jpg'
     card.children[1].textContent=film.title
     card.lastChild.style.width=Math.min(100,(saved[film.id]?.time||0)/(film.minutes*.6))+'%'
     card.onfocus=()=>{index=start+i;details()}
