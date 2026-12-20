@@ -34,7 +34,11 @@ pruebas de lógica con `node --test`.
 
 ![catálogo de sala](catalogo.jpg)
 
-128 videos con enlace directo, incluidos 15 cortos. de los 13 títulos de 2023 en adelante, casa de orates es el único largometraje. combiná el filtro de año con duración para separar cortos y largometrajes. las 12 incorporaciones independientes incluyen autor y licencia declarada en el catálogo. siete tienen una segunda codificación de respaldo en el mismo servidor. catálogo abre una página de 15 películas. subí a la fila de filtros para combinar género, duración y títulos sin empezar. ordená por nombre, año o duración. buscar ignora tildes. desde la última fila bajá a las acciones y otra vez para avanzar de página. para retroceder cruzá el primer título hacia la izquierda.
+161 videos con enlace directo, incluidos 15 cortos. 34 largometrajes son de 2023 en adelante. pulsá estrenos para ver los 17 de 2026. pulsaciones sucesivas muestran 2025, desde 2023 y todo el catálogo. al pasar un título de próximas al catálogo, se conservan las valoraciones y los guardados pasan a ver después.
+
+en la versión 1.4 se añadieron 33 largometrajes. se comprobó el inicio en chrome, la duración declarada, una muestra de audio con detección automática de español y un fotograma a unos 95 segundos del final. son archivos de terceros. esas pruebas no verifican la integridad de todas las escenas, los derechos de los usuarios que subieron el material, la permanencia de los enlaces ni la ausencia de publicidad incrustada.
+
+ combiná el filtro de año con duración para separar cortos y largometrajes. las 12 incorporaciones independientes incluyen autor y licencia declarada en el catálogo. siete tienen una segunda codificación de respaldo en el mismo servidor. catálogo abre una página de 15 películas. subí a la fila de filtros para combinar género, duración y títulos sin empezar. ordená por nombre, año o duración. buscar ignora tildes. desde la última fila bajá a las acciones y otra vez para avanzar de página. para retroceder cruzá el primer título hacia la izquierda.
 
 el reproductor solo admite enlaces directos mp4 de archive.org. no integra anuncios, ventanas externas ni reproductores de terceros. al mantener la selección durante 800 ms se solicitan los metadatos del video. el tiempo de inicio depende del servidor, la red y la ubicación de los metadatos en el archivo. si falla la carga, ok vuelve a intentar. el contenido grabado en cada archivo puede variar.
 
@@ -50,7 +54,7 @@ hasta 30 recomendaciones reproducibles. las valoraciones positivas, ver después
 
 ![fichas de próximas](proximas.jpg)
 
-1.524 fichas independientes del reproductor. ok abre la ficha para guardarla o valorarla. buscá por título o dirección y filtrá por año o guardadas. los títulos están mayormente en inglés. solo una parte tiene género asignado. guardar una ficha no garantiza su llegada ni activa descargas.
+1.501 fichas independientes del reproductor. ok abre la ficha para guardarla o valorarla. buscá por título o dirección y filtrá por año o guardadas. los títulos están mayormente en inglés. solo una parte tiene género asignado. guardar una ficha no garantiza su llegada ni activa descargas.
 
 metadatos adaptados de las listas de wikipedia de [2024](https://en.wikipedia.org/wiki/List_of_American_films_of_2024), [2025](https://en.wikipedia.org/wiki/List_of_American_films_of_2025) y [2026](https://en.wikipedia.org/wiki/List_of_American_films_of_2026), bajo [cc by-sa 4.0](https://creativecommons.org/licenses/by-sa/4.0/). selección estática con títulos normalizados, traducciones parciales y deduplicación por año y título. puede incluir producciones anunciadas con fecha provisional.
 
