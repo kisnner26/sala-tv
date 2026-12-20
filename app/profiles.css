@@ -1,0 +1,26 @@
+#profiles{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:radial-gradient(ellipse at 18% 5%,#273959bb,transparent 56%),radial-gradient(ellipse at 88% 100%,#75452f66,transparent 55%),#0d0d15ed;backdrop-filter:blur(36px);text-align:center}
+.profileBox{max-width:94vw;padding:3vw;border-radius:3vw;background:linear-gradient(150deg,#ffffff13,#ffffff04 60%,#fff1);box-shadow:inset 0 1px 1px #fff4,0 2vw 5vw #0004;border:1px solid #fff2}
+.profileBox h2{font:normal 4.1vw/1.1 'Avenir Next',Arial;letter-spacing:-.045em;margin:1vw 0 2vw}
+.eyebrow{font-size:1.1vw;letter-spacing:.22em;text-transform:uppercase;color:#ffcca3}
+.profileBox button{display:inline-flex;justify-content:center;min-height:3.9vw;background:#ffffff0c;backdrop-filter:none}
+.profileBox button:focus,.profileBox input:focus{outline:.24vw solid #ffc184;outline-offset:.32vw}
+.profileBox .primary{color:#231915;background:#fff3e3}
+.line,.users{display:flex;justify-content:center;align-items:center;gap:1.35vw;margin:2vw 0 0}
+.users{margin:3vw 0}
+.users button{position:relative;flex-direction:column;padding:.7vw;width:12.6vw;min-width:0;border:0;border-radius:2vw;background:transparent}
+.users button:focus{background:#ffffff14}
+.username{margin-top:1.2vw;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1.65vw}
+.avatar{margin:auto;width:10vw;height:10vw;border-radius:50%;display:grid;place-items:center;overflow:hidden;background-image:linear-gradient(145deg,#ffffff46,transparent 43%,#0c102883);box-shadow:inset 0 .12vw .2vw #fff6,inset 0 -.22vw .6vw #0004,0 .4vw .9vw #0003}
+.avatar svg,.avatar img{width:100%;height:100%;stroke-width:4;display:block}
+.avatar.plus{font-size:5vw;font-weight:300;border:1px solid #fff5}
+#people .avatar{width:2vw;height:2vw;flex:none;margin:0;color:white}
+#people span{overflow:hidden;text-overflow:ellipsis}
+.lock{position:absolute;right:1vw;top:8vw;background:#14141e;border:1px solid #ffffff45;border-radius:2vw;padding:.3vw .75vw;font-size:1.15vw}
+.profileBox input{display:block;width:31vw;padding:1vw 1.5vw;margin:1vw auto;font:1.45vw 'Avenir Next',Arial;background:#07071580;border:1px solid #fff4}
+.palette button[aria-label]{padding:0;border:0;border-radius:100%}
+.palette .avatar{width:4.25vw;height:4.25vw}
+.palette [aria-pressed=true]{box-shadow:0 0 0 .15vw white}
+.warning{position:absolute;bottom:4vh;color:#ffcead}
+.avatar img{position:static;object-fit:cover}
+#profiles .avatar{color:white}
+#profiles .palette button:focus{outline-color:#ffbd78}

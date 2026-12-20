@@ -57,11 +57,11 @@ const options = {
   order:['orden original','título a–z','más recientes','más cortas']
 }
 let section=0, index=0, list=films, saved={}, filters={}, previous, opener
-try { saved=JSON.parse(localStorage.sala||'{}')||{} } catch {}
-promoteWishes(films,saved,Date.now())
+const account=localAccount(localStorage)
+let profileId
 function update(data,id=list[index].id) {
   saved[id]=Object.assign({},saved[id],data)
-  try {localStorage.sala=JSON.stringify(saved)} catch {}
+  try {account.write(profileId,saved)} catch {}
 }
 const grid=()=>[4,5,7].includes(section)
 function selection(){
@@ -302,6 +302,7 @@ $('#play').onclick=()=>play()
 $('#restart').onclick=()=>play(true)
 function move(row,el,delta){(row[row.indexOf(el)+delta]||el).focus()}
 document.onkeydown=e=>{
+  if(!$('#profiles').hidden)return
   const k=e.keyCode, back=[8,27,10009].includes(k)
   if(!player.hidden){
     if(!back && ![13,32,37,38,39,40,413,415,19,10252,412,417,10232,10233,77,187,189,107,109].includes(k))return
@@ -391,4 +392,9 @@ if(window.tizen) for(const key of ['MediaPlayPause','MediaPlay','MediaPause','Me
 function tick(){ $('time').textContent=new Date().toTimeString().slice(0,5) }
 tick()
 setInterval(tick,10000)
-render($('#play'))
+profileScreen(account,id=>{
+  profileId=id
+  saved=account.read(id)
+  promoteWishes(films,saved,Date.now())
+  tabs[0].click()
+})
