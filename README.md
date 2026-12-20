@@ -97,3 +97,11 @@ ejecutá `node tests/isolation.cjs` con playwright y chrome. admite rutas adicio
 arrastrá la línea de tiempo y soltá para saltar. la izquierda muestra el tiempo transcurrido y la derecha el restante. arrastrá el volumen o tocá el altavoz para silenciar. un clic en el video pausa o reanuda.
 
 con el mando, pulsá abajo para seleccionar los iconos. al llegar a la barra de volumen pulsá ok y ajustá con izquierda y derecha. arriba devuelve el control a los saltos de 15 segundos.
+
+## recuperación de reproducción
+
+si el navegador avisa que se perdió la red, sala aprovecha el video ya descargado. al agotarse el búfer, espera a que vuelva la conexión. podés adelantar o retroceder mientras esperás. si pausás, la película espera a que presionés continuar.
+
+si el video deja de avanzar con conexión, sala intenta recuperar la posición y usa una fuente alternativa cuando existe. tras varios cortes seguidos, espera a tener más video descargado antes de continuar. una fuente caída o una conexión más lenta que el video aún pueden interrumpirlo.
+
+ejecutá `node tests/recovery.cjs` con chrome, playwright y ffmpeg para simular cortes, congelamiento, saltos, pausa y cambio de película.
