@@ -83,14 +83,26 @@ const tabFor=tab=>Number(tab.dataset.tab||0)
 const active=()=>tabs.find(tab=>tabFor(tab)===section)
 const sheet=$('#sheet')
 let sheetOrigin
+function edition(f){
+  if(!f?.subtitled || !saved[f.id]?.original)return f
+  return {...f,url:f.subtitled,fallback:null}
+}
+$('#version').onclick=()=>{
+  update({original:!saved[list[index].id]?.original})
+  refreshSheet()
+}
 function refreshSheet(){
   const f=list[index], state=saved[f.id]||{}
+  $('#version').hidden=!f.subtitled
+  $('#version').textContent=state.original?'original + sub. es':'español'
+  $('#version').setAttribute('aria-pressed',!!state.original)
   const queued=f.url?state.later:state.wish
   $('#queue').textContent=queued?'quitar de mi lista':f.url?'ver después':'guardar estreno'
   $('#queue').setAttribute('aria-pressed',!!queued)
   $('#like').setAttribute('aria-pressed',state.rating===1)
   $('#dislike').setAttribute('aria-pressed',state.rating===-1)
   const info=[f.url?'disponible ahora':'sin reproducción',queued?'guardada':'',state.rating===1?'te gusta':state.rating===-1?'no te gusta':'']
+  if(f.subtitled)info[0]=state.original?'audio original · subtítulos en español':'audio español · otra versión disponible'
   if($('#plot').scrollHeight>$('#plot').clientHeight)info.push('subí o bajá para leer')
   $('#status').textContent=info.filter(Boolean).join('  ·  ')
 }
@@ -134,7 +146,7 @@ for(const [selector,value] of [['#like',1],['#dislike',-1]]){
 function clock(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
 function details(){
   const film=list[index]
-  playback.prepare(film?.url?film:null)
+  playback.prepare(film?.url?edition(film):null)
   if(section===7){
     document.body.classList.remove('alternate','wing')
     $('article div').style.display='none'
@@ -279,12 +291,12 @@ const playback=createPlayer((id,data)=>update(data,id),()=>{
 },step=>{
   if(list.length<2)return
   index=(index+step+list.length)%list.length
-  return {item:list[index],seconds:saved[list[index].id]?.time}
+  return {item:edition(list[index]),seconds:saved[list[index].id]?.time}
 })
 function play(restart=false){
   if(!list[index]?.url)return
   previous=document.activeElement.classList.contains('card')?'rail':$('#play')
-  playback.open(list[index],restart?0:saved[list[index].id]?.time)
+  playback.open(edition(list[index]),restart?0:saved[list[index].id]?.time)
 }
 $('#play').onclick=()=>play()
 $('#restart').onclick=()=>play(true)

@@ -157,6 +157,21 @@ const {pathToFileURL}=require('node:url')
     const r=card.getBoundingClientRect()
     return r.right<=innerWidth && r.bottom<=innerHeight && r.left>=0 && r.top>=0
   })))
+  await p.reload()
+  await p.evaluate(()=>{
+    films[0].subtitled=films[1].url
+    render(document.querySelector('#play'))
+  })
+  await p.click('#more')
+  await keys('ArrowRight','Enter')
+  assert.equal(await p.locator('#version').textContent(),'original + sub. es')
+  assert.ok(await p.locator('#choices').evaluate(el=>el.scrollWidth<=el.clientWidth && el.firstElementChild.getBoundingClientRect().left>=el.getBoundingClientRect().left))
+  await keys('ArrowLeft','Enter')
+  assert.equal(await source(),await p.evaluate(()=>films[1].url))
+  await keys('Escape')
+  await p.click('#more')
+  await keys('ArrowRight','Enter','ArrowLeft','Enter')
+  assert.equal(await source(),await p.evaluate(()=>films[0].url))
   assert.deepEqual(errors,[])
   console.log('recorrido correcto')
  }finally{await b.close()}

@@ -23,6 +23,7 @@ for(const f of catalog){
   assert.ok(f.genres.length && f.minutes>0 && f.title)
   assert.ok(fs.existsSync('app/'+(f.art||'art/'+f.id+'.jpg')))
   streamURL(f.url)
+  if(f.subtitled){streamURL(f.subtitled);assert.notEqual(f.subtitled,f.url)}
   if(f.fallback)streamURL(f.fallback)
 }
 const {recommend}=require('./app/library')
