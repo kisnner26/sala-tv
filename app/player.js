@@ -19,6 +19,8 @@ function createPlayer(save, onClose, adjacent) {
   const remaining=layer.querySelector('#remaining')
   let film, failed, retry, hide, warm, generation=0
   let heldAt=-1, wanted=false, holding=0, attempts=0, backup=false
+  const frames=frameMonitor()
+  let validated=false, frameRetry=false, lastData=0
   let parked=false, reload=false, stalls=0, knownDuration=0
   let position=0, sampled=0, lastAdvance=0, stable=0
   let cursor=-1, dragging=false, editing=false
@@ -143,17 +145,19 @@ function createPlayer(save, onClose, adjacent) {
       save(film.id,{time:resume(time,knownDuration),date:Date.now()})
   }
   function checkpoint(){
-    if(reload || !video.readyState || video.error)return position
+    if(!validated || reload || !video.readyState || video.error)return position
     return video.currentTime
   }
   function seek(seconds){
+    frames.reset()
     position=Math.max(0,Math.min(knownDuration,seconds))
-    if(reload || !video.readyState || video.error)return
+    if(!validated || reload || !video.readyState || video.error)return
     lastAdvance=performance.now()
     video.currentTime=position
     if(holding)run()
   }
   function park(){
+    position=checkpoint()
     clearTimeout(retry)
     retry=null
     parked=reload=true
@@ -171,9 +175,8 @@ function createPlayer(save, onClose, adjacent) {
     // Dejar que se consuma el vídeo ya descargado.
     if(film && retry)park()
   })
-  function fail(transient=false) {
+  function fail(transient=false, seconds=checkpoint()) {
     if(!film || failed || retry || parked)return
-    const seconds=checkpoint()
     position=seconds
     reload=true
     holding=0
@@ -220,6 +223,15 @@ function createPlayer(save, onClose, adjacent) {
     }
     show('cargando…')
   }
+  function presentedFrames(){
+    try{
+      const stats=video.getVideoPlaybackQuality?.()
+      if(stats)return stats.totalVideoFrames-stats.droppedVideoFrames
+      return video.webkitDecodedFrameCount
+    }catch{return undefined}
+  }
+  video.onprogress=()=>{if(film && wanted && !reload)lastData=performance.now()}
+  video.onseeking=()=>frames.reset()
   // Algunos televisores dejan de avanzar sin emitir waiting ni error.
   setInterval(()=>{
     if(!film || !wanted || failed || retry || document.hidden || video.ended)return
@@ -230,14 +242,26 @@ function createPlayer(save, onClose, adjacent) {
       if(ahead()>=target || now-holding>=target*1500)run()
       return
     }
+    if(validated && !video.paused && !video.seeking && video.readyState>=2){
+      const visible=frames.sample(presentedFrames(),video.currentTime)
+      if(visible!==undefined && !frameRetry){
+        frameRetry=true
+        return fail(true,visible)
+      }
+    }else frames.reset()
     if(video.currentTime!==sampled){
       if(video.currentTime>sampled && !video.seeking)stable+=Math.min(1,video.currentTime-sampled)
-      if(stable>=20)attempts=stalls=stable=0
+      if(stable>=20){
+        attempts=stalls=stable=0
+        frameRetry=false
+      }
       sampled=video.currentTime
-      if(video.readyState && !reload)position=sampled
+      if(validated && video.readyState && !reload)position=sampled
       lastAdvance=now
-    }else if(now-lastAdvance>(video.readyState || video.seeking?10000:22000)){
-      fail(true)
+    }else{
+      const limit=video.readyState || video.seeking?10000:22000
+      const receiving=now-lastData<2500 && ahead()<1
+      if(now-lastAdvance>limit && (!receiving || now-lastAdvance>limit*2))fail(true)
     }
   },500)
   function pause(){
@@ -255,6 +279,7 @@ function createPlayer(save, onClose, adjacent) {
       fail()
       return false
     }
+    validated=true
     knownDuration=video.duration
     if(position>=knownDuration)position=0
     if(position)video.currentTime=position
@@ -263,6 +288,7 @@ function createPlayer(save, onClose, adjacent) {
   function run() {
     wanted=true
     holding=0
+    frames.reset()
     lastAdvance=performance.now()
     const current=generation
     const promise=video.play()
@@ -275,7 +301,12 @@ function createPlayer(save, onClose, adjacent) {
     retry=null
     heldAt=-1
     holding=stable=sampled=0
-    if(!reconnect)attempts=stalls=knownDuration=0
+    validated=false
+    lastData=-Infinity
+    if(!reconnect){
+      attempts=stalls=knownDuration=0
+      frameRetry=false
+    }
     parked=reload=false
     backup=useBackup
     wanted=true
@@ -368,7 +399,7 @@ function createPlayer(save, onClose, adjacent) {
   function mediaFailure(){
     const code=video.error?.code
     // Chromium también usa código 4 si se corta la primera petición.
-    fail(code===2 || (code===4 && (position>0 || attempts===0)))
+    fail(code===2 || (code===3 && attempts===0) || (code===4 && (position>0 || attempts===0)))
   }
   video.onerror=()=>{if(video.error)mediaFailure()}
   video.onended=()=>{if(film && video.ended && !reload)close()}

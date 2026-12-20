@@ -26,6 +26,19 @@ const file=require('node:path').join(require('node:os').tmpdir(),'sala-recovery-
     const video=page.frameLocator('aside iframe').locator('video')
     await page.waitForFunction(()=>document.querySelector('iframe').contentDocument.querySelector('video').currentTime>80)
     assert.ok(runs>=2)
+    // Simular reloj activo sin imágenes nuevas, manteniendo el mp4 real.
+    const original=runs
+    await video.evaluate(v=>{
+      let count=0
+      v.getVideoPlaybackQuality=()=>({totalVideoFrames:Math.min(++count,3),droppedVideoFrames:0})
+      v.addEventListener('loadstart',()=>{delete v.getVideoPlaybackQuality},{once:true})
+    })
+    await page.waitForFunction(()=>document.querySelector('iframe').contentDocument.querySelector('video').currentTime>90)
+    await page.waitForFunction(()=>{
+      const v=document.querySelector('iframe').contentDocument.querySelector('video')
+      return v.currentTime>=80 && v.currentTime<86 && !v.paused && v.readyState>=2
+    },null,{timeout:10000})
+    assert.ok(runs>original)
     const context=page.context()
     const disconnect=async()=>{
       await context.setOffline(true)
@@ -56,12 +69,13 @@ const file=require('node:path').join(require('node:os').tmpdir(),'sala-recovery-
     assert.ok(await video.evaluate(v=>v.paused))
     await page.keyboard.press('Enter')
     await page.waitForFunction(()=>document.querySelector('iframe').contentDocument.querySelector('video').currentTime>=96,null,{timeout:4000})
+    const freezeAt=await video.evaluate(v=>v.currentTime)
     const before=runs
     await video.evaluate(v=>{
       v.playbackRate=0
       v.addEventListener('loadstart',()=>{v.playbackRate=1},{once:true})
     })
-    await page.waitForFunction(()=>document.querySelector('iframe').contentDocument.querySelector('video').currentTime>98,null,{timeout:18000})
+    await page.waitForFunction(t=>document.querySelector('iframe').contentDocument.querySelector('video').currentTime>t+1,freezeAt,{timeout:18000})
     assert.ok(runs>before)
     await page.keyboard.press('Enter')
     const paused=runs
