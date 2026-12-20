@@ -26,12 +26,42 @@ const file=require('node:path').join(require('node:os').tmpdir(),'sala-recovery-
     const video=page.frameLocator('aside iframe').locator('video')
     await page.waitForFunction(()=>document.querySelector('iframe').contentDocument.querySelector('video').currentTime>80)
     assert.ok(runs>=2)
+    const context=page.context()
+    const disconnect=async()=>{
+      await context.setOffline(true)
+      await video.evaluate(v=>{
+        Object.defineProperty(v,'error',{configurable:true,value:{code:2}})
+        v.dispatchEvent(new Event('error'))
+        delete v.error
+      })
+      await page.locator('#notice').filter({hasText:/sin conexión/}).waitFor({timeout:2000})
+    }
+    const reconnect=async()=>{
+      await context.setOffline(false)
+      await page.waitForFunction(()=>navigator.onLine)
+    }
+    await disconnect()
+    const offline=runs
+    await page.keyboard.press('ArrowRight')
+    await page.waitForTimeout(1100)
+    assert.equal(runs,offline)
+    await reconnect()
+    await page.waitForFunction(()=>document.querySelector('iframe').contentDocument.querySelector('video').currentTime>=95,null,{timeout:4000})
+    await disconnect()
+    await page.keyboard.press('Enter')
+    const stopped=runs
+    await reconnect()
+    await page.waitForTimeout(800)
+    assert.equal(runs,stopped)
+    assert.ok(await video.evaluate(v=>v.paused))
+    await page.keyboard.press('Enter')
+    await page.waitForFunction(()=>document.querySelector('iframe').contentDocument.querySelector('video').currentTime>=96,null,{timeout:4000})
     const before=runs
     await video.evaluate(v=>{
       v.playbackRate=0
       v.addEventListener('loadstart',()=>{v.playbackRate=1},{once:true})
     })
-    await page.waitForFunction(()=>document.querySelector('iframe').contentDocument.querySelector('video').currentTime>82,null,{timeout:18000})
+    await page.waitForFunction(()=>document.querySelector('iframe').contentDocument.querySelector('video').currentTime>98,null,{timeout:18000})
     assert.ok(runs>before)
     await page.keyboard.press('Enter')
     const paused=runs
@@ -39,8 +69,30 @@ const file=require('node:path').join(require('node:os').tmpdir(),'sala-recovery-
     await page.waitForTimeout(12500)
     assert.equal(runs,paused)
     assert.ok(await video.evaluate(v=>v.paused))
+    await page.keyboard.press('Enter')
+    await disconnect()
     await page.keyboard.press('Escape')
-    console.log('recuperación y pausa correctas')
+    await reconnect()
+    await page.waitForTimeout(800)
+    assert.ok(await page.locator('aside').isHidden())
+    assert.ok(await video.evaluate(v=>v.paused))
+    // Una reconexión pendiente no debe reemplazar la película siguiente.
+    await page.evaluate(()=>{
+      films[1].minutes=4
+      playback.open(films[0],40)
+    })
+    await page.waitForFunction(()=>document.querySelector('iframe').contentDocument.querySelector('video').currentTime>=40)
+    await video.evaluate(v=>{
+      Object.defineProperty(v,'error',{configurable:true,value:{code:2}})
+      v.dispatchEvent(new Event('error'))
+      delete v.error
+    })
+    await page.evaluate(()=>playback.key(10233))
+    await page.waitForTimeout(1200)
+    assert.equal(await video.evaluate(v=>v.src),await page.evaluate(()=>streamURL(films[1].url)))
+    assert.ok(await video.evaluate(v=>!v.paused && v.currentTime<10))
+    await page.keyboard.press('Escape')
+    console.log('recuperación, pausa y cambio de película correctos')
   }finally{
     if(fs.existsSync(file))fs.unlinkSync(file)
     await browser.close()

@@ -17,8 +17,9 @@ function createPlayer(save, onClose, adjacent) {
   const notice=layer.querySelector('#notice')
   const elapsed=layer.querySelector('#elapsed')
   const remaining=layer.querySelector('#remaining')
-  let film, start, failed, retry, hide, warm, generation=0
+  let film, failed, retry, hide, warm, generation=0
   let heldAt=-1, wanted=false, holding=0, attempts=0, backup=false
+  let parked=false, reload=false, stalls=0, knownDuration=0
   let position=0, sampled=0, lastAdvance=0, stable=0
   let cursor=-1, dragging=false, editing=false
   const glyph=path=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>'
@@ -88,12 +89,12 @@ function createPlayer(save, onClose, adjacent) {
     return h?h+':'+clock(t%3600).padStart(5,'0'):clock(t)
   }
   function draw(){
-    const duration=video.duration
-    const ready=Number.isFinite(duration)&&duration>0&&!failed&&video.readyState>0
+    const duration=knownDuration
+    const ready=duration>0&&!failed
     bar.disabled=!ready
     if(!dragging){
       bar.max=ready?duration:1
-      bar.value=ready?video.currentTime:0
+      bar.value=ready?checkpoint():0
     }
     fill(bar)
     elapsed.textContent=ready?stamp(+bar.value):'—'
@@ -107,6 +108,9 @@ function createPlayer(save, onClose, adjacent) {
     buttons.forEach((b,i)=>b.classList.toggle('selected',cursor===i))
     gain.classList.toggle('editing',editing)
     icon(buttons[3],failed?'reintentar':!wanted?'continuar':'pausar',failed||!wanted?playIcon:pauseIcon)
+    if(parked && wanted)text='sin conexión · se reanudará al volver la red'
+    else if(retry)text='reconectando · '+attempts+' de 3'
+    else if(holding)text='cargando…'
     notice.textContent=failed?'no se pudo cargar. ok para reintentar · atrás para volver':text||''
     draw()
     if(!dragging&&!failed&&!video.paused&&video.readyState>=2)hide=setTimeout(()=>{
@@ -120,7 +124,7 @@ function createPlayer(save, onClose, adjacent) {
   bar.onchange=()=>{
     const seconds=Number(bar.value)
     dragging=false
-    if(!bar.disabled)video.currentTime=seconds
+    if(!bar.disabled)seek(seconds)
     show()
   }
   bar.onpointercancel=()=>{dragging=false;show()}
@@ -133,31 +137,66 @@ function createPlayer(save, onClose, adjacent) {
   layer.onpointermove=()=>{if(film&&video.readyState>=2&&!dragging)show()}
   layer.onclick=e=>{if(e.target===layer){cursor=-1;editing=false;key(13)}}
   video.onvolumechange=syncSound
-  function persist() {
-    if (film && !start && video.currentTime>=5 && plausibleDuration(film.minutes,video.duration))
-      save(film.id,{time:resume(video.currentTime,video.duration),date:Date.now()})
+  function persist(){
+    const time=checkpoint()
+    if(film && knownDuration && time>=5)
+      save(film.id,{time:resume(time,knownDuration),date:Date.now()})
   }
   function checkpoint(){
-    return start || video.currentTime || position
+    if(reload || !video.readyState || video.error)return position
+    return video.currentTime
   }
+  function seek(seconds){
+    position=Math.max(0,Math.min(knownDuration,seconds))
+    if(reload || !video.readyState || video.error)return
+    lastAdvance=performance.now()
+    video.currentTime=position
+    if(holding)run()
+  }
+  function park(){
+    clearTimeout(retry)
+    retry=null
+    parked=reload=true
+    holding=0
+    generation++
+    video.pause()
+    show()
+  }
+  function restore(){
+    if(parked && film && wanted && !document.hidden && navigator.onLine!==false)
+      open(film,position,backup,true)
+  }
+  window.addEventListener('online',restore)
+  window.addEventListener('offline',()=>{
+    // Dejar que se consuma el vídeo ya descargado.
+    if(film && retry)park()
+  })
   function fail(transient=false) {
-    if(!film || failed || retry)return
+    if(!film || failed || retry || parked)return
     const seconds=checkpoint()
+    position=seconds
+    reload=true
+    holding=0
+    persist()
+    if(wanted && navigator.onLine===false)return park()
     if(wanted && film.fallback && !backup){
       return open(film,seconds,true,true)
     }
     if(transient && wanted && attempts<3){
       generation++
       const delay=[600,1600,3500][attempts++]
-      position=seconds
       video.pause()
-      retry=setTimeout(()=>open(film,checkpoint(),backup,true),delay)
-      show('reconectando · '+attempts+' de 3')
+      const token=generation
+      retry=setTimeout(()=>{
+        if(token!==generation || !wanted || !film)return
+        if(navigator.onLine===false)return park()
+        open(film,position,backup,true)
+      },delay)
+      show()
       return
     }
     wanted=false
     failed=true
-    persist()
     video.pause()
     show()
   }
@@ -169,9 +208,12 @@ function createPlayer(save, onClose, adjacent) {
     return 0
   }
   function waiting(){
-    if(!film || failed || !wanted || retry)return
+    if(!film || failed || !wanted || retry || parked)return
+    if(navigator.onLine===false && !video.seeking && ahead()<.1)return park()
     if(!holding && video.currentTime!==heldAt && video.currentTime>0 && !video.seeking && !video.paused &&
        video.duration-video.currentTime>4 && ahead()<1){
+      stable=0
+      stalls=Math.min(3,stalls+1)
       heldAt=video.currentTime
       holding=performance.now()
       video.pause()
@@ -181,16 +223,18 @@ function createPlayer(save, onClose, adjacent) {
   // Algunos televisores dejan de avanzar sin emitir waiting ni error.
   setInterval(()=>{
     if(!film || !wanted || failed || retry || document.hidden || video.ended)return
+    if(parked)return restore()
     const now=performance.now()
     if(holding){
-      if(ahead()>=4 || now-holding>=6000)run()
+      const target=Math.min(video.duration-video.currentTime,2+2*stalls)
+      if(ahead()>=target || now-holding>=target*1500)run()
       return
     }
     if(video.currentTime!==sampled){
       if(video.currentTime>sampled && !video.seeking)stable+=Math.min(1,video.currentTime-sampled)
-      if(stable>=20)attempts=0
+      if(stable>=20)attempts=stalls=stable=0
       sampled=video.currentTime
-      if(!start)position=sampled
+      if(video.readyState && !reload)position=sampled
       lastAdvance=now
     }else if(now-lastAdvance>(video.readyState || video.seeking?10000:22000)){
       fail(true)
@@ -206,14 +250,15 @@ function createPlayer(save, onClose, adjacent) {
     show()
   }
   function seekStart() {
-    if(film && !plausibleDuration(film.minutes,video.duration)){
+    if(!film || retry || parked || failed || !video.readyState)return
+    if(!plausibleDuration(film.minutes,video.duration)){
       fail()
       return false
     }
-    if (film && start && video.duration>start) {
-      video.currentTime=start
-      start=0
-    }
+    knownDuration=video.duration
+    if(position>=knownDuration)position=0
+    if(position)video.currentTime=position
+    lastAdvance=performance.now()
   }
   function run() {
     wanted=true
@@ -230,7 +275,8 @@ function createPlayer(save, onClose, adjacent) {
     retry=null
     heldAt=-1
     holding=stable=sampled=0
-    if(!reconnect)attempts=0
+    if(!reconnect)attempts=stalls=knownDuration=0
+    parked=reload=false
     backup=useBackup
     wanted=true
     video.preload='auto'
@@ -241,7 +287,7 @@ function createPlayer(save, onClose, adjacent) {
     dragging=editing=false
     layer.querySelector('#now').textContent=item.title
     syncSound()
-    start=position=seconds||0
+    position=seconds||0
     layer.hidden=false
     const refresh=reconnect || failed || video.error
     failed=false
@@ -249,7 +295,7 @@ function createPlayer(save, onClose, adjacent) {
       const url=streamURL(backup?item.fallback:item.url)
       if(refresh || video.src!==url) video.src=url
       else if(video.readyState && seekStart()===false)return
-      waiting()
+      show('cargando…')
       run()
     } catch { fail() }
   }
@@ -295,18 +341,21 @@ function createPlayer(save, onClose, adjacent) {
     }
     if([13,32,10252,415,19].includes(k)){
       if(k===19 || (wanted && k!==415)) pause()
-      else if(video.error || retry)open(film,checkpoint(),backup)
+      else if(reload || video.error || retry){
+        wanted=true
+        if(navigator.onLine===false)return park()
+        open(film,checkpoint(),backup,true)
+      }
       else run()
     }
     if(k===412)k=37
     if(k===417)k=39
-    if((k===37 || k===39) && Number.isFinite(video.duration))
-      video.currentTime=Math.max(0,Math.min(video.duration,video.currentTime+(k===37?-15:15)))
+    if((k===37 || k===39) && knownDuration)seek(checkpoint()+(k===37?-15:15))
     show()
   }
   video.onloadedmetadata=seekStart
   video.onplaying=()=>{
-    if(!film || failed || !wanted || holding || retry) return video.pause()
+    if(!film || failed || !wanted || holding || retry || parked) return video.pause()
     show()
   }
   video.onpause=()=>{
@@ -322,8 +371,8 @@ function createPlayer(save, onClose, adjacent) {
     fail(code===2 || (code===4 && (position>0 || attempts===0)))
   }
   video.onerror=()=>{if(video.error)mediaFailure()}
-  video.onended=close
-  setInterval(persist,5000)
+  video.onended=()=>{if(film && video.ended && !reload)close()}
+  setInterval(()=>{if(wanted && !reload && !holding)persist()},5000)
   document.onvisibilitychange=()=>{if(document.hidden && film) pause()}
   window.addEventListener('pagehide',persist)
   return {open,key,prepare(item){
