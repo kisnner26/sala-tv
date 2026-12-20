@@ -1,5 +1,507 @@
 const films = [
   {
+    "title": "backrooms: sin salida",
+    "year": 2026,
+    "director": "kane parsons",
+    "id": "w2026-backrooms",
+    "genres": [
+      "terror",
+      "suspenso",
+      "ciencia ficción"
+    ],
+    "alias": "backrooms",
+    "plot": "una extraña puerta aparece en el sótano de una tienda de muebles. cuando el paciente de una terapeuta desaparece en una dimensión más allá de la realidad, ella deberá adentrarse en lo desconocido para intentar rescatarlo.",
+    "art": "stills/cb3e804bda11.jpg",
+    "url": "https://archive.org/download/backrooms-sin-salida_202610/Backrooms%20Sin%20salida.mp4",
+    "minutes": 110
+  },
+  {
+    "title": "obsesión",
+    "year": 2026,
+    "director": "curry barker",
+    "id": "w2026-obsession",
+    "genres": [
+      "terror",
+      "suspenso",
+      "fantasía"
+    ],
+    "alias": "obsession",
+    "plot": "el anhelo romántico desesperado de un chico por su amor platónico de toda la vida desencadena un siniestro hechizo: nikki se vuelve irracionalmente obsesiva hasta convertirse en la sombra de bear. una fantasía aparentemente inofensiva que se convertirá en una perturbadora pesadilla.",
+    "art": "stills/c40117ca5e1b.jpg",
+    "url": "https://archive.org/download/obsesion_202610/Obsesion.mp4",
+    "minutes": 109
+  },
+  {
+    "title": "la odisea",
+    "year": 2026,
+    "director": "christopher nolan",
+    "id": "w2026-the odyssey",
+    "genres": [
+      "aventura",
+      "acción",
+      "drama",
+      "fantasía"
+    ],
+    "alias": "the odyssey",
+    "local": "la odisea",
+    "plot": "después de la guerra de troya, ulises intenta regresar a ítaca. en su camino, los dioses y las criaturas del mar ponen a prueba su ingenio y su lealtad.",
+    "art": "stills/3aaea03a5ea5.jpg",
+    "url": "https://archive.org/download/ver-la-odisea-2026-online-gratis-en-espanol-ver-peliculas-ultra/Ver%20La%20Odisea%20%282026%29%20Online%20Gratis%20en%20Espa%C3%B1ol%20-%20VerPeliculasUltra.ia.mp4",
+    "minutes": 166
+  },
+  {
+    "title": "street fighter",
+    "year": 2026,
+    "director": "kitao sakurai",
+    "id": "w2026-street fighter",
+    "genres": [
+      "acción",
+      "fantasía"
+    ],
+    "alias": "",
+    "plot": "en 1993, los distanciados luchadores callejeros ryu y ken masters se ven arrastrados de nuevo al combate cuando la misteriosa chun-li los recluta para el próximo torneo world warrior: un enfrentamiento brutal de puños, destino y furia. sin embargo, tras esta gran batalla se esconde una conspiración mortal que los obliga a enfrentarse tanto entre sí como a los demonios de su pasado. y si no lo logran... ¡será el fin de la partida!",
+    "art": "stills/fe76e72748c6.jpg",
+    "url": "https://archive.org/download/street-fighter-2026-latino/Street%20Fighter%20%282026%29%20Latino.mp4",
+    "minutes": 124
+  },
+  {
+    "title": "klara y el sol",
+    "year": 2026,
+    "director": "taika waititi",
+    "id": "w2026-klara and the sun",
+    "genres": [
+      "drama",
+      "ciencia ficción"
+    ],
+    "alias": "klara and the sun",
+    "local": "klara y el sol",
+    "plot": "una niña robot, creada con el propósito de prevenir la soledad, se propone salvar a una familia de humanos con el corazón roto.",
+    "art": "stills/817d860503e2.jpg",
+    "url": "https://archive.org/download/klara-y-el-sol-2026-latino/Klara%20y%20el%20sol%20%282026%29%20Latino.mp4",
+    "minutes": 116
+  },
+  {
+    "title": "cómo robar un banco",
+    "year": 2026,
+    "director": "david leitch",
+    "id": "w2026-how to rob a bank",
+    "genres": [
+      "acción",
+      "comedia",
+      "crimen",
+      "drama",
+      "suspenso"
+    ],
+    "alias": "how to rob a bank",
+    "local": "cómo robar un banco",
+    "plot": "un hombre desesperado planea un elaborado atraco contra el corrupto sistema financiero que arruinó su vida, con un grupo que documenta sus actos en redes sociales.",
+    "art": "stills/01390a3fdc25.jpg",
+    "url": "https://archive.org/download/como-robar-un-banco-2026-latino/C%C3%B3mo%20robar%20un%20banco%20%282026%29%20Latino.mp4",
+    "minutes": 126
+  },
+  {
+    "title": "misión bolsa mágica",
+    "year": 2026,
+    "director": "adam shankman",
+    "id": "w2026-the man with the bag",
+    "genres": [
+      "acción",
+      "comedia",
+      "crimen",
+      "fantasía"
+    ],
+    "alias": "the man with the bag",
+    "local": "en busca del saco mágico",
+    "plot": "cuando una elfa rebelde y con sed de venganza roba el icónico saco rojo de papá noel, la navidad se ve amenazada. con la noche más importante del año a la vuelta de la esquina, papá noel recluta a un ladrón de su \"lista de los malos\", quien rápidamente reúne a un equipo de inadaptados con habilidades delictivas que, con un poco de ayuda de elfos y renos, darán el golpe más insólito de sus vidas.",
+    "art": "stills/f08ee1f4460f.jpg",
+    "url": "https://archive.org/download/szhd-film-01/Mision%20bolsa%20magica%20%282026%29%20Latino.mp4",
+    "minutes": 114
+  },
+  {
+    "title": "hombre de guerra",
+    "year": 2026,
+    "director": "william kaufman",
+    "id": "w2026-man of war",
+    "genres": [
+      "acción",
+      "suspenso"
+    ],
+    "alias": "man of war",
+    "local": "hombre de guerra",
+    "plot": "cuando una trabajadora humanitaria desaparece en las primeras horas de la guerra en ucrania, un antiguo agente de los navy seal y de la cia cruza el país destrozado para llevarla de vuelta. se enfrenta a mercenarios que se enfrentan a sus casas, líneas de batalla cambiantes y fantasmas que creía haber dejado atrás.",
+    "art": "stills/f6b4643925ed.jpg",
+    "url": "https://archive.org/download/man-of-war-2026-latino/Man%20of%20War%20%282026%29%20Latino.mp4",
+    "minutes": 111
+  },
+  {
+    "title": "el criadero",
+    "year": 2026,
+    "director": "alex goyette",
+    "id": "w2026-breeder",
+    "genres": [
+      "terror",
+      "suspenso"
+    ],
+    "alias": "breeder",
+    "local": "criadero",
+    "plot": "en este perturbador thriller de terror, russell (daniel doheny) es un estudiante universitario que necesita desesperadamente fondos para su investigación. su salvación financiera aparece en forma de una inesperada pero tentadora oferta por parte de patti (dot-marie jones), una excéntrica y adinerada mujer que solía criar perros de competencia. pero cuando russell visita a patti en su rancho aislado para conocer más detalles sobre la propuesta, descubre que ella ha dejado atrás la cría de perros para embarcarse en un nuevo y retorcido proyecto. sí, patti le dará el dinero, ¿pero a qué costo?",
+    "art": "stills/ff42f01d22f2.jpg",
+    "url": "https://archive.org/download/el-criadero-2026-latino/El%20criadero%20%282026%29%20Latino.mp4",
+    "minutes": 98
+  },
+  {
+    "id": 1915,
+    "title": "hope",
+    "year": 2026,
+    "genres": [
+      "suspenso",
+      "ciencia ficción"
+    ],
+    "plot": "dos policías de un pueblo costero de corea del sur intentan proteger a sus vecinos cuando una amenaza desconocida irrumpe en la comunidad.",
+    "url": "https://archive.org/download/hope-2026-latino/Hope%20%282026%29%20Latino.mp4",
+    "minutes": 157
+  },
+  {
+    "id": 1940,
+    "title": "la nación está en jaque",
+    "year": 2026,
+    "genres": [
+      "suspenso",
+      "acción"
+    ],
+    "plot": "el primer ministro noruego desaparece y las pistas de su secuestro conducen a una partida de ajedrez. cada movimiento puede decidir su suerte.",
+    "url": "https://archive.org/download/la-nacion-esta-en-jaque-2026-latino/La%20naci%C3%B3n%20est%C3%A1%20en%20jaque%20%282026%29%20Latino.mp4",
+    "minutes": 115
+  },
+  {
+    "title": "goat: como cabras",
+    "year": 2026,
+    "director": "tyree dillihay",
+    "id": "w2026-goat",
+    "genres": [
+      "acción",
+      "animación",
+      "comedia"
+    ],
+    "alias": "goat",
+    "local": "goat: como cabras",
+    "plot": "will es una pequeña cabra con grandes sueños que recibe una oportunidad única en la vida para unirse a los profesionales y jugar al rugebol, un deporte de alta intensidad, mixto y de contacto total dominado por los animales más rápidos y feroces del mundo. a los nuevos compañeros de equipo de will no les entusiasma tener a una cabrita en su plantilla, pero will está decidido a revolucionar el deporte y demostrar de una vez por todas que «¡los pequeños saben jugar!».",
+    "art": "stills/bf0c593c6902.jpg",
+    "url": "https://archive.org/download/ver-goat-como-cabras-2026-online-gratis-en-espanol-ver-peliculas-ultra-f/Ver_GOAT__Como_Cabras_%282026%29_Online_Gratis_en_Espa%C3%B1ol_-_VerPeliculasUltra_f_.ia.mp4",
+    "minutes": 90
+  },
+  {
+    "title": "scream 7",
+    "year": 2026,
+    "director": "kevin williamson",
+    "id": "w2026-scream 7",
+    "genres": [
+      "terror",
+      "crimen",
+      "suspenso"
+    ],
+    "alias": "",
+    "plot": "ghostface regresa sediento de venganza - y esta vez es personal. sidney prescott (neve campbell) ha construido una vida tranquila con su familia, pero sus peor temor se hace realidad cuando su hija (isabel may) se convierte en su próximo objetivo.",
+    "art": "stills/4ec47133ee42.jpg",
+    "url": "https://archive.org/download/ver-scream-7-2026-hd-1080p-latino-ingles-online-torrent-zona-le-ro-s/Ver%20Scream%207%20%282026%29%20HD%201080p%20%5BLatino_Ingl%C3%A9s%5D%20online%20%5BTorrent%5D%20_%20ZonaLeRoS.ia.mp4",
+    "minutes": 117
+  },
+  {
+    "title": "el día de la revelación",
+    "year": 2026,
+    "director": "steven spielberg",
+    "id": "w2026-disclosure day",
+    "genres": [
+      "acción",
+      "suspenso",
+      "ciencia ficción"
+    ],
+    "alias": "disclosure day",
+    "local": "el día de la revelación",
+    "plot": "entre conspiraciones gubernamentales y avances tecnológicos, toda la humanidad está a punto de conocer la verdad sobre la existencia extraterrestre y su devenir.",
+    "art": "stills/d2d097b67410.jpg",
+    "url": "https://archive.org/download/ver-el-dia-de-la-revelacion-2026-online-hd-en-espanol-re-pelis-hd/Ver%20El%20d%C3%ADa%20de%20la%20revelaci%C3%B3n%20%282026%29%20Online%20HD%20en%20Espa%C3%B1ol%20-%20RePelisHD.ia.mp4",
+    "minutes": 146
+  },
+  {
+    "title": "equipo demolición",
+    "year": 2026,
+    "director": "ángel manuel soto",
+    "id": "w2026-the wrecking crew",
+    "genres": [
+      "acción",
+      "comedia",
+      "crimen",
+      "suspenso"
+    ],
+    "alias": "the wrecking crew",
+    "local": "los hermanos demolición",
+    "plot": "un improbable dúo de hermanastros, uno un impulsivo detective y el otro un disciplinado, se ven atraídos por el asesinato de su padre en hawai, lo que les lleva a un peligroso viaje para desenmascarar una conspiración de largo alcance.",
+    "art": "stills/390ca2bad05a.jpg",
+    "url": "https://archive.org/download/ver-equipo-demolicion-2026-hd-1080p-latino-ingles-online-torrent-zona-le-ro-s/Ver%20Equipo%20demolici%C3%B3n%20%282026%29%20HD%201080p%20%5BLatino_Ingl%C3%A9s%5D%20online%20%5BTorrent%5D%20_%20ZonaLeRoS.ia.mp4",
+    "minutes": 124
+  },
+  {
+    "title": "greenland 2: migración",
+    "year": 2026,
+    "director": "ric roman waugh",
+    "id": "w2026-greenland 2: migration",
+    "genres": [
+      "acción",
+      "suspenso",
+      "ciencia ficción"
+    ],
+    "alias": "greenland 2: migration",
+    "plot": "la familia garrity superviviente debe abandonar la seguridad del búnker de groenlandia y embarcarse en un peligroso viaje a través del diezmado páramo helado de europa para encontrar un nuevo hogar.",
+    "art": "stills/b1394a9adf09.jpg",
+    "url": "https://archive.org/download/ver-greenland-2-migracion-2026-hd-1080p-latino-ingles-online-torrent-zona-le-ro-s/Ver%20Greenland%202_%20Migraci%C3%B3n%20%282026%29%20HD%201080p%20%5BLatino_Ingl%C3%A9s%5D%20online%20%5BTorrent%5D%20_%20ZonaLeRoS.ia.mp4",
+    "minutes": 98
+  },
+  {
+    "title": "el guardián: último refugio",
+    "year": 2026,
+    "director": "ric roman waugh",
+    "id": "w2026-shelter",
+    "genres": [
+      "acción",
+      "suspenso"
+    ],
+    "alias": "shelter",
+    "local": "shelter: el protector",
+    "plot": "en una remota isla, un hombre que vive en el exilio rescata a una niña de una peligrosa tempestad, lo que desencadena una serie de eventos que los ponen a ambos en grave peligro. a medida que sus destinos se entrelazan, su misión será protegerla a toda costa, mientras se enfrenta a los enemigos de su pasado, en una trepidante odisea por sobrevivir.",
+    "art": "stills/9dc52b4ec7d2.jpg",
+    "url": "https://archive.org/download/ver-el-guardian-ultimo-refugio-2026-hd-1080p-latino-ingles-online-torrent-zona-le-ro-s/Ver%20El%20guardi%C3%A1n_%20%C3%9Altimo%20refugio%20%282026%29%20HD%201080p%20%5BLatino_Ingl%C3%A9s%5D%20online%20%5BTorrent%5D%20_%20ZonaLeRoS.ia.mp4",
+    "minutes": 107
+  },
+  {
+    "title": "lilo y stitch",
+    "year": 2025,
+    "director": "dean fleischer camp",
+    "id": "w2025-lilo & stitch",
+    "genres": [
+      "acción",
+      "comedia",
+      "drama",
+      "fantasía",
+      "ciencia ficción"
+    ],
+    "alias": "lilo & stitch",
+    "local": "lilo y stitch",
+    "plot": "disfruta de esta divertidísima y conmovedora versión de acción real del clásico animado de disney. una niña solitaria llamada lilo adopta a stitch, un \"cachorro\" alienígena que ayuda a recomponer su familia. eso sí, no sin antes sembrar el caos en las islas hawaianas de las maneras más cómicas.",
+    "art": "stills/0b5dd3087e93.jpg",
+    "url": "https://archive.org/download/ver-lilo-y-stitch-2025-online-gratis-en-espanol-ver-peliculas-ultra/Ver_Lilo_Y_Stitch_%282025%29_Online_Gratis_en_Espa%C3%B1ol_-_VerPeliculasUltra.ia.mp4",
+    "minutes": 108
+  },
+  {
+    "title": "superman",
+    "year": 2025,
+    "director": "james gunn",
+    "id": "w2025-superman",
+    "genres": [
+      "acción",
+      "ciencia ficción"
+    ],
+    "alias": "",
+    "plot": "en un mundo que ha perdido la fe en la bondad, superman lucha por reconciliar su herencia kryptoniana con los valores humanos que moldearon su carácter. criado en la tierra, representa la verdad, la justicia y el estilo americano, pero debe enfrentarse a un mundo cínico que cuestiona sus ideales. entre el deber de proteger a la humanidad y la búsqueda de su identidad, superman demuestra que la esperanza y la bondad nunca pasan de moda, incluso en los tiempos más oscuros, inspirando a otros a creer en un futuro mejor.",
+    "art": "stills/fcfe336a8fbf.jpg",
+    "url": "https://archive.org/download/ver-superman-2025-online-gratis-en-espanol-ver-peliculas-ultra-1-f/Ver_Superman_%282025%29_Online_Gratis_en_Espa%C3%B1ol_-_VerPeliculasUltra_1_f_.ia.mp4",
+    "minutes": 129
+  },
+  {
+    "title": "frankenstein",
+    "year": 2025,
+    "director": "guillermo del toro",
+    "id": "w2025-frankenstein",
+    "genres": [
+      "drama",
+      "fantasía",
+      "terror",
+      "ciencia ficción"
+    ],
+    "alias": "",
+    "plot": "un científico brillante pero egocéntrico da vida a una criatura en el transcurso de un experimento monstruoso que llevará al fin de ambos.",
+    "art": "stills/44031ea639e8.jpg",
+    "url": "https://archive.org/download/ver-frankenstein-2025-online-gratis-en-espanol-ver-peliculas-ultra-f/Ver_Frankenstein_%282025%29_Online_Gratis_en_Espa%C3%B1ol_-_VerPeliculasUltra_f_.ia.mp4",
+    "minutes": 152
+  },
+  {
+    "title": "depredador: tierras salvajes",
+    "year": 2025,
+    "director": "dan trachtenberg",
+    "id": "w2025-predator: badlands",
+    "genres": [
+      "acción",
+      "suspenso",
+      "ciencia ficción"
+    ],
+    "alias": "predator: badlands",
+    "plot": "un joven predator rechazado por su clan encuentra un aliado inesperado en thia y emprende un peligroso viaje en busca del adversario definitivo.",
+    "art": "stills/41fe270e25f2.jpg",
+    "url": "https://archive.org/download/ver-depredador-tierras-salvajes-2025-online-gratis-en-espanol-ver-peliculas-ultra-f/Ver_Depredador__Tierras_Salvajes_%282025%29_Online_Gratis_en_Espa%C3%B1ol_-_VerPeliculasUltra_f_.ia.mp4",
+    "minutes": 108
+  },
+  {
+    "title": "happy gilmore 2",
+    "year": 2025,
+    "director": "kyle newacheck",
+    "id": "w2025-happy gilmore 2",
+    "genres": [
+      "comedia"
+    ],
+    "alias": "",
+    "local": "terminagolf 2",
+    "plot": "happy, ya retirado del golf profesional, regresa al circuito no por gloria sino para financiar la escuela de danza de su hija, viena.",
+    "art": "stills/e88e2cee9a2c.jpg",
+    "url": "https://archive.org/download/happy-gilmore-2/Happy%20Gilmore%202.mp4",
+    "minutes": 118
+  },
+  {
+    "title": "el rey de reyes",
+    "year": 2025,
+    "director": "seong-ho jang",
+    "id": "w2025-the king of kings",
+    "genres": [
+      "acción",
+      "animación",
+      "fantasía"
+    ],
+    "alias": "the king of kings",
+    "local": "el rey de reyes",
+    "plot": "un padre comparte con su hijo la historia más grande jamás contada, llevándolo a un viaje junto a jesús, donde será testigo de milagros, desafíos y sacrificios. el rey de reyes revela la fe a través de los ojos de un niño.",
+    "art": "stills/1cd48c63b561.jpg",
+    "url": "https://archive.org/download/the-king-of-kings-el-rey-de-reyes-2025-latino/the-king-of-kings-el-rey-de-reyes-2025-%5Blatino%5D.mp4",
+    "minutes": 102
+  },
+  {
+    "title": "depredador: asesino de asesinos",
+    "year": 2025,
+    "director": "dan trachtenberg",
+    "id": "w2025-predator: killer of killers",
+    "genres": [
+      "acción",
+      "animación",
+      "suspenso",
+      "ciencia ficción"
+    ],
+    "alias": "predator: killer of killers",
+    "local": "predator: asesino de asesinos",
+    "plot": "esta antología original de animación narra las aventuras de tres de los guerreros más fieros de la historia de la humanidad: una saqueadora vikinga que guía a su hijo en su sangrienta búsqueda de la venganza, un ninja del japón feudal que se enfrenta a su hermano samurái en una brutal batalla por la sucesión y un piloto de la segunda guerra mundial que surca los cielos para investigar una amenaza extraterrestre contra los aliados.",
+    "art": "stills/26e8adc83bf0.jpg",
+    "url": "https://archive.org/download/ver-predator-asesino-de-asesinos-2025-online-gratis-en-espanol-ver-peliculas-ultra-f/Ver_Predator__Asesino_De_Asesinos_%282025%29_Online_Gratis_en_Espa%C3%B1ol_-_VerPeliculasUltra_f_.ia.mp4",
+    "minutes": 85
+  },
+  {
+    "title": "osiris",
+    "year": 2025,
+    "director": "william kaufman",
+    "id": "w2025-osiris",
+    "genres": [
+      "acción",
+      "terror",
+      "ciencia ficción"
+    ],
+    "alias": "",
+    "local": "aliens vs. comandos",
+    "plot": "un equipo de comandos de las fuerzas especiales es abducido por una misteriosa nave espacial durante una operación militar. al despertar, los soldados desconocen su paradero y pronto descubren que están prisioneros de una despiadada raza alienígena, lo que desencadena una frenética lucha por su supervivencia.",
+    "art": "stills/c250d75a4f32.jpg",
+    "url": "https://archive.org/download/osiris-2025-latino/osiris-2025-%5Blatino%5D.mp4",
+    "minutes": 107
+  },
+  {
+    "id": 733,
+    "title": "ne zha 2",
+    "year": 2025,
+    "genres": [
+      "animación",
+      "aventura",
+      "fantasía"
+    ],
+    "plot": "tras sobrevivir a una tormenta celestial, ne zha y ao bing necesitan recuperar sus cuerpos. una flor de loto podría salvarlos, pero el tiempo corre en su contra.",
+    "url": "https://archive.org/download/ver-ne-zha-2-2025-online-gratis-en-espanol-ver-peliculas-ultra-f/Ver_Ne_Zha_2_%282025%29_Online_Gratis_en_Espa%C3%B1ol_-_VerPeliculasUltra_f_.ia.mp4",
+    "minutes": 145
+  },
+  {
+    "id": 602,
+    "title": "exit 8",
+    "year": 2025,
+    "genres": [
+      "terror",
+      "suspenso"
+    ],
+    "plot": "un hombre atrapado en un pasillo de metro que se repite debe detectar las anomalías y saber cuándo dar la vuelta para encontrar la salida ocho.",
+    "url": "https://archive.org/download/exit-8_202610/Exit%208.mp4",
+    "minutes": 95
+  },
+  {
+    "id": 701,
+    "title": "extraterritorial",
+    "year": 2025,
+    "genres": [
+      "acción",
+      "suspenso"
+    ],
+    "plot": "el hijo de una exsoldado desaparece dentro del consulado de estados unidos en fráncfort. cuando nadie recuerda haberlo visto entrar, ella decide buscarlo por su cuenta.",
+    "url": "https://archive.org/download/extraterritorial-2025-castellano/Extraterritorial%202025%20Castellano.mp4",
+    "minutes": 109
+  },
+  {
+    "id": 528,
+    "title": "enemigos",
+    "year": 2025,
+    "genres": [
+      "drama"
+    ],
+    "plot": "chimo y el rubio han crecido en el mismo barrio, enfrentados por años de acoso. una decisión inesperada los obliga a replantearse lo que saben del otro.",
+    "url": "https://archive.org/download/enemigos_202609/Enemigos.mp4",
+    "minutes": 104
+  },
+  {
+    "id": 510,
+    "title": "tres acordes: sobre sueños y taquiones",
+    "year": 2025,
+    "genres": [
+      "animación",
+      "comedia"
+    ],
+    "plot": "la vida cotidiana de los amigos de tres acordes se cruza con los sueños y la ciencia ficción en esta aventura de la serie argentina.",
+    "url": "https://archive.org/download/youtube-aZGvtLMavN4/aZGvtLMavN4.mp4",
+    "minutes": 82
+  },
+  {
+    "id": 536,
+    "title": "la campana",
+    "year": 2025,
+    "genres": [
+      "drama",
+      "romance"
+    ],
+    "plot": "en el puerto de mar del plata, la guerra de las malvinas marca el rumbo de una historia de amor atravesada por los desencuentros.",
+    "url": "https://archive.org/download/la-campana/LA%20CAMPANA.mp4",
+    "minutes": 77
+  },
+  {
+    "id": 506,
+    "title": "no estás sola: la lucha contra la manada",
+    "year": 2024,
+    "genres": [
+      "documental"
+    ],
+    "plot": "testimonios y material de archivo reconstruyen el caso de la manada y las movilizaciones que cambiaron el debate sobre el consentimiento en españa.",
+    "url": "https://archive.org/download/no-estas-sola_202501/NO%20ESTAS%20SOLA.mp4",
+    "minutes": 102
+  },
+  {
+    "id": 508,
+    "title": "que inventen ellas",
+    "year": 2023,
+    "genres": [
+      "documental"
+    ],
+    "plot": "un recorrido por la historia de las científicas y por las imágenes que han condicionado la forma en que se reconoce su trabajo.",
+    "url": "https://archive.org/download/que-inventen-ellas/Que%20inventen%20ellas.mp4",
+    "minutes": 57
+  },
+  {
     "id": 324,
     "title": "casa de orates",
     "year": 2025,
