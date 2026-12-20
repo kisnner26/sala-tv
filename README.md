@@ -40,11 +40,11 @@ pruebas de lógica con `node --test`.
 
 ![catálogo de sala](catalogo.jpg)
 
-182 títulos con enlace directo, incluidos 15 cortos. 53 largometrajes son de 2023 en adelante. pulsá estrenos para ver los 22 de 2026. pulsaciones sucesivas muestran 2025, desde 2023 y todo el catálogo. al pasar un título de próximas al catálogo, se conservan las valoraciones y los guardados pasan a ver después.
+193 títulos con enlace directo, incluidos 15 cortos. 55 largometrajes son de 2023 en adelante. pulsá estrenos para ver los 23 de 2026. pulsaciones sucesivas muestran 2025, desde 2023 y todo el catálogo. al pasar un título de próximas al catálogo, se conservan las valoraciones y los guardados pasan a ver después.
 
 en seis películas, abrí la ficha y cambiá español por original + sub. es antes de reproducir. la elección se guarda por película y ambas versiones comparten el progreso. los subtítulos están integrados en la imagen. en otras seis incorporaciones solo está disponible la versión subtitulada.
 
-para los 13 títulos nuevos y las seis versiones alternativas se comprobó el inicio en chrome y se tomaron muestras cerca del final. se revisaron fragmentos de audio o fotogramas con subtítulos según la versión.
+para los 13 títulos de la ampliación anterior y las seis versiones alternativas se comprobó el inicio en chrome y se tomaron muestras cerca del final. se revisaron fragmentos de audio o fotogramas con subtítulos según la versión.
 
 en las dos ampliaciones anteriores se añadieron 40 largometrajes. se comprobó el inicio en chrome, la duración declarada, una muestra de audio con detección automática de español y un fotograma a unos 95 segundos del final. son archivos de terceros. esas pruebas no verifican la integridad de todas las escenas, los derechos de los usuarios que subieron el material, la permanencia de los enlaces ni la ausencia de publicidad incrustada.
 
@@ -64,7 +64,7 @@ hasta 30 recomendaciones reproducibles. las valoraciones positivas, ver después
 
 ![fichas de próximas](proximas.jpg)
 
-1.490 fichas independientes del reproductor. ok abre la ficha para guardarla o valorarla. buscá por título o dirección y filtrá por año o guardadas. los títulos están mayormente en inglés. solo una parte tiene género asignado. guardar una ficha no garantiza su llegada ni activa descargas.
+1.489 fichas independientes del reproductor. ok abre la ficha para guardarla o valorarla. buscá por título o dirección y filtrá por año o guardadas. los títulos están mayormente en inglés. solo una parte tiene género asignado. guardar una ficha no garantiza su llegada ni activa descargas.
 
 metadatos adaptados de las listas de wikipedia de [2024](https://en.wikipedia.org/wiki/List_of_American_films_of_2024), [2025](https://en.wikipedia.org/wiki/List_of_American_films_of_2025) y [2026](https://en.wikipedia.org/wiki/List_of_American_films_of_2026), bajo [cc by-sa 4.0](https://creativecommons.org/licenses/by-sa/4.0/). selección estática con títulos normalizados, traducciones parciales y deduplicación por año y título. puede incluir producciones anunciadas con fecha provisional.
 
