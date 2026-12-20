@@ -166,7 +166,8 @@ function render(target){
   $('#genre').textContent=filters.genre||options.genre[0]
   $('#length').textContent=options.length[filters.duration||0]
   $('#order').textContent=options.order[filters.order||0]
-  $('#recent').setAttribute('aria-pressed',!!filters.recent)
+  $('#recent').textContent=filters.release?'estrenos '+filters.release:filters.recent?'desde 2023':'estrenos'
+  $('#recent').setAttribute('aria-pressed',!!(filters.release||filters.recent))
   $('#unseen').setAttribute('aria-pressed',!!filters.unseen)
   rail.textContent=''
   const start=grid()?15*Math.floor(index/15):Math.max(0,Math.min(index-2,list.length-5))
@@ -209,7 +210,15 @@ tabs.forEach(tab=>tab.onclick=()=>{
 function apply(target){index=0;render(target)}
 search.oninput=()=>{filters.query=search.value;apply(search)}
 $('#reset').onclick=()=>{filters={};search.value='';apply($('#reset'))}
-$('#recent').onclick=()=>{filters.recent=!filters.recent;apply($('#recent'))}
+$('#recent').onclick=()=>{
+  const latest=Math.max(...films.filter(f=>!f.short).map(f=>f.year))
+  const choices=[0,latest,latest-1,2023]
+  const current=filters.release||(filters.recent?2023:0)
+  const next=choices[(choices.indexOf(current)+1)%choices.length]
+  filters.release=next>2023?next:0
+  filters.recent=next===2023
+  apply($('#recent'))
+}
 $('#unseen').onclick=()=>{filters.unseen=!filters.unseen;apply($('#unseen'))}
 for(const key of Object.keys(options)){
   const control=$('#'+key)

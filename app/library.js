@@ -18,6 +18,7 @@ function browse(source, saved, section, filters = {}) {
   const items = selectFilms(source, saved, section).filter(f =>
     (section !== 3 || saved[f.id]?.date) &&
     (!genre || f.genres.includes(genre)) &&
+    (!filters.release || (f.year===filters.release && !f.short)) &&
     (!filters.recent || f.year >= 2023) &&
     (!duration || [true,f.minutes <= 90,f.minutes > 90,!f.short,!!f.short][duration]) &&
     (!unseen || !saved[f.id]?.date) &&
