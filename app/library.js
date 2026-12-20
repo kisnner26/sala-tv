@@ -11,7 +11,7 @@ function resume(seconds, duration) {
 if (typeof module !== 'undefined') module.exports = {selectFilms, resume}
 
 function normalizeTitle(text) {
-  return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  return text.toLowerCase().replace(/spider[ -]man/g,'spiderman').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 }
 function browse(source, saved, section, filters = {}) {
   const {genre, query = '', order, duration, unseen} = filters
