@@ -60,3 +60,10 @@ assert.equal(plausibleDuration(100,13.068005),false)
 assert.equal(plausibleDuration(100,Infinity),false)
 assert.equal(plausibleDuration(100,5950),true)
 assert.equal(plausibleDuration(1,34),true)
+const {promoteWishes}=require('./app/library')
+const records={a:{wish:true,rating:1},b:{wish:true}}
+const newFilms=[{id:'a',title:'obsesión',alias:'obsession'}]
+promoteWishes(newFilms,records,20)
+promoteWishes(newFilms,records,40)
+assert.deepEqual(records,{a:{later:20,rating:1},b:{wish:true}})
+for(const query of ['obsesion','obsession'])assert.deepEqual(browse(newFilms,{},5,{query}),newFilms)

@@ -21,7 +21,7 @@ function browse(source, saved, section, filters = {}) {
     (!filters.recent || f.year >= 2023) &&
     (!duration || [true,f.minutes <= 90,f.minutes > 90,!f.short,!!f.short][duration]) &&
     (!unseen || !saved[f.id]?.date) &&
-    normalizeTitle(f.title).includes(normalizeTitle(query.trim())))
+    normalizeTitle([f.title,f.alias,f.local].join(" ")).includes(normalizeTitle(query.trim())))
   if(section === 3) return items.sort((a,b)=>saved[b.id].date-saved[a.id].date)
   if(order === 1) items.sort((a,b)=>a.title.localeCompare(b.title,'es'))
   if(order === 2) items.sort((a,b)=>b.year-a.year)
@@ -74,3 +74,14 @@ function plausibleDuration(minutes,seconds){
     seconds>=Math.max(minutes*30,minutes*60-Math.max(35,minutes*12))
 }
 if(typeof module!=='undefined')module.exports.plausibleDuration=plausibleDuration
+
+function promoteWishes(catalog,saved,now){
+  for(const film of catalog){
+    const state=saved[film.id]
+    if(state?.wish){
+      state.later=state.later||now
+      delete state.wish
+    }
+  }
+}
+if(typeof module!=='undefined')module.exports.promoteWishes=promoteWishes
