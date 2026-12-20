@@ -17,7 +17,9 @@ function createPlayer(save, onClose, adjacent) {
   const notice=layer.querySelector('#notice')
   const elapsed=layer.querySelector('#elapsed')
   const remaining=layer.querySelector('#remaining')
-  let film, start, failed, watchdog, hide, warm, generation=0
+  let film, start, failed, retry, hide, warm, generation=0
+  let heldAt=-1, wanted=false, holding=0, attempts=0, backup=false
+  let position=0, sampled=0, lastAdvance=0, stable=0
   let cursor=-1, dragging=false, editing=false
   const glyph=path=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>'
   const solid=d=>glyph('<path fill="currentColor" stroke="none" d="'+d+'"/>')
@@ -104,7 +106,7 @@ function createPlayer(save, onClose, adjacent) {
     layer.style.cursor=''
     buttons.forEach((b,i)=>b.classList.toggle('selected',cursor===i))
     gain.classList.toggle('editing',editing)
-    icon(buttons[3],failed?'reintentar':video.paused?'continuar':'pausar',failed||video.paused?playIcon:pauseIcon)
+    icon(buttons[3],failed?'reintentar':!wanted?'continuar':'pausar',failed||!wanted?playIcon:pauseIcon)
     notice.textContent=failed?'no se pudo cargar. ok para reintentar · atrás para volver':text||''
     draw()
     if(!dragging&&!failed&&!video.paused&&video.readyState>=2)hide=setTimeout(()=>{
@@ -132,25 +134,76 @@ function createPlayer(save, onClose, adjacent) {
   layer.onclick=e=>{if(e.target===layer){cursor=-1;editing=false;key(13)}}
   video.onvolumechange=syncSound
   function persist() {
-    if (film && video.currentTime>=5 && plausibleDuration(film.minutes,video.duration))
+    if (film && !start && video.currentTime>=5 && plausibleDuration(film.minutes,video.duration))
       save(film.id,{time:resume(video.currentTime,video.duration),date:Date.now()})
   }
-  function fail() {
-    if (!film || failed) return
-    if(film.fallback && video.src===streamURL(film.url)){
-      return open(film,video.currentTime||start,true)
+  function checkpoint(){
+    return start || video.currentTime || position
+  }
+  function fail(transient=false) {
+    if(!film || failed || retry)return
+    const seconds=checkpoint()
+    if(wanted && film.fallback && !backup){
+      return open(film,seconds,true,true)
     }
+    if(transient && wanted && attempts<3){
+      generation++
+      const delay=[600,1600,3500][attempts++]
+      position=seconds
+      video.pause()
+      retry=setTimeout(()=>open(film,checkpoint(),backup,true),delay)
+      show('reconectando · '+attempts+' de 3')
+      return
+    }
+    wanted=false
     failed=true
-    clearTimeout(watchdog)
     persist()
     video.pause()
-    show('no se pudo cargar. ok para reintentar · atrás para volver')
+    show()
   }
-  function waiting() {
-    if (!film || failed) return
+  function ahead(){
+    const t=video.currentTime, ranges=video.buffered
+    for(let i=0;i<ranges.length;i++){
+      if(ranges.start(i)<=t+.05 && ranges.end(i)>t)return ranges.end(i)-t
+    }
+    return 0
+  }
+  function waiting(){
+    if(!film || failed || !wanted || retry)return
+    if(!holding && video.currentTime!==heldAt && video.currentTime>0 && !video.seeking && !video.paused &&
+       video.duration-video.currentTime>4 && ahead()<1){
+      heldAt=video.currentTime
+      holding=performance.now()
+      video.pause()
+    }
     show('cargando…')
-    clearTimeout(watchdog)
-    watchdog=setTimeout(fail,30000)
+  }
+  // Algunos televisores dejan de avanzar sin emitir waiting ni error.
+  setInterval(()=>{
+    if(!film || !wanted || failed || retry || document.hidden || video.ended)return
+    const now=performance.now()
+    if(holding){
+      if(ahead()>=4 || now-holding>=6000)run()
+      return
+    }
+    if(video.currentTime!==sampled){
+      if(video.currentTime>sampled && !video.seeking)stable+=Math.min(1,video.currentTime-sampled)
+      if(stable>=20)attempts=0
+      sampled=video.currentTime
+      if(!start)position=sampled
+      lastAdvance=now
+    }else if(now-lastAdvance>(video.readyState || video.seeking?10000:22000)){
+      fail(true)
+    }
+  },500)
+  function pause(){
+    wanted=false
+    holding=0
+    clearTimeout(retry)
+    retry=null
+    video.pause()
+    persist()
+    show()
   }
   function seekStart() {
     if(film && !plausibleDuration(film.minutes,video.duration)){
@@ -163,13 +216,24 @@ function createPlayer(save, onClose, adjacent) {
     }
   }
   function run() {
+    wanted=true
+    holding=0
+    lastAdvance=performance.now()
     const current=generation
     const promise=video.play()
     if(promise) promise.catch(error=>{
-      if(current===generation && error.name!=='AbortError') fail()
+      if(current===generation && error.name!=='AbortError') mediaFailure()
     })
   }
-  function open(item, seconds, backup=false) {
+  function open(item, seconds, useBackup=false, reconnect=false) {
+    clearTimeout(retry)
+    retry=null
+    heldAt=-1
+    holding=stable=sampled=0
+    if(!reconnect)attempts=0
+    backup=useBackup
+    wanted=true
+    video.preload='auto'
     clearTimeout(warm)
     generation++
     cursor=-1
@@ -177,9 +241,9 @@ function createPlayer(save, onClose, adjacent) {
     dragging=editing=false
     layer.querySelector('#now').textContent=item.title
     syncSound()
-    start=seconds||0
+    start=position=seconds||0
     layer.hidden=false
-    const refresh=failed || video.error
+    const refresh=reconnect || failed || video.error
     failed=false
     try {
       const url=streamURL(backup?item.fallback:item.url)
@@ -191,12 +255,15 @@ function createPlayer(save, onClose, adjacent) {
   }
   function close() {
     persist()
-    clearTimeout(watchdog)
+    clearTimeout(retry)
+    retry=null
+    wanted=false
     generation++
     clearTimeout(hide)
     film=null
     layer.hidden=true
     video.pause()
+    video.preload='metadata'
     video.removeAttribute('src')
     video.load()
     onClose()
@@ -223,11 +290,12 @@ function createPlayer(save, onClose, adjacent) {
     if([77,187,189,107,109].includes(k))return show(volume(k===77?0:[187,107].includes(k)?1:-1))
     if(failed) {
       show()
-      if(k===13) open(film,video.currentTime||start)
+      if(k===13) open(film,checkpoint())
       return
     }
     if([13,32,10252,415,19].includes(k)){
-      if(k===19 || (!video.paused && k!==415)) video.pause()
+      if(k===19 || (wanted && k!==415)) pause()
+      else if(video.error || retry)open(film,checkpoint(),backup)
       else run()
     }
     if(k===412)k=37
@@ -238,22 +306,25 @@ function createPlayer(save, onClose, adjacent) {
   }
   video.onloadedmetadata=seekStart
   video.onplaying=()=>{
-    if(!film || failed) return video.pause()
-    clearTimeout(watchdog)
+    if(!film || failed || !wanted || holding || retry) return video.pause()
     show()
   }
   video.onpause=()=>{
-    if(!film || failed) return
-    clearTimeout(watchdog)
+    if(!film || failed || wanted) return
     persist()
     show()
   }
   video.ontimeupdate=()=>{if(film&&!output.hidden)draw()}
   video.onwaiting=waiting
-  video.onerror=()=>{if(video.error) fail()}
+  function mediaFailure(){
+    const code=video.error?.code
+    // Chromium también usa código 4 si se corta la primera petición.
+    fail(code===2 || (code===4 && (position>0 || attempts===0)))
+  }
+  video.onerror=()=>{if(video.error)mediaFailure()}
   video.onended=close
   setInterval(persist,5000)
-  document.onvisibilitychange=()=>{if(document.hidden && film) video.pause()}
+  document.onvisibilitychange=()=>{if(document.hidden && film) pause()}
   window.addEventListener('pagehide',persist)
   return {open,key,prepare(item){
     clearTimeout(warm)
