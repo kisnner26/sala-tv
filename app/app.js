@@ -258,48 +258,53 @@ function refreshCard(card,film){
     card.lastChild.style.width=Math.min(100,(state?.time||0)/(film.minutes*.6))+'%'
   }
 }
-function makeCard(film,i){
-    const card=document.createElement('button')
-    card.className='card'
-    card.dataset.index=i
-    card.setAttribute('aria-haspopup','dialog')
-    card.onfocus=()=>{index=i;details()}
-    card.onclick=()=>{index=i;openSheet('rail')}
-    if(tvMode){
-      card.style.gridRow=String(Math.floor(i/5)+1)
-      card.style.gridColumn=String(i%5+1)
-    }
-    if(section===7){
-      card.innerHTML='<img alt=""><strong></strong><small></small>'
-      card.firstChild.loading='lazy'
-      card.firstChild.src=film.art
-      card.children[1].textContent=film.title
-      refreshCard(card,film)
-      return card
-    }
-    card.innerHTML='<img alt=""><span></span><u></u>'
-    card.firstChild.loading='lazy'
-    card.firstChild.src=film.art||'art/'+film.id+'.jpg'
-    card.children[1].textContent=film.title
-    refreshCard(card,film)
-    return card
+function makeCard(){
+  const card=document.createElement('button')
+  card.className='card'
+  card.setAttribute('aria-haspopup','dialog')
+  card.onfocus=()=>{index=Number(card.dataset.index);details()}
+  card.onclick=()=>{index=Number(card.dataset.index);openSheet('rail')}
+  card.innerHTML=section===7?'<img alt=""><strong></strong><small></small>':'<img alt=""><span></span><u></u>'
+  const image=card.firstChild
+  image.loading='lazy'
+  image.decoding='async'
+  image.onerror=()=>{if(image.getAttribute('src')!=='icon.png')image.src='icon.png'}
+  return card
+}
+function bindCard(card,i){
+  const film=list[i]
+  card.dataset.index=i
+  card.classList.toggle('current',i===index)
+  if(tvMode){
+    card.style.gridRow=String(Math.floor(i/5)+1)
+    card.style.gridColumn=String(i%5+1)
+  }
+  card.firstChild.src=film.art||'art/'+film.id+'.jpg'
+  card.children[1].textContent=film.title
+  refreshCard(card,film)
 }
 function mountRows(center){
   const row=Math.floor(center/5)
   const first=tvMode?Math.max(0,(row-5)*5):0
   const end=tvMode?Math.min(list.length,(row+6)*5):list.length
-  const live=new Set()
-  for(const card of Array.from(rail.children)){
+  const live=new Set(), spare=[]
+  for(const card of rail.children){
     const i=+card.dataset.index
-    if((i<first || i>=end) && document.activeElement!==card)card.remove()
+    if((i<first || i>=end) && document.activeElement!==card)spare.push(card)
     else live.add(i)
   }
   const batch=document.createDocumentFragment()
-  for(let i=first;i<end;i++)if(!live.has(i))batch.appendChild(makeCard(list[i],i))
+  for(let i=first;i<end;i++){
+    if(live.has(i))continue
+    const card=spare.pop()||makeCard()
+    bindCard(card,i)
+    if(!card.parentNode)batch.appendChild(card)
+  }
+  for(const card of spare)card.remove()
   if(batch.childElementCount)rail.appendChild(batch)
 }
 if(tvMode){
-  let pending=false
+  let pending=false, lastRow=-1, lastList
   function scrollRows(){
     if(pending || !list.length)return
     pending=true
@@ -308,7 +313,12 @@ if(tvMode){
       if(!list.length)return
       const area=grid()?rail:$('main')
       const pitch=rail.scrollHeight/Math.ceil(list.length/5)
-      if(pitch>0)mountRows(Math.min(list.length-1,5*Math.floor(area.scrollTop/pitch)+5))
+      if(!(pitch>0))return
+      const row=Math.floor(area.scrollTop/pitch)
+      if(lastList===list && lastRow===row)return
+      lastList=list
+      lastRow=row
+      mountRows(Math.min(list.length-1,5*row+5))
     })
   }
   rail.addEventListener('scroll',scrollRows)
