@@ -24,7 +24,7 @@ header strong{font-size:2.6vw;letter-spacing:-.065em;line-height:1}
 time{font-size:1.42vw;font-weight:500;font-variant-numeric:tabular-nums;text-shadow:0 1px 5px black}
 svg{width:1.85vw;height:1.85vw;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 img,.card span,aside,aside iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-button,input,nav,.dock,.panel,.profileBox,.info{
+button,input,nav,.dock,#finish,.profileBox,.info{
   border:var(--border);background:var(--glass);box-shadow:var(--rim);border-radius:5vw;
   -webkit-backdrop-filter:var(--lens);backdrop-filter:var(--lens)
 }
@@ -108,29 +108,45 @@ em{position:absolute;right:0;top:0;font:500 1.25vw/2vw var(--type);color:#ddd}
 .info button{margin:1.5vw auto 0}
 
 /* ficha */
-#sheet{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;background:#040404db;z-index:4;display:flex;align-items:center;justify-content:center}
-.panel{position:relative;width:88vw;border-radius:2.6vw;overflow:hidden;background-color:#171717b8}
-.panel:after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;box-shadow:var(--rim)}
-@media(prefers-reduced-motion:no-preference){.panel{animation:riseHud .18s ease-out}}
-#still{left:auto;width:61%;height:100%;object-fit:cover}
-.panel:before{content:'';position:absolute;inset:0;top:0;bottom:0;left:0;right:0;z-index:1;background:linear-gradient(0deg,#101010 1%,transparent 47%),linear-gradient(90deg,transparent 28%,#171717 39%,#171717ea 47%,transparent 79%)}
-.copy,#choices{position:relative;z-index:2}
-.copy{padding:3.6vw 0 0 3.6vw;width:50vw;min-height:28vw}
-#filmTitle{font:700 3.6vw/1.04 'Avenir Next',Arial,sans-serif;letter-spacing:-.045em;margin:1vw 0 1.4vw;overflow-wrap:anywhere}
-#meta{font-size:1.06vw;letter-spacing:.08em;line-height:1.45}
-#plot{font-size:1.5vw;line-height:1.44;max-height:10.8vw;overflow:auto;color:#ffffff;padding-right:1vw;scrollbar-width:thin}
+#sheet{position:fixed;inset:0;background:#090909;z-index:4}
+.panel{position:absolute;inset:0;overflow:hidden;isolation:isolate}
+#still{z-index:-2;object-position:68% center}
+.panel:before{content:'';position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(0deg,#050505ed,transparent 60%),linear-gradient(90deg,#080808ec,#08080899 39%,transparent 84%),linear-gradient(#0007,transparent 26%)}
+.filmBar{display:flex;align-items:center;justify-content:space-between;margin:5vh 5.4vw}
+.filmBar strong{font-size:2.45vw;letter-spacing:-.06em}
+#finish{display:flex;align-items:center;gap:.68vw;padding:.72vw 1.16vw;font-size:1.22vw;font-variant-numeric:tabular-nums}
+#finish svg{width:1.45vw;height:1.45vw}
+.copy{position:absolute;bottom:21vh;left:5.6vw;width:59vw;text-shadow:0 .1vw .7vw #0009}
+#filmTitle{font:600 6vw/1.02 var(--type);letter-spacing:-.06em;margin:.9vw 0 1.35vw;overflow-wrap:anywhere}
+#filmTitle.long{font-size:4.1vw}
+.copy.tall #filmTitle{font-size:3.1vw}
+.copy.tall #plot{max-height:13vh}
+#filmTitle.extended{font-size:3vw}
+#meta{display:flex;align-items:center;gap:1.1vw;font-size:1.38vw;font-weight:600}
+#quality{border:1px solid #ffffff85;border-radius:.45vw;padding:.16vw .52vw;font-size:1.04vw}
+#plot{font-size:1.6vw;line-height:1.45;max-height:20vh;width:51vw;overflow:auto;scrollbar-width:thin;scrollbar-color:#fff8 transparent;margin:1.45vw 0;padding-right:1vw}
+#director{color:#ddd;font-size:1.24vw}
+#director bdi{font-weight:600;color:white;margin-left:.55vw}
 #watched{display:flex;align-items:center;gap:1vw;margin-top:1.35vw;font-size:1.23vw;font-variant-numeric:tabular-nums}
 #watched div{width:17vw;background:#ffffff33;border-radius:2vw;overflow:hidden}
-#watched i{display:block;background:#ffffff;height:.36vw}
-#choices #startOver:not([hidden])~button,#choices #startOver{padding-inline:.8vw}
-#status{margin-top:1.5vw;color:#ffffff;font-size:1.22vw}
-#choices{display:flex;align-items:center;gap:1vw;padding:2vw 3.6vw 3.4vw}
-#choices button{padding:0 1.32vw;height:4.1vw;font-size:1.27vw;white-space:nowrap}
-#choices svg{margin-right:.6vw;width:1.55vw;height:1.55vw}
+#watched i{display:block;background:white;height:.36vw}
+#status{position:absolute;left:5.6vw;bottom:4.8vh;font-size:1.18vw;color:#eee}
+#choices{position:absolute;left:5.6vw;right:5.6vw;bottom:10vh;display:flex;align-items:center;gap:.92vw}
+#choices button{padding:0 1.46vw;height:4.65vw;font-size:1.36vw;white-space:nowrap}
+#choices svg{margin-right:.65vw;width:1.7vw;height:1.7vw}
+#choices #watch{padding:0 2vw;font-size:1.57vw}
+#choices #watch svg{width:2vw;height:2vw}
 #dislike svg{transform:rotate(180deg)}
 #choices #dismiss{margin-left:auto}
-#choices button:focus{outline-offset:.33vw}
-
+#choices #like,#choices #dislike{padding:0;width:4.65vw;flex:none;position:relative}
+#choices #like svg,#choices #dislike svg{margin:0;width:1.95vw;height:1.95vw}
+#choices [aria-label]:focus:after,#choices [aria-label]:hover:after{content:attr(aria-label);position:absolute;top:112%;padding:.5vw 1vw;background:#171717e8;color:white;box-shadow:var(--rim);border-radius:2vw;font-size:1.13vw}
+@media(prefers-reduced-motion:no-preference){
+  .copy,#choices{animation:riseHud .22s ease-out}
+  body:not(.tv) #still{animation:reveal .42s ease-out}
+  @keyframes reveal{from{opacity:.2;transform:scale(1.025)}to{opacity:1;transform:none}}
+}
 aside{background:black;z-index:5}
 aside iframe{border:0;pointer-events:none}
 #storageWarning{position:fixed;top:3vh;left:50%;transform:translateX(-50%);z-index:6;max-width:75vw;width:max-content;text-align:center;padding:.8vw 1.4vw;background:#1b1b1bfa;color:#ffffff;border:1px solid #ffffff80;border-radius:2vw;font-size:1.26vw;pointer-events:none}

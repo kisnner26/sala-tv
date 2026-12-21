@@ -151,11 +151,20 @@ function openSheet(origin){
   $('#still').onerror=()=>{$('#still').onerror=null;$('#still').src='icon.png'}
   $('#still').src=f.art || (f.id===208?'wing.jpg':f.id===34?'hero.jpg':'art/'+f.id+'.jpg')
   $('#filmTitle').textContent=f.title
-  $('#meta').textContent=[f.year,f.minutes?f.minutes+' min':'',f.director,f.quality,...f.genres.slice(0,2)].filter(Boolean).join(' · ')
+  $('#filmTitle').className=f.title.length>45?'extended':f.title.length>18?'long':''
+  $('#filmGenres').textContent=f.genres.slice(0,3).join('  ·  ')
+  $('#filmData').textContent=[f.year,f.minutes?f.minutes+' min':''].filter(Boolean).join('   ·   ')
+  $('#quality').hidden=!f.quality
+  $('#quality').textContent=f.quality||''
+  $('#director').hidden=!f.director
+  $('#director bdi').textContent=f.director||''
   $('#plot').textContent=f.plot
   $('#plot').scrollTop=0
   $('#watch').hidden=!f.url
   const progress=f.url && saved[f.id]?.time
+  const remaining=f.minutes*60-(progress||0)
+  $('#finish').hidden=!f.url || !(remaining>0)
+  if(remaining>0)$('#finish span').textContent='termina a las '+new Date(Date.now()+remaining*1000).toTimeString().slice(0,5)
   $('#watch span').textContent=progress?'continuar':'reproducir'
   $('#watched').hidden=$('#startOver').hidden=!progress
   if(progress){
@@ -163,6 +172,9 @@ function openSheet(origin){
     $('#watched i').style.width=Math.min(100,progress/(f.minutes*.6))+'%'
     $('#watched span').textContent=clock(progress)+(minutes>0?' · ≈ '+minutes+' min restantes':'')
   }
+  const copy=$('#sheet .copy')
+  copy.classList.remove('tall')
+  if(copy.getBoundingClientRect().top<$('.filmBar').getBoundingClientRect().bottom+12)copy.classList.add('tall')
   refreshSheet()
   visible($('#choices'))[0].focus()
 }
