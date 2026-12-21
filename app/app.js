@@ -1,4 +1,6 @@
 const $ = s => document.querySelector(s)
+const tvMode=!!window.tizen
+document.body.classList.toggle('tv',tvMode)
 const device=$('#device')
 if(window.tizen){
   const api=document.createElement('script')
@@ -144,21 +146,29 @@ for(const [selector,value] of [['#like',1],['#dislike',-1]]){
   }
 }
 function clock(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
+let artTimer
 function details(){
+  rail.querySelector('.current')?.classList.remove('current')
+  cardAt(index)?.classList.add('current')
+  clearTimeout(artTimer)
   const film=list[index]
-  playback.prepare(film?.url?edition(film):null)
+  if(!tvMode)playback.prepare(film?.url?edition(film):null)
   if(section===7){
     document.body.classList.remove('alternate','wing')
     $('article div').style.display='none'
     $('h1').textContent=film?film.title:'sin resultados'
     $('h2').textContent='sin reproducción · '+list.length+' fichas'
-    $('em').textContent=film?'ok para ver ficha'+'   ·   página '+(1+Math.floor(index/15))+' de '+Math.ceil(list.length/15):'probá otro filtro'
+    $('em').textContent=film?'ok para ver ficha'+'   ·   '+(index+1)+' / '+list.length:'probá otro filtro'
     $('p').textContent=film?film.plot:''
     return
   }
   document.body.classList.toggle('alternate',!!film && film.id!==34 && film.id!==208)
   document.body.classList.toggle('wing',film?.id===208)
-  if(film) document.body.style.setProperty('--art','url('+(film.art||'art/'+film.id+'.jpg')+')')
+  if(film){
+    const paint=()=>document.body.style.setProperty('--art','url('+(film.art||'art/'+film.id+'.jpg')+')')
+    if(tvMode)artTimer=setTimeout(paint,180)
+    else paint()
+  }
   $('article div').style.display=film?'flex':'none'
   $('small').textContent=film?[film.year,film.minutes+' min',film.short?'corto':'',film.quality,...film.genres].filter(Boolean).join('   ·   '):''
   $('h1').textContent=film?film.title:grid()?'sin resultados':active().textContent
@@ -179,8 +189,68 @@ function details(){
   $('#restart').hidden=!state.time
   $('#remove').hidden=section!==3 && section!==1
   $('#random').hidden=list.length<2 || (section!==0 && !grid())
-  rail.querySelector('.current')?.classList.remove('current')
-  rail.children[index]?.classList.add('current')
+
+}
+function cardAt(i){
+  return tvMode?rail.querySelector('[data-index="'+i+'"]'):rail.children[i]
+}
+function makeCard(film,i){
+    const card=document.createElement('button')
+    card.className='card'
+    card.dataset.index=i
+    if(tvMode){
+      card.style.gridRow=String(Math.floor(i/5)+1)
+      card.style.gridColumn=String(i%5+1)
+    }
+    if(section===7){
+      card.innerHTML='<img alt=""><strong></strong><small></small>'
+      card.firstChild.loading='lazy'
+      card.firstChild.src=film.art
+      card.children[1].textContent=film.title
+      card.lastChild.textContent=film.year+' · '+(saved[film.id]?.wish?'guardada':film.director)
+      card.setAttribute('aria-pressed',!!saved[film.id]?.wish)
+      card.onfocus=()=>{index=i;details()}
+      card.onclick=()=>{index=i;openSheet()}
+      return card
+    }
+    card.innerHTML='<img alt=""><span></span><u></u>'
+    card.firstChild.loading='lazy'
+    card.firstChild.src=film.art||'art/'+film.id+'.jpg'
+    card.children[1].textContent=film.title
+    card.lastChild.style.width=Math.min(100,(saved[film.id]?.time||0)/(film.minutes*.6))+'%'
+    card.onfocus=()=>{index=i;details()}
+    card.onclick=()=>{index=i;details();play()}
+    return card
+}
+function mountRows(center){
+  const row=Math.floor(center/5)
+  const first=tvMode?Math.max(0,(row-5)*5):0
+  const end=tvMode?Math.min(list.length,(row+6)*5):list.length
+  const live=new Set()
+  for(const card of Array.from(rail.children)){
+    const i=+card.dataset.index
+    if((i<first || i>=end) && document.activeElement!==card)card.remove()
+    else live.add(i)
+  }
+  const batch=document.createDocumentFragment()
+  for(let i=first;i<end;i++)if(!live.has(i))batch.appendChild(makeCard(list[i],i))
+  if(batch.childElementCount)rail.appendChild(batch)
+}
+if(tvMode){
+  let pending=false
+  function scrollRows(){
+    if(pending || !list.length)return
+    pending=true
+    requestAnimationFrame(()=>{
+      pending=false
+      if(!list.length)return
+      const area=grid()?rail:$('main')
+      const pitch=rail.scrollHeight/Math.ceil(list.length/5)
+      if(pitch>0)mountRows(Math.min(list.length-1,5*Math.floor(area.scrollTop/pitch)+5))
+    })
+  }
+  rail.addEventListener('scroll',scrollRows)
+  $('main').addEventListener('scroll',scrollRows)
 }
 function render(target){
   list=selection()
@@ -203,33 +273,10 @@ function render(target){
   $('#recent').setAttribute('aria-pressed',!!(filters.release||filters.recent))
   $('#unseen').setAttribute('aria-pressed',!!filters.unseen)
   rail.textContent=''
-  list.forEach((film,i)=>{
-    const card=document.createElement('button')
-    card.className='card'
-    card.dataset.index=i
-    if(section===7){
-      card.innerHTML='<img alt=""><strong></strong><small></small>'
-      card.firstChild.loading='lazy'
-      card.firstChild.src=film.art
-      card.children[1].textContent=film.title
-      card.lastChild.textContent=film.year+' · '+(saved[film.id]?.wish?'guardada':film.director)
-      card.setAttribute('aria-pressed',!!saved[film.id]?.wish)
-      card.onfocus=()=>{index=i;details()}
-      card.onclick=()=>{index=i;openSheet()}
-      rail.appendChild(card)
-      return
-    }
-    card.innerHTML='<img alt=""><span></span><u></u>'
-    card.firstChild.loading='lazy'
-    card.firstChild.src=film.art||'art/'+film.id+'.jpg'
-    card.children[1].textContent=film.title
-    card.lastChild.style.width=Math.min(100,(saved[film.id]?.time||0)/(film.minutes*.6))+'%'
-    card.onfocus=()=>{index=i;details()}
-    card.onclick=()=>{index=i;details();play()}
-    rail.appendChild(card)
-  })
+  if(tvMode)rail.style.gridTemplateRows=list.length?'repeat('+Math.ceil(list.length/5)+',var(--row-height))':'none'
+  mountRows(index)
   details()
-  if(target==='rail')target=rail.children[index]
+  if(target==='rail')target=cardAt(index)
   if(!list.length && !tools.contains(target)) target=grid()?$('#reset'):active()
   if(sidebar.contains(target))libraryMode(inLibrary())
   if(!target || target.hidden) target=section===7?search:$('#play')
@@ -238,7 +285,9 @@ function render(target){
   target.focus()
 }
 function focusMovie(i){
-  const card=rail.children[Math.max(0,Math.min(i,list.length-1))]
+  i=Math.max(0,Math.min(i,list.length-1))
+  if(tvMode && !cardAt(i))mountRows(i)
+  const card=cardAt(i)
   if(!card)return
   card.focus({preventScroll:true})
   card.scrollIntoView({block:'nearest'})
@@ -377,7 +426,7 @@ document.onkeydown=e=>{
   if(tools.contains(el)){
     if(horizontal)move(visible(tools),el,delta)
     else if(k===38)enterNav()
-    else if(list.length)render('rail')
+    else if(list.length)focusMovie(index)
   }else if(card){
     if(k===37 && index%5===0)return enterNav()
     if(horizontal)return focusMovie(index+delta)

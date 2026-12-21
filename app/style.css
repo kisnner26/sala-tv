@@ -177,3 +177,14 @@ body:not(.grid) section{top:calc(80vh - 14vw);bottom:auto;padding-bottom:5vh}
 main,#rail{scrollbar-width:thin;scrollbar-color:#ffc18488 transparent}
 main::-webkit-scrollbar,#rail::-webkit-scrollbar{width:.4vw}
 main::-webkit-scrollbar-thumb,#rail::-webkit-scrollbar-thumb{background:#ffc18488;border-radius:1vw}
+
+/* el mando desplaza una ventana de filas en el televisor */
+.tv #rail{--row-height:10.2vw}
+.tv.grid #rail{--row-height:9.15vw}
+@media(max-aspect-ratio:3/2){.tv.grid #rail{--row-height:14vh}}
+@media(min-aspect-ratio:19/10){.tv.grid #rail{--row-height:15vh}}
+.tv #rail .card{height:var(--row-height);contain:layout paint}
+.tv .card,.tv:before,.tv button{transition:none;filter:none}
+.tv nav,.tv button,.tv #controls,.tv #tools,.tv #profiles{backdrop-filter:none;-webkit-backdrop-filter:none}
+.tv nav,.tv #tools button{background-color:#17151ded}
+.tv.playing main,.tv.playing header,.tv.playing nav,.tv.playing:before{visibility:hidden}
