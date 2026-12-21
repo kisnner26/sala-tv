@@ -59,7 +59,19 @@ const options = {
   order:['orden original','título a–z','más recientes','más cortas']
 }
 let section=0, index=0, list=films, saved={}, filters={}, previous, opener
-const account=localAccount(localStorage)
+let account, temporary=false
+try{
+  account=localAccount(localStorage)
+}catch{
+  // La sesión temporal nunca lee ni sustituye los datos del dispositivo.
+  temporary=true
+  const memory=new Map()
+  account=localAccount({
+    getItem:key=>memory.get(key),
+    setItem:(key,value)=>memory.set(key,value),
+    removeItem:key=>memory.delete(key)
+  })
+}
 let profileId
 const pendingHistory=new Map()
 const storageWarning=$('#storageWarning')
@@ -67,7 +79,7 @@ function writeHistory(){
   try{
     account.write(profileId,saved)
     pendingHistory.delete(profileId)
-    storageWarning.hidden=true
+    storageWarning.hidden=!temporary
     return true
   }catch{
     pendingHistory.set(profileId,saved)
@@ -494,11 +506,17 @@ if(window.tizen) for(const key of ['MediaPlayPause','MediaPlay','MediaPause','Me
 function tick(){ $('time').textContent=new Date().toTimeString().slice(0,5) }
 tick()
 setInterval(tick,10000)
+if(temporary)storageWarning.textContent='sesión temporal · tus cambios se perderán al cerrar sala'
 profileScreen(account,id=>{
   profileId=id
-  saved=pendingHistory.get(id)||account.read(id)
-  storageWarning.hidden=true
+  storageWarning.hidden=!temporary
+  try{
+    saved=pendingHistory.get(id)||account.read(id)
+  }catch{
+    saved={}
+    storageWarning.hidden=false
+  }
   if(pendingHistory.has(id))writeHistory()
   promoteWishes(films,saved,Date.now())
   tabs[0].click()
-})
+},temporary)

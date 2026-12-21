@@ -1,4 +1,4 @@
-function profileScreen(account,activate){
+function profileScreen(account,activate,temporary=false){
   const root=$('#profiles'), trigger=$('#people')
   const faces=['órbita','luna','gato','montaña','fantasma','flor']
   const paths=[
@@ -208,6 +208,12 @@ function profileScreen(account,activate){
   }
   trigger.onclick=()=>choose()
   const users=account.list()
-  if(users.length===1&&!users[0].locked)account.unlock(users[0].id).then(()=>enter(users[0].id))
+  if(temporary){
+    const box=page('no se pudieron leer los perfiles')
+    node(box,'div','los datos originales siguen intactos. podés usar sala sin guardar cambios.')
+    const row=node(box,'div','','line')
+    button(row,'reintentar',()=>location.reload()).focus()
+    button(row,'sesión temporal',async()=>enter(await account.put({name:'invitado',avatar:0})),'primary')
+  }else if(users.length===1&&!users[0].locked)account.unlock(users[0].id).then(()=>enter(users[0].id)).catch(()=>choose())
   else choose()
 }
