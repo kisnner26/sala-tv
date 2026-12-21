@@ -47,6 +47,15 @@ const file=require('node:path').join(require('node:os').tmpdir(),'sala-seek-'+pr
     })
     assert.ok(await video.evaluate(v=>v.currentTime>=90))
     await page.clock.install()
+    const writes=await page.evaluate(()=>{
+      const hud=document.querySelector('#controls')
+      const changes=new MutationObserver(()=>{})
+      changes.observe(hud,{attributes:true,childList:true,subtree:true})
+      for(let n=0;n<250;n++)hud.dispatchEvent(new PointerEvent('pointermove',{bubbles:true,clientX:n}))
+      return changes.takeRecords().length
+    })
+    console.log('mutaciones del hud en 250 movimientos:',writes)
+    assert.ok(writes<10)
     await page.keyboard.press('Enter')
     await page.clock.fastForward(21000)
     assert.ok(await page.locator('#pauseArt').isVisible())

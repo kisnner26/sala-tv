@@ -134,19 +134,24 @@ function createPlayer(save, onClose, adjacent) {
     const h=Math.floor(t/3600)
     return h?h+':'+clock(t%3600).padStart(5,'0'):clock(t)
   }
-  let lastDraw=0
+  let lastDraw=0, lastActivity=0, lastSaved=null
+  function setText(node,text){
+    if(node.textContent!==text)node.textContent=text
+  }
   function draw(){
     lastDraw=performance.now()
     const live=!validated && !reload && video.readyState && Number.isFinite(video.currentTime)
     const current=dragging?Number(bar.value):live?video.currentTime:checkpoint()
     const duration=knownDuration || Number(film.minutes)*60 || 0
     const left=Math.ceil(duration-current)
-    elapsed.textContent=stamp(current)
-    remaining.textContent=duration && left>=0?(knownDuration?'−':'≈ −')+stamp(left):''
-    bar.setAttribute('aria-valuetext',elapsed.textContent)
-    bar.disabled=!validated || failed || reload
+    setText(elapsed,stamp(current))
+    setText(remaining,duration && left>=0?(knownDuration?'−':'≈ −')+stamp(left):'')
+    if(bar.getAttribute('aria-valuetext')!==elapsed.textContent)bar.setAttribute('aria-valuetext',elapsed.textContent)
+    const disabled=!validated || failed || reload
+    if(bar.disabled!==disabled)bar.disabled=disabled
     if(!dragging){
-      bar.max=Math.max(duration,current,1)
+      const max=Math.max(duration,current,1)
+      if(+bar.max!==max)bar.max=max
       bar.value=current
     }
     fill(bar)
@@ -158,8 +163,9 @@ function createPlayer(save, onClose, adjacent) {
     bar.style.setProperty('--buffered',Math.min(100,100*end/bar.max)+'%')
     if(validated && left>=0 && !notice.textContent){
       const finish=new Date(Date.now()+1000*left/(video.playbackRate||1))
-      notice.dataset.finish='termina a las '+String(finish.getHours()).padStart(2,'0')+':'+String(finish.getMinutes()).padStart(2,'0')
-    }else delete notice.dataset.finish
+      const label='termina a las '+String(finish.getHours()).padStart(2,'0')+':'+String(finish.getMinutes()).padStart(2,'0')
+      if(notice.dataset.finish!==label)notice.dataset.finish=label
+    }else if(notice.dataset.finish)delete notice.dataset.finish
   }
   function show(text){
     clearTimeout(hide)
@@ -172,14 +178,22 @@ function createPlayer(save, onClose, adjacent) {
     if(parked && wanted)text='sin conexión · se reanudará al volver la red'
     else if(retry)text='reconectando · '+attempts+' de 3'
     else if(holding)text='cargando…'
-    notice.textContent=failed?'no se pudo cargar. ok para reintentar · atrás para volver':text||''
+    setText(notice,failed?'no se pudo cargar. ok para reintentar · atrás para volver':text||'')
     draw()
-    if(!dragging&&!failed&&!video.paused&&video.readyState>=2)hide=setTimeout(()=>{
-      output.hidden=true
-      cursor=-1
-      editing=false
-      layer.style.cursor='none'
-    },4000)
+    lastActivity=performance.now()
+    if(!dragging&&!failed&&!video.paused&&video.readyState>=2)hide=setTimeout(hideControls,4000)
+  }
+  function hideControls(){
+    if(!film || dragging || failed || video.paused || video.readyState<2)return
+    const delay=4000-(performance.now()-lastActivity)
+    if(delay>1){
+      hide=setTimeout(hideControls,delay)
+      return
+    }
+    output.hidden=true
+    cursor=-1
+    editing=false
+    layer.style.cursor='none'
   }
   bar.oninput=()=>{clearTimeout(hide);dragging=true;draw()}
   bar.onchange=()=>{
@@ -193,15 +207,23 @@ function createPlayer(save, onClose, adjacent) {
   gain.oninput=()=>show(volume(0,Number(gain.value)))
   for(const slider of [bar,gain]){
     slider.onpointerdown=()=>{cursor=-1;editing=false;clearTimeout(hide)}
-    slider.onpointerup=()=>slider.blur()
+    slider.onpointerup=()=>{slider.blur();if(!dragging)show()}
   }
-  layer.onpointermove=()=>{if(film&&video.readyState>=2&&!dragging)show()}
+  layer.onpointermove=()=>{
+    if(!film || dragging || video.readyState<2)return
+    if(!idle.hidden)pauseArt()
+    if(output.hidden)show()
+    else lastActivity=performance.now()
+  }
   layer.onclick=e=>{if(e.target===layer){cursor=-1;editing=false;key(13)}}
   video.onvolumechange=syncSound
   function persist(){
     const time=checkpoint()
-    if(film && time>=5 && (knownDuration || (!position && !failed)))
-      save(film.id,{time:knownDuration?resume(time,knownDuration):Math.floor(time),date:Date.now()})
+    if(!film || time<5 || (!knownDuration && (position || failed)))return
+    const seconds=knownDuration?resume(time,knownDuration):Math.floor(time)
+    if(seconds===lastSaved)return
+    save(film.id,{time:seconds,date:Date.now()})
+    lastSaved=seconds
   }
   function checkpoint(){
     if(seekingTo!==null)return seekingTo
@@ -435,6 +457,7 @@ function createPlayer(save, onClose, adjacent) {
     validated=false
     lastData=-Infinity
     if(!reconnect){
+      lastSaved=null
       attempts=stalls=knownDuration=0
       frameRetry=false
     }
@@ -510,6 +533,7 @@ function createPlayer(save, onClose, adjacent) {
     if(k===RESTART){
       if(!validated || reload || video.error || retry || parked)return show('esperando conexión')
       seek(0)
+      lastSaved=0
       save(film.id,{time:0,date:Date.now()})
       cursor=-1
       if(!wanted)run()
@@ -550,7 +574,7 @@ function createPlayer(save, onClose, adjacent) {
     persist()
     show()
   }
-  video.ontimeupdate=()=>{if(film&&!output.hidden)draw()}
+  video.ontimeupdate=()=>{if(film&&!output.hidden&&!dragging && performance.now()-lastDraw>=200)draw()}
   video.onwaiting=waiting
   function mediaFailure(){
     const code=video.error?.code
