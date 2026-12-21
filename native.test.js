@@ -37,3 +37,29 @@ test('avplay ignora respuestas de películas cerradas',()=>{
   api.events.onerror()
   assert.deepEqual(log,['close'])
 })
+
+test('avplay consulta el reloj solo al faltar eventos y descarta lecturas inválidas',()=>{
+  const {api,media}=setup()
+  api.ready()
+  let queries=0
+  api.getCurrentTime=()=>{queries++;return 44000}
+  api.events.oncurrentplaytime(41000)
+  const now=performance.now()
+  media.syncClock(now+500)
+  assert.equal(queries,0)
+  media.syncClock(now+1800)
+  assert.equal(media.currentTime,44)
+  api.events.oncurrentplaytime(0)
+  api.events.oncurrentplaytime(Infinity)
+  api.events.oncurrentplaytime(9999999)
+  assert.equal(media.currentTime,44)
+  media.currentTime=12
+  media.syncClock(now+5000)
+  assert.equal(queries,1)
+  api.done()
+  assert.equal(media.currentTime,12)
+  media.pause()
+  media.syncClock(now+9000)
+  assert.equal(queries,1)
+  media.dispose()
+})

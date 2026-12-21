@@ -213,7 +213,7 @@ function createPlayer(save, onClose, adjacent) {
     setText(notice,failed?'no se pudo cargar. ok para reintentar · atrás para volver':text||'')
     draw()
     lastActivity=performance.now()
-    if(!dragging&&!failed&&!video.paused&&video.readyState>=2)hide=setTimeout(hideControls,4000)
+    if(!dragging&&!failed&&!video.paused&&video.readyState>=2&&!stats?.waiting)hide=setTimeout(hideControls,4000)
   }
   function hideControls(){
     if(!film || dragging || failed || video.paused || video.readyState<2)return
@@ -417,7 +417,12 @@ function createPlayer(save, onClose, adjacent) {
       return video.webkitDecodedFrameCount
     }catch{return undefined}
   }
-  video.onprogress=()=>{if(film && wanted && !reload)lastData=performance.now()}
+  video.onprogress=()=>{
+    if(!film || !wanted || reload)return
+    lastData=performance.now()
+    if(video!==html && !output.hidden && seekingTo===null && video.bufferPercent!=null)
+      setText(notice,'cargando · '+video.bufferPercent+' %')
+  }
   video.onseeking=()=>frames.reset()
   // Algunos televisores dejan de avanzar sin emitir waiting ni error.
   setInterval(()=>{
@@ -436,6 +441,7 @@ function createPlayer(save, onClose, adjacent) {
     }
     if(parked)return restore()
     const now=performance.now()
+    if(video!==html && seekingTo===null)video.syncClock(now)
     // Tizen puede omitir loadedmetadata o espaciar los timeupdate.
     if(!validated && video.readyState && Number.isFinite(video.duration) && video.duration>0){
       if(seekStart()===false)return

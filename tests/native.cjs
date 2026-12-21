@@ -44,7 +44,18 @@ const file=require('node:path').join(require('node:os').tmpdir(),'sala-native-'+
     await page.evaluate(()=>{films[0].minutes=films[1].minutes=4;playback.open(films[0],65)})
     await page.waitForFunction(()=>calls.includes('play'))
     assert.deepEqual(await page.evaluate(()=>calls),['open',65000,'play'])
-    await page.evaluate(()=>webapis.avplay.listener.oncurrentplaytime(70000))
+    await page.evaluate(()=>{
+      const listener=webapis.avplay.listener
+      listener.onbufferingstart()
+      listener.onbufferingprogress(45)
+    })
+    assert.equal(await page.textContent('#notice'),'cargando · 45 %')
+    await page.evaluate(()=>{
+      webapis.avplay.listener.onbufferingcomplete()
+      webapis.avplay.getCurrentTime=()=>70000
+    })
+    await page.waitForFunction(()=>document.querySelector('#elapsed').textContent==='1:10')
+    assert.equal(await page.evaluate(()=>calls.filter(c=>c==='open').length),1)
     await page.keyboard.press('Enter')
     await page.keyboard.down('ArrowRight')
     await page.waitForTimeout(375)
@@ -73,6 +84,20 @@ const file=require('node:path').join(require('node:os').tmpdir(),'sala-native-'+
     await page.waitForFunction(()=>calls.filter(x=>x==='open').length===2)
     assert.ok(await page.frameLocator('iframe').locator('video').evaluate(v=>v.paused && !v.src))
     await page.keyboard.press('Escape')
+    // Salir durante una carga no debe revivir la película al completarse.
+    await page.evaluate(()=>{
+      webapis.avplay.prepareAsync=done=>{window.lateReady=done}
+      playback.open(films[0],40)
+    })
+    await page.keyboard.press('Escape')
+    const before=await page.evaluate(()=>calls.length)
+    await page.evaluate(()=>{
+      lateReady()
+      webapis.avplay.listener.onbufferingcomplete()
+      webapis.avplay.listener.onerror()
+    })
+    assert.equal(await page.evaluate(()=>calls.length),before)
+    assert.ok(await page.locator('aside').isHidden())
     assert.deepEqual(errors,[])
     console.log('avplay simulado, reanudación, pausa, salto y retorno al motor web correctos')
   }finally{if(fs.existsSync(file))fs.unlinkSync(file);await browser.close()}
