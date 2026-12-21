@@ -64,8 +64,13 @@ function createPlayer(save, onClose, adjacent) {
   const speaker='M2 9H6L12 4V20L6 15H2Z'
   const sound=line(speaker+'M16 8Q20 12 16 16M19 5Q26 12 19 19')
   const silent=line(speaker+'M16 9L22 15M22 9L16 15')
+  const RESTART=-1, SPEED=-2
+  const speeds=[1,1.25,1.5,.75]
+  let speed=0
   const controls=[
     [27,'volver',line('M21 12H3M11 4L3 12L11 20')],
+    [RESTART,'desde el inicio',line('M4 4V10H10M4 10A9 9 0 1 1 5 17')],
+    [SPEED,'velocidad 1×','1×'],
     [10232,'anterior',solid('M4 4H7V20H4ZM20 4L8 12L20 20Z')],
     [412,'retroceder 15 segundos',skip],
     [13,'pausar',pauseIcon],
@@ -78,16 +83,24 @@ function createPlayer(save, onClose, adjacent) {
     button.setAttribute('aria-label',label)
     button.innerHTML=image
   }
+  const groups=['tools','center','audio'].map(name=>{
+    const group=document.createElement('div')
+    group.className='dock '+name
+    strip.appendChild(group)
+    return group
+  })
+  const index=command=>controls.findIndex(entry=>entry[0]===command)
   const buttons=controls.map(([command,label,image])=>{
     const button=document.createElement('button')
     icon(button,label,image)
     button.tabIndex=-1
     button.onclick=()=>{cursor=-1;editing=false;key(command)}
-    strip.appendChild(button)
+    if(command===13)button.className='primaryPlay'
+    groups[command===77?2:[27,RESTART,SPEED].includes(command)?0:1].appendChild(button)
     return button
   })
   buttons.push(gain)
-  strip.appendChild(gain)
+  groups[2].appendChild(gain)
   function fill(range){
     range.style.setProperty('--played',100*range.value/range.max+'%')
   }
@@ -100,7 +113,7 @@ function createPlayer(save, onClose, adjacent) {
     }catch{}
     gain.value=muted?0:level
     fill(gain)
-    icon(buttons[6],muted?'activar sonido':'silenciar',muted?silent:sound)
+    icon(buttons[index(77)],muted?'activar sonido':'silenciar',muted?silent:sound)
   }
   function volume(delta,level){
     if(window.tizen){
@@ -129,7 +142,16 @@ function createPlayer(save, onClose, adjacent) {
       bar.max=ready?duration:1
       bar.value=ready?checkpoint():0
     }
+    let end=0
+    for(let i=0;ready && i<video.buffered.length;i++){
+      if(video.buffered.start(i)<=+bar.value)end=video.buffered.end(i)
+    }
+    bar.style.setProperty('--buffered',ready?100*end/duration+'%':'0%')
     fill(bar)
+    if(ready && !notice.textContent){
+      const finish=new Date(Date.now()+1000*(duration-bar.value)/video.playbackRate)
+      notice.dataset.finish='termina a las '+String(finish.getHours()).padStart(2,'0')+':'+String(finish.getMinutes()).padStart(2,'0')
+    }else delete notice.dataset.finish
     elapsed.textContent=ready?stamp(+bar.value):'—'
     remaining.textContent=ready?'−'+stamp(Math.ceil(duration-bar.value)):'—'
     bar.setAttribute('aria-valuetext',elapsed.textContent)
@@ -140,7 +162,7 @@ function createPlayer(save, onClose, adjacent) {
     layer.style.cursor=''
     buttons.forEach((b,i)=>b.classList.toggle('selected',cursor===i))
     gain.classList.toggle('editing',editing)
-    icon(buttons[3],failed?'reintentar':!wanted?'continuar':'pausar',failed||!wanted?playIcon:pauseIcon)
+    icon(buttons[index(13)],failed?'reintentar':!wanted?'continuar':'pausar',failed||!wanted?playIcon:pauseIcon)
     if(seekingTo!==null)text='ir a '+stamp(seekingTo)
     if(parked && wanted)text='sin conexión · se reanudará al volver la red'
     else if(retry)text='reconectando · '+attempts+' de 3'
@@ -360,6 +382,7 @@ function createPlayer(save, onClose, adjacent) {
       return false
     }
     validated=true
+    video.playbackRate=speeds[speed]
     knownDuration=video.duration
     if(position>=knownDuration)position=0
     if(position && tv){
@@ -441,8 +464,8 @@ function createPlayer(save, onClose, adjacent) {
     if(!idle.hidden)pauseArt()
     if([8,27,10009,413].includes(k)) return close()
     if(editing && (k===37||k===39))return show(volume(k-38))
-    if(cursor===7 && k===13){editing=!editing;return show()}
-    if(k===40)cursor=cursor<0?3:cursor
+    if(buttons[cursor]===gain && k===13){editing=!editing;return show()}
+    if(k===40)cursor=cursor<0?index(13):cursor
     if(k===38)editing=false
     if(k===38)cursor=-1
     if(cursor>=0 && (k===37 || k===39)){
@@ -462,6 +485,22 @@ function createPlayer(save, onClose, adjacent) {
       show()
       if(k===13) open(film,checkpoint())
       return
+    }
+    if(k===RESTART){
+      if(!validated || reload || video.error || retry || parked)return show('esperando conexión')
+      seek(0)
+      save(film.id,{time:0,date:Date.now()})
+      cursor=-1
+      if(!wanted)run()
+      return show('desde el inicio')
+    }
+    if(k===SPEED){
+      const next=(speed+1)%speeds.length
+      try{video.playbackRate=speeds[next]}catch{return show('velocidad no disponible')}
+      speed=next
+      const label=String(speeds[speed]).replace('.',',')+'×'
+      icon(buttons[index(SPEED)],'velocidad '+label,label)
+      return show()
     }
     if([13,32,10252,415,19].includes(k)){
       if(k===19 || (wanted && k!==415)) pause()
