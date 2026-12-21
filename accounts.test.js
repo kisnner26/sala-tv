@@ -55,3 +55,20 @@ test('un historial dañado se conserva intacto',async()=>{
   data.set('sala.profiles','[{"id":"first","name":"cine","salt":"1"}]')
   assert.throws(()=>account(storage))
 })
+
+test('apariencia privada por perfil, persistente al editar el nombre',async()=>{
+  const data=new Map()
+  const store={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)}
+  const a=account(store)
+  const one=await a.put({name:'cine'})
+  const two=await a.put({name:'sala'})
+  a.appearance(one,{glass:'dark'})
+  await a.put({id:one,name:'casa'})
+  assert.deepEqual(a.appearance(two),{})
+  const b=account(store)
+  assert.throws(()=>b.appearance(one))
+  await b.unlock(one)
+  assert.deepEqual(b.appearance(one),{glass:'dark'})
+  b.appearance(one,{})
+  assert.deepEqual(b.appearance(one),{})
+})

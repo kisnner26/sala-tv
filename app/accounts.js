@@ -68,6 +68,11 @@ function localAccount(storage){
       unlocked.add(entry.id)
       return entry.id
     },
+    appearance(id,values){
+      requireAccess(id)
+      if(values)save(people.map(p=>p.id===id?{...p,appearance:{...values}}:p))
+      return {...people.find(p=>p.id===id).appearance}
+    },
     remove(id){
       const history=requireAccess(id)
       if(people.length<2)throw Error('conservá al menos un perfil')
