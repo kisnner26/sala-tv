@@ -239,8 +239,7 @@ function createPlayer(save, onClose, adjacent) {
     if(!film || seekingTo===null)return
     seekSince=lastAdvance=performance.now()
     if(Math.abs(video.currentTime-seekingTo)<.05 && !video.seeking){
-      cancelSeek()
-      return
+      return finishSeek()
     }
     try{video.currentTime=seekingTo}
     catch{fail(true)}
@@ -252,14 +251,23 @@ function createPlayer(save, onClose, adjacent) {
     position=Math.max(0,Math.min(knownDuration,seconds))
     if(!validated || reload || video.error)return
     if(!tv){
-      video.currentTime=position
+      try{video.currentTime=position}catch{return fail(true)}
       lastAdvance=performance.now()
       if(holding)run()
       return
     }
     seekingTo=position
     holding=0
-    seekTimer=setTimeout(commitSeek,300)
+    // Agrupar pulsaciones, con menos espera si el destino ya está en memoria.
+    const ranges=video.buffered
+    let delay=300
+    for(let i=0;i<ranges.length;i++){
+      if(ranges.start(i)<=position && position<ranges.end(i)){
+        delay=160
+        break
+      }
+    }
+    seekTimer=setTimeout(commitSeek,delay)
   }
   function finishSeek(){
     if(seekTimer || seekingTo===null || video.seeking || !film)return
@@ -355,7 +363,19 @@ function createPlayer(save, onClose, adjacent) {
   video.onseeking=()=>frames.reset()
   // Algunos televisores dejan de avanzar sin emitir waiting ni error.
   setInterval(()=>{
-    if(!film || !wanted || failed || retry || document.hidden || video.ended)return
+    if(!film || failed || retry || document.hidden || video.ended)return
+    if(!wanted){
+      // Si se pierde seeked en pausa, confirmar sin arrancar el vídeo.
+      if(seekingTo!==null && !seekTimer){
+        finishSeek()
+        if(seekingTo!==null && performance.now()-seekSince>15000){
+          cancelSeek()
+          reload=true
+          show('salto pendiente · ok para reanudar')
+        }
+      }
+      return
+    }
     if(parked)return restore()
     const now=performance.now()
     // Tizen puede omitir loadedmetadata o espaciar los timeupdate.
@@ -372,7 +392,9 @@ function createPlayer(save, onClose, adjacent) {
     }
     if(holding){
       const target=Math.min(knownDuration?knownDuration-video.currentTime:Infinity,2+2*stalls)
-      if(ahead()>=target || now-holding>=target*1500)run()
+      const buffered=ahead()
+      if(buffered>=target || now-holding>=target*1500)run()
+      else if(buffered<.1 && navigator.onLine===false)park()
       return
     }
     if(validated && !video.paused && !video.seeking && video.readyState>=2){
