@@ -139,8 +139,11 @@ body.future:before{background:radial-gradient(ellipse at top right,#473047,#1111
 
 /* reproducción */
 #controls{position:absolute;bottom:0;left:0;width:100%;padding:8vw 5vw 3vw;color:#fffaf4;user-select:none;
-background:linear-gradient(transparent,#05050bab 40%,#050509e6);animation:riseHud .25s ease-out}
-@keyframes riseHud{from{opacity:0;transform:translateY(1vw)}}
+background:linear-gradient(transparent,#05050bab 40%,#050509e6);transition:opacity .18s ease-out,transform .22s cubic-bezier(.2,.8,.2,1)}
+#controls[hidden]{display:block!important;visibility:hidden;pointer-events:none;opacity:0;transform:translateY(.65vw);
+transition:opacity .14s ease-in,transform .14s ease-in,visibility 0s .14s}
+aside:not([hidden]) #caption{animation:riseHud .2s ease-out}
+@keyframes riseHud{from{opacity:0;transform:translateY(.65vw)}to{opacity:1;transform:none}}
 #caption,#scrub,#transport,.dock{display:flex;align-items:center}
 #caption{justify-content:space-between;gap:2vw;text-shadow:0 .12vw .45vw #000}
 #now{font-weight:700;letter-spacing:-.035em;font-size:2.25vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
@@ -161,18 +164,25 @@ border:1px solid #ffffff38;box-shadow:inset 0 1px 1px #ffffff52,inset 0 -.14vw .
 .dock.tools{justify-self:start}
 .dock.audio{justify-self:end;padding-right:1.65vw;gap:.75vw}
 .dock.center{gap:.7vw;padding:.42vw .85vw}
-#transport button{position:relative;display:flex;align-items:center;padding:0;width:4vw;height:4vw;border-radius:50%;justify-content:center;background:none;border:none;color:inherit;backdrop-filter:none;outline:none;transition:transform .16s,background-color .16s;font-size:1.27vw}
+#transport button{position:relative;display:flex;align-items:center;padding:0;width:4vw;height:4vw;border-radius:50%;justify-content:center;background:none;border:none;color:inherit;backdrop-filter:none;outline:none;transition:transform .15s cubic-bezier(.2,.85,.3,1.25);font-size:1.27vw}
 #transport svg{width:2vw;height:2vw;stroke-width:1.8}
 #transport text{fill:currentColor;stroke:none;font:bold 10px Arial;text-anchor:middle}
 #transport button:hover{background-color:#ffffff26}
 #transport .primaryPlay{width:4.85vw;height:4.85vw;color:#241914;background:linear-gradient(145deg,#fff7ea,#ffbb79);box-shadow:inset 0 2px 3px white,0 .24vw 1.2vw #ffaf5533}
 #transport .primaryPlay svg{width:2.45vw;height:2.45vw}
 #transport button.selected,#gain.selected{box-shadow:0 0 0 .15vw #131218,0 0 0 .39vw #ffc184;background-color:#ffffff29}
-#transport button:active{transform:scale(.9)}
+#transport button.selected,#transport button:hover{transform:translateY(-.14vw) scale(1.055)}
+#transport button:active{transform:scale(.92)}
+#transport .primaryPlay svg{animation:swapGlyph .18s ease-out}
+@keyframes swapGlyph{from{opacity:.35;transform:scale(.72) rotate(-8deg)}70%{transform:scale(1.07)}}
 #transport button.selected:after,#transport button:hover:after{content:attr(aria-label);position:absolute;bottom:-2.5vw;left:50%;transform:translateX(-50%);white-space:nowrap;color:white;font:500 1.22vw Arial;text-shadow:0 1px 4px black}
 #gain{width:9vw;--ink:white;border-radius:3vw}
 #gain.editing{--ink:#ffba79}
-@media(prefers-reduced-motion:reduce){#controls{animation:none}#transport button{transition:none;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  aside:not([hidden]) #caption,#transport .primaryPlay svg{animation:none}
+  #controls,#controls[hidden],#transport button,#transport button.selected,#transport button:hover,#transport button:active{transition:none;transform:none}
+  #controls input::-webkit-slider-thumb{transition:none}
+}
 
 /* catálogo continuo */
 body:not(.grid) main{position:absolute;top:15vh;bottom:0;left:0;right:0;overflow-y:auto}
