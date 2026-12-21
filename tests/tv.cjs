@@ -62,7 +62,10 @@ const {pathToFileURL}=require('node:url')
   await keys('ArrowRight','Enter','Enter','Escape')
   assert.equal(await p.locator('aside').isVisible(),false)
   assert.equal(await p.locator('.card[aria-pressed=true]').count(),1)
-  if(process.env.CAPTURE)await p.screenshot({path:'proximas.jpg'})
+  if(process.env.CAPTURE || process.env.UPCOMING_CAPTURE){
+    await p.locator('#rail img').evaluateAll(images=>Promise.all(images.slice(0,20).map(img=>img.decode())))
+    await p.screenshot({path:'proximas.jpg'})
+  }
   await p.reload()
   await p.locator('[data-tab="7"]').click()
   await p.locator('#wishlist').click()
