@@ -130,6 +130,31 @@ const file=require('node:path').join(require('node:os').tmpdir(),'sala-recovery-
     await page.keyboard.press('Enter')
     await playing()
     await page.keyboard.press('Escape')
+    // La promesa de play puede rechazarse después de pausar.
+    await video.evaluate(v=>{
+      v.play=()=>new Promise((resolve,reject)=>{v.rejectPlay=reject})
+    })
+    await page.evaluate(()=>playback.open({...films[0],fallback:null},60))
+    await page.keyboard.press('Enter')
+    await video.evaluate(v=>{
+      delete v.play
+      v.rejectPlay(new Error('tardío'))
+    })
+    assert.equal(await page.locator('#transport .primaryPlay').getAttribute('aria-label'),'continuar')
+    await page.keyboard.press('Enter')
+    await playing()
+    await page.keyboard.press('Enter')
+    const stopTime=await video.evaluate(v=>v.currentTime)
+    const pausedLoads=runs
+    await decoderError()
+    await page.waitForTimeout(800)
+    assert.equal(runs,pausedLoads)
+    assert.ok(await video.evaluate(v=>v.paused))
+    assert.equal(await page.locator('#transport .primaryPlay').getAttribute('aria-label'),'continuar')
+    await page.keyboard.press('Enter')
+    await playing()
+    assert.ok(await video.evaluate((v,t)=>Math.abs(v.currentTime-t)<2,stopTime))
+    await page.keyboard.press('Escape')
     console.log('recuperación, pausa, cambio de película y límite del decodificador correctos')
   }finally{
     if(fs.existsSync(file))fs.unlinkSync(file)

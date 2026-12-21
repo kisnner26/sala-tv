@@ -226,7 +226,10 @@ function createPlayer(save, onClose, adjacent) {
   }
   function checkpoint(){
     if(seekingTo!==null)return seekingTo
-    if(reload || !video.readyState || video.error || (!validated && position))return position
+    if(reload || (!validated && position))return position
+    if(!video.readyState || video.error){
+      return validated && video.currentTime>0 && Number.isFinite(video.currentTime)?video.currentTime:position
+    }
     return Number.isFinite(video.currentTime)?video.currentTime:position
   }
   function cancelSeek(){
@@ -419,6 +422,7 @@ function createPlayer(save, onClose, adjacent) {
     }
   },500)
   function pause(){
+    generation++
     pauseArt()
     wanted=false
     holding=0
@@ -452,7 +456,9 @@ function createPlayer(save, onClose, adjacent) {
     if(position && tv){
       seekingTo=position
       commitSeek()
-    }else if(position)video.currentTime=position
+    }else if(position){
+      try{video.currentTime=position}catch{fail(true);return false}
+    }
     lastAdvance=performance.now()
   }
   function run() {
@@ -463,10 +469,11 @@ function createPlayer(save, onClose, adjacent) {
     frames.reset()
     lastAdvance=performance.now()
     if(seekingTo!==null)seekSince=lastAdvance
-    const current=generation
-    const promise=video.play()
+    const current=++generation
+    let promise
+    try{promise=video.play()}catch{mediaFailure();return}
     if(promise) promise.catch(error=>{
-      if(current===generation && error.name!=='AbortError') mediaFailure()
+      if(current===generation && wanted && !holding && error?.name!=='AbortError')mediaFailure()
     })
   }
   function open(item, seconds, useBackup=false, reconnect=false) {
@@ -496,7 +503,7 @@ function createPlayer(save, onClose, adjacent) {
     position=seconds||0
     document.body.classList.add('playing')
     layer.hidden=false
-    const refresh=reconnect || failed || video.error
+    const refresh=reconnect || failed || video.error || video.ended
     failed=false
     try {
       const url=streamURL(backup?item.fallback:item.url)
@@ -586,7 +593,7 @@ function createPlayer(save, onClose, adjacent) {
     if(seekStart()!==false && film && !output.hidden)draw()
   }
   video.onplaying=()=>{
-    if(!film || failed || !wanted || holding || retry || parked) return video.pause()
+    if(!film || failed || !wanted || holding || retry || parked || reload) return video.pause()
     if(!validated && seekStart()===false)return
     show()
   }
@@ -598,6 +605,15 @@ function createPlayer(save, onClose, adjacent) {
   video.ontimeupdate=()=>{if(film&&!output.hidden&&!dragging && performance.now()-lastDraw>=200)draw()}
   video.onwaiting=waiting
   function mediaFailure(){
+    if(!film || retry || failed || parked || reload)return
+    // Un error en pausa no debe iniciar una carga ni perder el punto elegido.
+    if(!wanted){
+      position=checkpoint()
+      cancelSeek()
+      reload=true
+      show('en pausa · ok para reconectar')
+      return
+    }
     const code=video.error?.code
     // Chromium también usa código 4 si se corta la primera petición.
     fail(code===2 || (code===3 && attempts===0) || (code===4 && (position>0 || attempts===0)))
