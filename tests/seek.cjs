@@ -24,9 +24,28 @@ const file=require('node:path').join(require('node:os').tmpdir(),'sala-seek-'+pr
     await page.goto(pathToFileURL(process.cwd()+'/app/index.html').href)
     await page.fill('#profiles input[type=text]','cine')
     await page.click('#profiles .primary')
-    await page.evaluate(()=>{films[0].minutes=4;playback.open(films[0],80)})
     const video=page.frameLocator('aside iframe').locator('video')
+    // El televisor reproduce antes de entregar una duración finita.
+    await video.evaluate(v=>{
+      Object.defineProperty(v,'duration',{configurable:true,value:Infinity})
+      v.ontimeupdate=null
+    })
+    await page.evaluate(()=>{films[0].minutes=5;playback.open(films[0])})
+    await page.waitForFunction(()=>document.querySelector('#elapsed').textContent==='0:01',null,{timeout:5000})
+    assert.match(await page.textContent('#remaining'),/^≈ −4:5/)
+    assert.ok(await page.locator('#timeline').isDisabled())
+    await video.evaluate(v=>{delete v.duration})
+    await page.waitForFunction(()=>document.querySelector('#timeline').max==='240',null,{timeout:3000})
+    assert.match(await page.textContent('#remaining'),/^−3:5/)
+    assert.ok(await page.locator('#timeline').isEnabled())
+    await page.keyboard.press('Escape')
+    await page.evaluate(()=>{films[0].minutes=4;playback.open(films[0],80)})
     await page.waitForFunction(()=>document.querySelector('iframe').contentDocument.querySelector('video').currentTime>80)
+    await video.evaluate(v=>{
+      v.currentTime=90
+      v.dispatchEvent(new Event('durationchange'))
+    })
+    assert.ok(await video.evaluate(v=>v.currentTime>=90))
     await page.clock.install()
     await page.keyboard.press('Enter')
     await page.clock.fastForward(21000)

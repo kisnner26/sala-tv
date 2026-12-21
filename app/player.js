@@ -134,27 +134,32 @@ function createPlayer(save, onClose, adjacent) {
     const h=Math.floor(t/3600)
     return h?h+':'+clock(t%3600).padStart(5,'0'):clock(t)
   }
+  let lastDraw=0
   function draw(){
-    const duration=knownDuration
-    const ready=duration>0&&!failed
-    bar.disabled=!ready
+    lastDraw=performance.now()
+    const live=!validated && !reload && video.readyState && Number.isFinite(video.currentTime)
+    const current=dragging?Number(bar.value):live?video.currentTime:checkpoint()
+    const duration=knownDuration || Number(film.minutes)*60 || 0
+    const left=Math.ceil(duration-current)
+    elapsed.textContent=stamp(current)
+    remaining.textContent=duration && left>=0?(knownDuration?'−':'≈ −')+stamp(left):''
+    bar.setAttribute('aria-valuetext',elapsed.textContent)
+    bar.disabled=!validated || failed || reload
     if(!dragging){
-      bar.max=ready?duration:1
-      bar.value=ready?checkpoint():0
+      bar.max=Math.max(duration,current,1)
+      bar.value=current
     }
-    let end=0
-    for(let i=0;ready && i<video.buffered.length;i++){
-      if(video.buffered.start(i)<=+bar.value)end=video.buffered.end(i)
-    }
-    bar.style.setProperty('--buffered',ready?100*end/duration+'%':'0%')
     fill(bar)
-    if(ready && !notice.textContent){
-      const finish=new Date(Date.now()+1000*(duration-bar.value)/video.playbackRate)
+    let end=0
+    const ranges=video.buffered
+    for(let i=0;i<ranges.length;i++){
+      if(ranges.start(i)<=current && current<=ranges.end(i)){end=ranges.end(i);break}
+    }
+    bar.style.setProperty('--buffered',Math.min(100,100*end/bar.max)+'%')
+    if(validated && left>=0 && !notice.textContent){
+      const finish=new Date(Date.now()+1000*left/(video.playbackRate||1))
       notice.dataset.finish='termina a las '+String(finish.getHours()).padStart(2,'0')+':'+String(finish.getMinutes()).padStart(2,'0')
     }else delete notice.dataset.finish
-    elapsed.textContent=ready?stamp(+bar.value):'—'
-    remaining.textContent=ready?'−'+stamp(Math.ceil(duration-bar.value)):'—'
-    bar.setAttribute('aria-valuetext',elapsed.textContent)
   }
   function show(text){
     clearTimeout(hide)
@@ -195,13 +200,13 @@ function createPlayer(save, onClose, adjacent) {
   video.onvolumechange=syncSound
   function persist(){
     const time=checkpoint()
-    if(film && knownDuration && time>=5)
-      save(film.id,{time:resume(time,knownDuration),date:Date.now()})
+    if(film && time>=5 && (knownDuration || (!position && !failed)))
+      save(film.id,{time:knownDuration?resume(time,knownDuration):Math.floor(time),date:Date.now()})
   }
   function checkpoint(){
     if(seekingTo!==null)return seekingTo
-    if(!validated || reload || !video.readyState || video.error)return position
-    return video.currentTime
+    if(reload || !video.readyState || video.error || (!validated && position))return position
+    return Number.isFinite(video.currentTime)?video.currentTime:position
   }
   function cancelSeek(){
     clearTimeout(seekTimer)
@@ -331,6 +336,11 @@ function createPlayer(save, onClose, adjacent) {
     if(!film || !wanted || failed || retry || document.hidden || video.ended)return
     if(parked)return restore()
     const now=performance.now()
+    // Tizen puede omitir loadedmetadata o espaciar los timeupdate.
+    if(!validated && video.readyState && Number.isFinite(video.duration) && video.duration>0){
+      if(seekStart()===false)return
+    }
+    if(!output.hidden && !dragging && now-lastDraw>=450)draw()
     if(seekingTo!==null){
       if(!seekTimer){
         finishSeek()
@@ -339,7 +349,7 @@ function createPlayer(save, onClose, adjacent) {
       return
     }
     if(holding){
-      const target=Math.min(video.duration-video.currentTime,2+2*stalls)
+      const target=Math.min(knownDuration?knownDuration-video.currentTime:Infinity,2+2*stalls)
       if(ahead()>=target || now-holding>=target*1500)run()
       return
     }
@@ -376,14 +386,25 @@ function createPlayer(save, onClose, adjacent) {
     show()
   }
   function seekStart() {
-    if(!film || retry || parked || failed || !video.readyState)return
-    if(!plausibleDuration(film.minutes,video.duration)){
+    if(!film || retry || parked || reload || failed || !video.readyState || video.error)return
+    const duration=video.duration
+    if(!Number.isFinite(duration) || duration<=0)return
+    if(validated){
+      if(plausibleDuration(film.minutes,duration))knownDuration=duration
+      return
+    }
+    if(!plausibleDuration(film.minutes,duration)){
       fail()
       return false
     }
     validated=true
-    video.playbackRate=speeds[speed]
-    knownDuration=video.duration
+    knownDuration=duration
+    if(video.playbackRate!==speeds[speed]){
+      try{video.playbackRate=speeds[speed]}catch{
+        speed=0
+        icon(buttons[index(SPEED)],'velocidad 1×','1×')
+      }
+    }
     if(position>=knownDuration)position=0
     if(position && tv){
       seekingTo=position
@@ -513,12 +534,15 @@ function createPlayer(save, onClose, adjacent) {
     }
     if(k===412)k=37
     if(k===417)k=39
-    if((k===37 || k===39) && knownDuration)seek(checkpoint()+(k===37?-15:15))
+    if((k===37 || k===39) && validated)seek(checkpoint()+(k===37?-15:15))
     show()
   }
-  video.onloadedmetadata=seekStart
+  video.onloadedmetadata=video.ondurationchange=()=>{
+    if(seekStart()!==false && film && !output.hidden)draw()
+  }
   video.onplaying=()=>{
     if(!film || failed || !wanted || holding || retry || parked) return video.pause()
+    if(!validated && seekStart()===false)return
     show()
   }
   video.onpause=()=>{
