@@ -1,4 +1,6 @@
 function createPlayer(save, onClose, adjacent) {
+  const tv=!!window.tizen
+  let seekTimer=null, seekingTo=null, seekSince=0
   const layer = document.querySelector('aside')
   // El marco local nunca recibe HTML ni scripts de los proveedores.
   const doc=layer.querySelector('iframe').contentDocument
@@ -110,6 +112,7 @@ function createPlayer(save, onClose, adjacent) {
     buttons.forEach((b,i)=>b.classList.toggle('selected',cursor===i))
     gain.classList.toggle('editing',editing)
     icon(buttons[3],failed?'reintentar':!wanted?'continuar':'pausar',failed||!wanted?playIcon:pauseIcon)
+    if(seekingTo!==null)text='ir a '+stamp(seekingTo)
     if(parked && wanted)text='sin conexión · se reanudará al volver la red'
     else if(retry)text='reconectando · '+attempts+' de 3'
     else if(holding)text='cargando…'
@@ -145,19 +148,53 @@ function createPlayer(save, onClose, adjacent) {
       save(film.id,{time:resume(time,knownDuration),date:Date.now()})
   }
   function checkpoint(){
+    if(seekingTo!==null)return seekingTo
     if(!validated || reload || !video.readyState || video.error)return position
     return video.currentTime
   }
+  function cancelSeek(){
+    clearTimeout(seekTimer)
+    seekTimer=seekingTo=null
+  }
+  function commitSeek(){
+    seekTimer=null
+    if(!film || seekingTo===null)return
+    seekSince=lastAdvance=performance.now()
+    if(Math.abs(video.currentTime-seekingTo)<.05 && !video.seeking){
+      cancelSeek()
+      return
+    }
+    try{video.currentTime=seekingTo}
+    catch{fail(true)}
+  }
   function seek(seconds){
     frames.reset()
+    cancelSeek()
     position=Math.max(0,Math.min(knownDuration,seconds))
-    if(!validated || reload || !video.readyState || video.error)return
-    lastAdvance=performance.now()
-    video.currentTime=position
-    if(holding)run()
+    if(!validated || reload || video.error)return
+    if(!tv){
+      video.currentTime=position
+      lastAdvance=performance.now()
+      if(holding)run()
+      return
+    }
+    seekingTo=position
+    holding=0
+    seekTimer=setTimeout(commitSeek,300)
   }
+  function finishSeek(){
+    if(seekTimer || seekingTo===null || video.seeking || !film)return
+    if(Math.abs(video.currentTime-seekingTo)>2)return
+    cancelSeek()
+    sampled=position=video.currentTime
+    lastAdvance=performance.now()
+    if(wanted && video.paused && !document.hidden)run()
+    show()
+  }
+  video.onseeked=finishSeek
   function park(){
     position=checkpoint()
+    cancelSeek()
     clearTimeout(retry)
     retry=null
     parked=reload=true
@@ -178,6 +215,7 @@ function createPlayer(save, onClose, adjacent) {
   function fail(transient=false, seconds=checkpoint()) {
     if(!film || failed || retry || parked)return
     position=seconds
+    cancelSeek()
     reload=true
     holding=0
     persist()
@@ -212,6 +250,7 @@ function createPlayer(save, onClose, adjacent) {
   }
   function waiting(){
     if(!film || failed || !wanted || retry || parked)return
+    if(seekingTo!==null)return
     if(navigator.onLine===false && !video.seeking && ahead()<.1)return park()
     if(!holding && video.currentTime!==heldAt && video.currentTime>0 && !video.seeking && !video.paused &&
        video.duration-video.currentTime>4 && ahead()<1){
@@ -237,6 +276,13 @@ function createPlayer(save, onClose, adjacent) {
     if(!film || !wanted || failed || retry || document.hidden || video.ended)return
     if(parked)return restore()
     const now=performance.now()
+    if(seekingTo!==null){
+      if(!seekTimer){
+        finishSeek()
+        if(seekingTo!==null && now-seekSince>(now-lastData<2000?15000:7000))fail(true)
+      }
+      return
+    }
     if(holding){
       const target=Math.min(video.duration-video.currentTime,2+2*stalls)
       if(ahead()>=target || now-holding>=target*1500)run()
@@ -282,7 +328,10 @@ function createPlayer(save, onClose, adjacent) {
     validated=true
     knownDuration=video.duration
     if(position>=knownDuration)position=0
-    if(position)video.currentTime=position
+    if(position && tv){
+      seekingTo=position
+      commitSeek()
+    }else if(position)video.currentTime=position
     lastAdvance=performance.now()
   }
   function run() {
@@ -290,6 +339,7 @@ function createPlayer(save, onClose, adjacent) {
     holding=0
     frames.reset()
     lastAdvance=performance.now()
+    if(seekingTo!==null)seekSince=lastAdvance
     const current=generation
     const promise=video.play()
     if(promise) promise.catch(error=>{
@@ -299,6 +349,7 @@ function createPlayer(save, onClose, adjacent) {
   function open(item, seconds, useBackup=false, reconnect=false) {
     clearTimeout(retry)
     retry=null
+    cancelSeek()
     heldAt=-1
     holding=stable=sampled=0
     validated=false
@@ -319,6 +370,7 @@ function createPlayer(save, onClose, adjacent) {
     layer.querySelector('#now').textContent=item.title
     syncSound()
     position=seconds||0
+    document.body.classList.add('playing')
     layer.hidden=false
     const refresh=reconnect || failed || video.error
     failed=false
@@ -332,12 +384,14 @@ function createPlayer(save, onClose, adjacent) {
   }
   function close() {
     persist()
+    cancelSeek()
     clearTimeout(retry)
     retry=null
     wanted=false
     generation++
     clearTimeout(hide)
     film=null
+    document.body.classList.remove('playing')
     layer.hidden=true
     video.pause()
     video.preload='metadata'
