@@ -76,18 +76,25 @@ article h1{font-size:5.9vw}
 .future .card small{font-size:1vw}
 .future article p{max-width:60vw;display:-webkit-box;-webkit-line-clamp:2;text-align:left}
 .future article h1{max-width:27vw}
-#sheet{position:fixed;top:0;right:0;bottom:0;left:0;background:#09070bd9;backdrop-filter:blur(16px);z-index:4;display:flex;align-items:center;justify-content:center}
-.panel{position:relative;width:84vw;border-radius:2.2vw;background:#211d24;border:1px solid #ffffff40;overflow:hidden;box-shadow:0 2vw 10vw #0009}
-#still{width:44%;height:100%;object-fit:cover}
-.copy{position:relative;padding:3.6vw 3vw 1vw 39vw;background:linear-gradient(90deg,transparent 10%,#211d24 44%);min-height:26vw}
-#filmTitle{font:normal 3.4vw/1.03 Georgia,serif;letter-spacing:-.04em;margin:1.1vw 0}
-#meta{font-size:1vw;letter-spacing:.09em}
-#plot{font-size:1.5vw;line-height:1.45;max-height:15vw;overflow:auto;color:#eee5df}
-#status{margin-top:1.4vw;color:#ffc184;font-size:1.19vw}
-#choices{position:relative;display:flex;justify-content:flex-end;padding:2vw 3vw 3vw;background:linear-gradient(90deg,transparent 10%,#211d24 44%)}
-#choices button{margin-left:1vw;background:#37313b;white-space:nowrap}
+#sheet{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;background:#040409db;z-index:4;display:flex;align-items:center;justify-content:center}
+.panel{position:relative;width:88vw;border-radius:2.3vw;background:#121117;border:1px solid #ffffff40;overflow:hidden;box-shadow:0 2vw 6vw #0009}
+@media(prefers-reduced-motion:no-preference){.panel{animation:riseHud .18s ease-out}}
+#still{left:auto;width:61%;height:100%;object-fit:cover}
+.panel:before{content:'';position:absolute;inset:0;top:0;bottom:0;left:0;right:0;z-index:1;background:linear-gradient(0deg,#101015 1%,transparent 47%),linear-gradient(90deg,#121117 39%,#121117ea 47%,transparent 79%)}
+.copy,#choices{position:relative;z-index:2}
+.copy{padding:3.6vw 0 0 3.6vw;width:50vw;min-height:28vw}
+#filmTitle{font:700 3.6vw/1.04 'Avenir Next',Arial,sans-serif;letter-spacing:-.045em;margin:1vw 0 1.4vw;overflow-wrap:anywhere}
+#meta{font-size:1.06vw;letter-spacing:.08em;line-height:1.45}
+#plot{font-size:1.5vw;line-height:1.44;max-height:10.8vw;overflow:auto;color:#eee9e5;padding-right:1vw;scrollbar-width:thin}
+#status{margin-top:1.5vw;color:#ffcd9c;font-size:1.22vw}
+#choices{display:flex;align-items:center;gap:1vw;padding:2vw 3.6vw 3.4vw}
+#choices button{padding:0 1.32vw;height:4.1vw;font-size:1.27vw;background:linear-gradient(150deg,#ffffff29,#ffffff0a),#202028ad;box-shadow:inset 0 1px 1px #ffffff33;white-space:nowrap}
+#choices svg{margin-right:.6vw;width:1.55vw;height:1.55vw}
+#dislike svg{transform:rotate(180deg)}
 #choices [aria-pressed=true]{background:#ffca94;color:#1f1313}
 #choices #watch{background:#fff3dc;color:#1f1313}
+#watch svg,#choices [aria-pressed=true] svg{fill:currentColor}
+#choices #dismiss{margin-left:auto}
 #choices button:focus{outline-offset:.33vw}
 
 /* televisión */

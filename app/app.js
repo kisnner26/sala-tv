@@ -99,7 +99,7 @@ function refreshSheet(){
   $('#version').textContent=state.original?'original + sub. es':'español'
   $('#version').setAttribute('aria-pressed',!!state.original)
   const queued=f.url?state.later:state.wish
-  $('#queue').textContent=queued?'quitar de mi lista':f.url?'ver después':'guardar estreno'
+  $('#queue span').textContent=queued?'quitar de mi lista':f.url?'ver después':'guardar estreno'
   $('#queue').setAttribute('aria-pressed',!!queued)
   $('#like').setAttribute('aria-pressed',state.rating===1)
   $('#dislike').setAttribute('aria-pressed',state.rating===-1)
@@ -108,17 +108,18 @@ function refreshSheet(){
   if($('#plot').scrollHeight>$('#plot').clientHeight)info.push('subí o bajá para leer')
   $('#status').textContent=info.filter(Boolean).join('  ·  ')
 }
-function openSheet(){
+function openSheet(origin){
   const f=list[index]
-  sheetOrigin=section===7?'rail':$('#more')
+  sheetOrigin=origin
   sheet.hidden=false
+  $('#still').onerror=()=>{$('#still').onerror=null;$('#still').src='icon.png'}
   $('#still').src=f.art || (f.id===208?'wing.jpg':f.id===34?'hero.jpg':'art/'+f.id+'.jpg')
   $('#filmTitle').textContent=f.title
   $('#meta').textContent=[f.year,f.minutes?f.minutes+' min':'',f.director,f.quality,...f.genres.slice(0,2)].filter(Boolean).join(' · ')
   $('#plot').textContent=f.plot
   $('#plot').scrollTop=0
   $('#watch').hidden=!f.url
-  $('#watch').textContent=saved[f.id]?.time?'continuar':'reproducir'
+  $('#watch span').textContent=saved[f.id]?.time?'continuar':'reproducir'
   refreshSheet()
   visible($('#choices'))[0].focus()
 }
@@ -136,9 +137,9 @@ function queue(){
   else refreshSheet()
 }
 $('#later').onclick=$('#queue').onclick=queue
-$('#more').onclick=openSheet
+$('#more').onclick=()=>openSheet($('#more'))
 $('#dismiss').onclick=closeSheet
-$('#watch').onclick=()=>{sheet.hidden=true;play()}
+$('#watch').onclick=()=>{sheet.hidden=true;play(false,sheetOrigin==='rail'?'rail':$('#play'))}
 for(const [selector,value] of [['#like',1],['#dislike',-1]]){
   $(selector).onclick=()=>{
     update({rating:saved[list[index].id]?.rating===value?0:value})
@@ -198,6 +199,9 @@ function makeCard(film,i){
     const card=document.createElement('button')
     card.className='card'
     card.dataset.index=i
+    card.setAttribute('aria-haspopup','dialog')
+    card.onfocus=()=>{index=i;details()}
+    card.onclick=()=>{index=i;openSheet('rail')}
     if(tvMode){
       card.style.gridRow=String(Math.floor(i/5)+1)
       card.style.gridColumn=String(i%5+1)
@@ -209,8 +213,6 @@ function makeCard(film,i){
       card.children[1].textContent=film.title
       card.lastChild.textContent=film.year+' · '+(saved[film.id]?.wish?'guardada':film.director)
       card.setAttribute('aria-pressed',!!saved[film.id]?.wish)
-      card.onfocus=()=>{index=i;details()}
-      card.onclick=()=>{index=i;openSheet()}
       return card
     }
     card.innerHTML='<img alt=""><span></span><u></u>'
@@ -218,8 +220,6 @@ function makeCard(film,i){
     card.firstChild.src=film.art||'art/'+film.id+'.jpg'
     card.children[1].textContent=film.title
     card.lastChild.style.width=Math.min(100,(saved[film.id]?.time||0)/(film.minutes*.6))+'%'
-    card.onfocus=()=>{index=i;details()}
-    card.onclick=()=>{index=i;details();play()}
     return card
 }
 function mountRows(center){
@@ -354,9 +354,9 @@ const playback=createPlayer((id,data)=>update(data,id),()=>{
   index=(index+step+list.length)%list.length
   return {item:edition(list[index]),seconds:saved[list[index].id]?.time}
 })
-function play(restart=false){
+function play(restart=false,origin=$('#play')){
   if(!list[index]?.url)return
-  previous=document.activeElement.classList.contains('card')?'rail':$('#play')
+  previous=origin
   playback.open(edition(list[index]),restart?0:saved[list[index].id]?.time)
 }
 $('#play').onclick=()=>play()
@@ -372,6 +372,7 @@ document.onkeydown=e=>{
     return
   }
   if(!sheet.hidden){
+    if(k===13 && e.repeat){e.preventDefault();return}
     if(back){e.preventDefault();closeSheet()}
     else if(k===9 || (k>=37 && k<=40)){
       e.preventDefault()
