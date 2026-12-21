@@ -1,6 +1,7 @@
 function createPlayer(save, onClose, adjacent) {
   const tv=!!window.tizen
   let seekTimer=null, seekingTo=null, seekSince=0
+  let heldKey=0, lastStep=0
   const layer = document.querySelector('aside')
   // El marco local nunca recibe HTML ni scripts de los proveedores.
   const doc=layer.querySelector('iframe').contentDocument
@@ -249,7 +250,7 @@ function createPlayer(save, onClose, adjacent) {
   layer.onclick=e=>{if(e.target===layer){cursor=-1;editing=false;key(13)}}
   video.onvolumechange=syncSound
   function persist(){
-    const time=checkpoint()
+    const time=heldKey?video.currentTime:checkpoint()
     if(!film || time<5 || (!knownDuration && (position || failed)))return
     const seconds=knownDuration?resume(time,knownDuration):Math.floor(time)
     if(seconds===lastSaved)return
@@ -264,10 +265,12 @@ function createPlayer(save, onClose, adjacent) {
     return Number.isFinite(video.currentTime)?video.currentTime:position
   }
   function cancelSeek(){
+    heldKey=0
     clearTimeout(seekTimer)
     seekTimer=seekingTo=null
   }
   function commitSeek(){
+    heldKey=0
     seekTimer=null
     if(!film || seekingTo===null)return
     seekSince=lastAdvance=performance.now()
@@ -277,7 +280,13 @@ function createPlayer(save, onClose, adjacent) {
     try{video.currentTime=seekingTo}
     catch{fail(true)}
   }
-  function seek(seconds){
+  function releaseKey(code){
+    if(!heldKey || code!==heldKey)return
+    heldKey=0
+    clearTimeout(seekTimer)
+    seekTimer=setTimeout(commitSeek,100)
+  }
+  function seek(seconds,previewKey=0){
     if(!wanted)pauseArt()
     frames.reset()
     cancelSeek()
@@ -291,6 +300,13 @@ function createPlayer(save, onClose, adjacent) {
     }
     seekingTo=position
     holding=0
+    if(previewKey){
+      heldKey=previewKey
+      lastStep=performance.now()
+      // Algunos mandos pierden keyup al salir de la ventana.
+      seekTimer=setTimeout(commitSeek,750)
+      return
+    }
     // Agrupar pulsaciones, con menos espera si el destino ya está en memoria.
     const ranges=video.buffered
     let delay=300
@@ -584,7 +600,7 @@ function createPlayer(save, onClose, adjacent) {
     video.load()
     onClose()
   }
-  function key(k) {
+  function key(k,remote=false) {
     if(!idle.hidden)pauseArt()
     if([8,27,10009,413].includes(k)) return close()
     if(editing && (k===37||k===39))return show(volume(k-38))
@@ -643,7 +659,12 @@ function createPlayer(save, onClose, adjacent) {
     }
     if(k===412)k=37
     if(k===417)k=39
-    if((k===37 || k===39) && validated)seek(checkpoint()+(k===37?-15:15))
+    if((k===37 || k===39) && validated){
+      const preview=tv && remote && !reload && !video.error
+      if(preview && heldKey===k && performance.now()-lastStep<120)return
+      const target=checkpoint()+(k===37?-15:15)
+      seek(Math.min(target,Math.max(0,knownDuration-1)),preview?k:0)
+    }
     show()
   }
   video.onloadedmetadata=video.ondurationchange=()=>{
@@ -694,7 +715,7 @@ function createPlayer(save, onClose, adjacent) {
     events[key]=html[key]
     html[key]=()=>{if(video===html)events[key]()}
   }
-  return {open,key,available,
+  return {open,key,releaseKey,available,
     nativeEnabled:()=>preferNative,
     toggleNative(){
       preferNative=!preferNative

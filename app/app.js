@@ -428,13 +428,16 @@ function play(restart=false,origin=$('#play')){
 $('#play').onclick=()=>play()
 $('#restart').onclick=()=>play(true)
 function move(row,el,delta){(row[row.indexOf(el)+delta]||el).focus()}
+document.addEventListener('keyup',e=>{
+  if(!player.hidden)playback.releaseKey(e.keyCode)
+})
 document.onkeydown=e=>{
   if(!$('#profiles').hidden)return
   const k=e.keyCode, back=[8,27,10009].includes(k)
   if(!player.hidden){
     if(!back && ![13,32,37,38,39,40,413,415,19,10252,412,417,10232,10233,77,187,189,107,109].includes(k))return
     e.preventDefault()
-    if(!e.repeat || k===37 || k===39) playback.key(k)
+    if(!e.repeat || k===37 || k===39) playback.key(k,k===37 || k===39)
     return
   }
   if(!sheet.hidden){
