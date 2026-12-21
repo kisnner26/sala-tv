@@ -65,7 +65,7 @@ function createPlayer(save, onClose, adjacent) {
     if(!tv || document.hidden || !film || failed)return screenSaver(true)
     idleTimer=setTimeout(()=>{
       if(!film || wanted || document.hidden)return
-      idle.style.backgroundImage='linear-gradient(#100d1344,#100d13e6),url("'+(film.art||'art/'+film.id+'.jpg')+'")'
+      idle.style.backgroundImage='linear-gradient(#10101044,#101010e6),url("'+(film.art||'art/'+film.id+'.jpg')+'")'
       idle.textContent=film.title+' · en pausa · '+stamp(checkpoint())
       idle.hidden=false
       output.hidden=true
