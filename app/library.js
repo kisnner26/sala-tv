@@ -13,8 +13,25 @@ if (typeof module !== 'undefined') module.exports = {selectFilms, resume}
 function normalizeTitle(text) {
   return text.toLowerCase().replace(/spider[ -]man/g,'spiderman').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
 }
+// Las fichas del catálogo son estables durante la sesión.
+const searchIndex=new WeakMap()
+function filmMatcher(query=''){
+  const clean=text=>normalizeTitle(text).replace(/[^a-z0-9]+/g,' ').trim()
+  const term=clean(query)
+  if(!term)return ()=>true
+  const words=term.split(' ')
+  return film=>{
+    let text=searchIndex.get(film)
+    if(text===undefined){
+      text=clean([film.title,film.alias,film.local,film.director,film.year,...(film.genres||[])].join(' '))
+      searchIndex.set(film,text)
+    }
+    return words.every(word=>text.includes(word))
+  }
+}
 function browse(source, saved, section, filters = {}) {
   const {genre, query = '', order, duration, unseen} = filters
+  const matches=filmMatcher(query)
   const items = selectFilms(source, saved, section).filter(f =>
     (section !== 3 || saved[f.id]?.date) &&
     (!genre || f.genres.includes(genre)) &&
@@ -22,7 +39,7 @@ function browse(source, saved, section, filters = {}) {
     (!filters.recent || f.year >= 2023) &&
     (!duration || [true,f.minutes <= 90,f.minutes > 90,!f.short,!!f.short][duration]) &&
     (!unseen || !saved[f.id]?.date) &&
-    normalizeTitle([f.title,f.alias,f.local].join(" ")).includes(normalizeTitle(query.trim())))
+    matches(f))
   if(section === 3) return items.sort((a,b)=>saved[b.id].date-saved[a.id].date)
   if(order === 1) items.sort((a,b)=>a.title.localeCompare(b.title,'es'))
   if(order === 2) items.sort((a,b)=>b.year-a.year)

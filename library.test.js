@@ -74,3 +74,9 @@ const spiders = query => browse(catalog,{},4,{query}).map(f=>f.id)
 assert.ok(spiders('spiderman').length>=10)
 assert.deepEqual(spiders('spider-man'),spiders('spiderman'))
 assert.deepEqual(spiders('spider man'),spiders('spiderman'))
+
+const searchFilm={title:'el jardín: otra vida',director:'maría pérez',year:2025,genres:['ficción']}
+for(const query of ['2025 jardin','PEREZ ficción','otra   jardín','jardín otra','maría 2025']){
+  assert.deepEqual(browse([searchFilm],{},5,{query}),[searchFilm])
+}
+assert.deepEqual(browse([searchFilm],{},5,{query:'jardín 2024'}),[])
