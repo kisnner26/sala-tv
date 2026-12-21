@@ -222,8 +222,7 @@ function createPlayer(save, onClose, adjacent) {
     if(!film || time<5 || (!knownDuration && (position || failed)))return
     const seconds=knownDuration?resume(time,knownDuration):Math.floor(time)
     if(seconds===lastSaved)return
-    save(film.id,{time:seconds,date:Date.now()})
-    lastSaved=seconds
+    if(save(film.id,{time:seconds,date:Date.now()})!==false)lastSaved=seconds
   }
   function checkpoint(){
     if(seekingTo!==null)return seekingTo

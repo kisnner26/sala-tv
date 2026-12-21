@@ -36,6 +36,27 @@ const {pathToFileURL}=require('node:url')
     await p.waitForSelector('#profiles',{state:'hidden'})
     assert.ok(await p.evaluate(()=>saved[films[0].id].favorite))
     assert.equal(await p.locator('#people img').count(),1)
-    console.log('perfiles correctos')
+    await p.evaluate(()=>{
+      const original=Storage.prototype.setItem
+      Storage.prototype.setItem=function(){
+        Storage.prototype.setItem=original
+        throw new DOMException('lleno','QuotaExceededError')
+      }
+    })
+    await click('#later')
+    assert.ok(await p.isVisible('#storageWarning'))
+    await click('#people')
+    await click('.users button:nth-child(2)')
+    await p.waitForSelector('#profiles',{state:'hidden'})
+    assert.ok(await p.isHidden('#storageWarning'))
+    assert.equal(await p.locator('#later').getAttribute('aria-pressed'),'false')
+    await click('#people')
+    await click('.users button')
+    await p.fill(pin,'0012')
+    await key('Enter')
+    await p.waitForSelector('#profiles',{state:'hidden'})
+    assert.ok(await p.isHidden('#storageWarning'))
+    assert.ok(await p.evaluate(()=>account.read(profileId)[films[0].id].later))
+    console.log('perfiles y recuperación del guardado correctos')
   }finally{await browser.close()}
 })()

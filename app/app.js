@@ -61,9 +61,23 @@ const options = {
 let section=0, index=0, list=films, saved={}, filters={}, previous, opener
 const account=localAccount(localStorage)
 let profileId
+const pendingHistory=new Map()
+const storageWarning=$('#storageWarning')
+function writeHistory(){
+  try{
+    account.write(profileId,saved)
+    pendingHistory.delete(profileId)
+    storageWarning.hidden=true
+    return true
+  }catch{
+    pendingHistory.set(profileId,saved)
+    storageWarning.hidden=false
+    return false
+  }
+}
 function update(data,id=list[index].id) {
   saved[id]=Object.assign({},saved[id],data)
-  try {account.write(profileId,saved)} catch {}
+  return writeHistory()
 }
 const grid=()=>[4,5,7].includes(section)
 function selection(){
@@ -482,7 +496,9 @@ tick()
 setInterval(tick,10000)
 profileScreen(account,id=>{
   profileId=id
-  saved=account.read(id)
+  saved=pendingHistory.get(id)||account.read(id)
+  storageWarning.hidden=true
+  if(pendingHistory.has(id))writeHistory()
   promoteWishes(films,saved,Date.now())
   tabs[0].click()
 })

@@ -148,6 +148,8 @@ article button[aria-label]:focus:after{content:attr(aria-label);position:absolut
 .grid article button[aria-label]:focus:after{left:auto;right:0;transform:none}
 body.future:before{background:radial-gradient(ellipse at top right,#473047,#11111c 68%)}
 
+#storageWarning{position:fixed;top:3vh;left:50%;transform:translateX(-50%);z-index:6;max-width:75vw;width:max-content;text-align:center;padding:.8vw 1.4vw;background:#241b19fa;color:#ffd2a8;border:1px solid #ffc18480;border-radius:2vw;font-size:1.26vw;pointer-events:none}
+
 /* reproducción */
 #controls{position:absolute;bottom:0;left:0;width:100%;padding:8vw 5vw 3vw;color:#fffaf4;user-select:none;
 background:linear-gradient(transparent,#05050bab 40%,#050509e6);transition:opacity .18s ease-out,transform .22s cubic-bezier(.2,.8,.2,1)}
