@@ -86,6 +86,10 @@ article h1{font-size:5.9vw}
 #filmTitle{font:700 3.6vw/1.04 'Avenir Next',Arial,sans-serif;letter-spacing:-.045em;margin:1vw 0 1.4vw;overflow-wrap:anywhere}
 #meta{font-size:1.06vw;letter-spacing:.08em;line-height:1.45}
 #plot{font-size:1.5vw;line-height:1.44;max-height:10.8vw;overflow:auto;color:#eee9e5;padding-right:1vw;scrollbar-width:thin}
+#watched{display:flex;align-items:center;gap:1vw;margin-top:1.35vw;font-size:1.23vw;font-variant-numeric:tabular-nums}
+#watched div{width:17vw;background:#ffffff33;border-radius:2vw;overflow:hidden}
+#watched i{display:block;background:#ffc184;height:.36vw}
+#choices #startOver:not([hidden])~button,#choices #startOver{padding-inline:.8vw}
 #status{margin-top:1.5vw;color:#ffcd9c;font-size:1.22vw}
 #choices{display:flex;align-items:center;gap:1vw;padding:2vw 3.6vw 3.4vw}
 #choices button{padding:0 1.32vw;height:4.1vw;font-size:1.27vw;background:linear-gradient(150deg,#ffffff29,#ffffff0a),#202028ad;box-shadow:inset 0 1px 1px #ffffff33;white-space:nowrap}

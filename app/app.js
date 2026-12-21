@@ -99,7 +99,7 @@ function refreshSheet(){
   $('#version').textContent=state.original?'original + sub. es':'español'
   $('#version').setAttribute('aria-pressed',!!state.original)
   const queued=f.url?state.later:state.wish
-  $('#queue span').textContent=queued?'quitar de mi lista':f.url?'ver después':'guardar estreno'
+  $('#queue span').textContent=queued?'quitar de lista':f.url?'ver después':'guardar estreno'
   $('#queue').setAttribute('aria-pressed',!!queued)
   $('#like').setAttribute('aria-pressed',state.rating===1)
   $('#dislike').setAttribute('aria-pressed',state.rating===-1)
@@ -119,7 +119,14 @@ function openSheet(origin){
   $('#plot').textContent=f.plot
   $('#plot').scrollTop=0
   $('#watch').hidden=!f.url
-  $('#watch span').textContent=saved[f.id]?.time?'continuar':'reproducir'
+  const progress=f.url && saved[f.id]?.time
+  $('#watch span').textContent=progress?'continuar':'reproducir'
+  $('#watched').hidden=$('#startOver').hidden=!progress
+  if(progress){
+    const minutes=Math.ceil(f.minutes-progress/60)
+    $('#watched i').style.width=Math.min(100,progress/(f.minutes*.6))+'%'
+    $('#watched span').textContent=clock(progress)+(minutes>0?' · ≈ '+minutes+' min restantes':'')
+  }
   refreshSheet()
   visible($('#choices'))[0].focus()
 }
@@ -140,14 +147,23 @@ function queue(){
 $('#later').onclick=$('#queue').onclick=queue
 $('#more').onclick=()=>openSheet($('#more'))
 $('#dismiss').onclick=closeSheet
-$('#watch').onclick=()=>{sheet.hidden=true;play(false,sheetOrigin==='rail'?'rail':$('#play'))}
+function playFromSheet(restart){
+  sheet.hidden=true
+  play(restart,sheetOrigin==='rail'?'rail':$('#play'))
+}
+$('#watch').onclick=()=>playFromSheet(false)
+$('#startOver').onclick=()=>playFromSheet(true)
 for(const [selector,value] of [['#like',1],['#dislike',-1]]){
   $(selector).onclick=()=>{
     update({rating:saved[list[index].id]?.rating===value?0:value})
     refreshSheet()
   }
 }
-function clock(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
+function clock(s){
+  const pad=value=>String(Math.floor(value)).padStart(2,'0')
+  const minutes=Math.floor(s/60)
+  return (minutes>=60?Math.floor(minutes/60)+':'+pad(minutes%60):minutes)+':'+pad(s%60)
+}
 let artTimer
 function details(){
   rail.querySelector('.current')?.classList.remove('current')
