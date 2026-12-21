@@ -83,6 +83,77 @@ try{
   })
 }
 let profileId
+// La vista previa no modifica el perfil hasta pulsar guardar.
+const preferences=$('#preferences')
+const looks=[
+  ['glass','cristal',['líquido','transparente','ahumado']],
+  ['scene','fondo',['cine','oscuro','monocromo']],
+  ['reading','texto',['normal','grande']],
+  ['covers','portadas',['con título','solo imagen','título al pie']],
+  ['motion','movimiento',['suave','reducido']],
+  ['clock','reloj',['visible','oculto']]
+]
+function applyLook(values){
+  for(const [key,,labels] of looks){
+    const i=labels.indexOf(values[key])
+    document.body.dataset[key]=String(Math.max(0,i))
+  }
+}
+$('#style').onclick=()=>{
+  const original=account.appearance(profileId)
+  let draft={...original}
+  const rows=$('#lookRows')
+  rows.textContent=''
+  preferences.hidden=false
+  $('#lookError').textContent=''
+  function preview(){
+    applyLook(draft)
+    looks.forEach(([key,,labels],i)=>{
+      rows.children[i].querySelector('span').textContent=labels[document.body.dataset[key]]
+    })
+  }
+  const change=(i,step)=>{
+    const [key,,labels]=looks[i]
+    draft[key]=labels[(Number(document.body.dataset[key])+step+labels.length)%labels.length]
+    preview()
+  }
+  looks.forEach(([,title],i)=>{
+    const row=document.createElement('button')
+    row.append(title,document.createElement('span'))
+    row.onclick=()=>change(i,1)
+    rows.appendChild(row)
+  })
+  const close=values=>{
+    applyLook(values)
+    preferences.hidden=true
+    $('#style').focus()
+  }
+  $('#lookDefault').onclick=()=>{draft={};preview()}
+  $('#lookCancel').onclick=()=>close(original)
+  $('#lookSave').onclick=()=>{
+    try{close(account.appearance(profileId,draft))}
+    catch{$('#lookError').textContent='no se pudo guardar el cambio en este dispositivo'}
+  }
+  const items=Array.from(preferences.querySelectorAll('button'))
+  preferences.onkeydown=e=>{
+    const k=e.keyCode,i=items.indexOf(e.target)
+    if(![8,9,27,37,38,39,40,10009].includes(k))return
+    e.preventDefault()
+    e.stopPropagation()
+    if([8,27,10009].includes(k))return close(original)
+    const step=k===37||k===38||e.shiftKey?-1:1
+    if(k===9)return items[(i+step+items.length)%items.length].focus()
+    if(k===37||k===39){
+      if(i<looks.length)return change(i,step)
+      return move(items.slice(looks.length),e.target,step)
+    }
+    if(i>=looks.length)return rows.lastChild.focus()
+    if(i===looks.length-1 && step===1)return $('#lookSave').focus()
+    move(items,e.target,step)
+  }
+  preview()
+  rows.firstChild.focus()
+}
 const pendingHistory=new Map()
 const storageWarning=$('#storageWarning')
 function writeHistory(){
@@ -455,7 +526,7 @@ document.addEventListener('keyup',e=>{
   if(!player.hidden)playback.releaseKey(e.keyCode)
 })
 document.onkeydown=e=>{
-  if(!$('#profiles').hidden)return
+  if(!$('#profiles').hidden || !preferences.hidden)return
   const k=e.keyCode, back=[8,27,10009].includes(k)
   if(!player.hidden){
     if(!back && ![13,32,37,38,39,40,413,415,19,10252,412,417,10232,10233,77,187,189,107,109].includes(k))return
@@ -552,6 +623,7 @@ setInterval(tick,10000)
 if(temporary)storageWarning.textContent='sesión temporal · tus cambios se perderán al cerrar sala'
 profileScreen(account,id=>{
   profileId=id
+  applyLook(account.appearance(id))
   storageWarning.hidden=!temporary
   try{
     saved=pendingHistory.get(id)||account.read(id)

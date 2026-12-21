@@ -16,6 +16,7 @@
 <button data-tab="7" aria-label="próximas"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5H20V21H4ZM8 3V7M16 3V7M4 10H20M8 15H12"/></svg><span>próximas</span></button>
 <button id="library" aria-label="mi biblioteca"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3H19V21L12 16L5 21Z"/></svg><span>mi biblioteca</span></button>
 <button id="people" aria-label="perfiles"></button>
+<button id="style" aria-label="personalizar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7H7M13 7H21M3 17H12M18 17H21"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span>personalizar</span></button>
 <button id="device" aria-label="información"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 11V16M12 7V7.5"/></svg><span>información</span></button>
 <button id="returnNav" aria-label="volver"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4M11 5L4 12L11 19"/></svg><span>volver</span></button>
 <button data-tab="1" aria-label="seguir viendo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M10 8L16 12L10 16Z"/></svg><span>seguir viendo</span></button>
@@ -37,6 +38,19 @@
 </article>
 <section><h2></h2><em></em><div id="rail"></div></section>
 </main>
+<div id="preferences" hidden role="dialog" aria-modal="true" aria-labelledby="lookTitle">
+  <div class="lensPanel">
+    <small>vista previa</small>
+    <h2 id="lookTitle">personalizar</h2>
+    <div id="lookRows"></div>
+    <div id="lookError" role="alert"></div>
+    <div class="lookActions">
+      <button id="lookDefault">restablecer</button>
+      <button id="lookCancel">cancelar</button>
+      <button id="lookSave">guardar</button>
+    </div>
+  </div>
+</div>
 <div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="filmTitle" aria-describedby="plot">
 <div class="panel">
 <img alt="" id="still">
