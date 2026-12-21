@@ -80,3 +80,4 @@ for(const query of ['2025 jardin','PEREZ ficción','otra   jardín','jardín otr
   assert.deepEqual(browse([searchFilm],{},5,{query}),[searchFilm])
 }
 assert.deepEqual(browse([searchFilm],{},5,{query:'jardín 2024'}),[])
+assert.equal(recommend(sample,[],{1:{rating:-1}}).at(-1).reason,'para descubrir')

@@ -72,7 +72,7 @@ function recommend(catalog, upcoming, saved, now=Date.now()) {
   const pool=catalog.filter(f=>!saved[f.id]?.rating && !saved[f.id]?.date && !saved[f.id]?.favorite).map(f=>{
     const best=f.genres.slice().sort((a,b)=>(weights.get(b)||0)-(weights.get(a)||0))[0]
     const score=(weights.get(best)||0)
-    return {...f,score,best,reason:score?'por tu interés en '+best:'para descubrir'}
+    return {...f,score,best,reason:score>0?'por tu interés en '+best:'para descubrir'}
   })
   const picks=[], counts=new Map()
   while(pool.length && picks.length<30){
