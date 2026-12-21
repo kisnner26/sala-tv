@@ -8,7 +8,15 @@ flechas para navegar, ok para reproducir o pausar, izquierda y derecha para salt
 
 ![ficha de sala](ficha.jpg)
 
-en ficha podés leer la sinopsis, guardar para después y marcar me gusta o no me gusta. los datos quedan en el dispositivo. el icono de desarrollo está en app/icon.png y su diseño editable en design/sala.svg.
+la ficha ocupa toda la pantalla. si hay duración disponible, calcula a qué hora terminarías desde tu progreso actual. usá arriba y abajo para recorrer sinopsis largas. podés guardar para después y marcar me gusta o no me gusta. los datos quedan en el dispositivo. el icono de desarrollo está en app/icon.png y su diseño editable en design/sala.svg.
+
+## personalizar
+
+![vista previa del perfil](personalizar.jpg)
+
+desde la barra lateral elegí personalizar. arriba y abajo recorren las opciones. con izquierda y derecha cambiás el cristal, el fondo, el tamaño del texto, las portadas, el movimiento y el reloj. guardar aplica la vista al perfil actual. atrás descarta la vista previa. para volver al diseño original elegí restablecer y después guardar.
+
+probá la vista previa y la navegación con `node tests/appearance.cjs`.
 
 ## perfiles
 
