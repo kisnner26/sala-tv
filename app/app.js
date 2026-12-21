@@ -22,7 +22,17 @@ device.onclick=()=>{
     'tizen · '+readDevice(()=>tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version'))
   ]:['vista previa en navegador']
   lines.push('sala 1.8.1 · '+films.length+' películas', 'ok reproduce o pausa · atrás vuelve', 'izquierda y derecha saltan 15 segundos')
+  const report=playback.diagnostics()
+  if(report)lines.push(report)
   panel.textContent=lines.join('\n')
+  if(playback.available()){
+    const engine=document.createElement('button')
+    engine.id='engine'
+    const label=()=>{engine.textContent='reproductor · '+(playback.nativeEnabled()?'samsung avplay':'web')}
+    label()
+    engine.onclick=()=>{playback.toggleNative();label()}
+    panel.appendChild(engine)
+  }
   const close=document.createElement('button')
   close.textContent='volver'
   close.onclick=()=>{menu.hidden=true;device.focus()}
@@ -449,7 +459,8 @@ document.onkeydown=e=>{
     if(back){e.preventDefault();menu.hidden=true;opener.focus()}
     if(k>=37 && k<=40){
       e.preventDefault()
-      move(visible(menu),el,[-1,-3,1,3][k-37])
+      if(el.closest('.info'))move(Array.from(menu.querySelectorAll('button')),el,k===37||k===38?-1:1)
+      else move(visible(menu),el,[-1,-3,1,3][k-37])
     }
     return
   }

@@ -222,3 +222,6 @@ main::-webkit-scrollbar-thumb,#rail::-webkit-scrollbar-thumb{background:#ffc1848
 #pauseArt{position:absolute;inset:0;background:#15121a center/cover no-repeat;pointer-events:none;overflow:hidden;font-size:2.3vw;text-shadow:0 2px 8px #000}
 #pauseArt:not([hidden]){display:flex;align-items:center;justify-content:center;text-align:center;padding:8vw;animation:pausePan 45s ease-in-out infinite alternate}
 @keyframes pausePan{from{transform:scale(1.06) translate(-2%,-2%)}to{transform:scale(1.1) translate(3%,3%)}}
+body.native,body.native aside{background:transparent}
+body.native aside object{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.tv #pauseArt:not([hidden]){animation:none}

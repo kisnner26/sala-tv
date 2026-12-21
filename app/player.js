@@ -4,7 +4,38 @@ function createPlayer(save, onClose, adjacent) {
   const layer = document.querySelector('aside')
   // El marco local nunca recibe HTML ni scripts de los proveedores.
   const doc=layer.querySelector('iframe').contentDocument
-  const video=doc.createElement('video')
+  const html=doc.createElement('video')
+  let video=html, surface, preferNative=false, fallbackUsed=false
+  let stats=null, resumeBuffer=8
+  const events={}
+  function available(){
+    try{return tv && typeof window.webapis?.avplay?.prepareAsync==='function'}catch{return false}
+  }
+  try{preferNative=tv && localStorage.getItem('sala.avplay')==='1'}catch{}
+  function releaseNative(){
+    if(video===html)return
+    video.dispose()
+    video=html
+    surface.remove()
+    layer.querySelector('iframe').hidden=false
+    document.body.classList.remove('native')
+  }
+  function startNative(url){
+    if(html.src){
+      html.pause()
+      html.removeAttribute('src')
+      html.load()
+    }
+    video=nativeMedia(window.webapis.avplay,events,resumeBuffer)
+    surface=document.createElement('object')
+    surface.type='application/avplayer'
+    surface.tabIndex=-1
+    surface.setAttribute('aria-hidden','true')
+    layer.prepend(surface)
+    document.body.classList.add('native')
+    layer.querySelector('iframe').hidden=true
+    video.start(url)
+  }
   video.playsInline=true
   video.preload='metadata'
   video.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:contain'
@@ -310,6 +341,10 @@ function createPlayer(save, onClose, adjacent) {
     holding=0
     persist()
     if(wanted && navigator.onLine===false)return park()
+    if(wanted && video!==html){
+      fallbackUsed=true
+      return open(film,seconds,backup,true)
+    }
     if(wanted && film.fallback && !backup){
       return open(film,seconds,true,true)
     }
@@ -343,6 +378,11 @@ function createPlayer(save, onClose, adjacent) {
   function waiting(){
     if(!film || failed || !wanted || retry || parked)return
     if(seekingTo!==null)return
+    if(validated && stats?.first!=null && !stats.waiting && !video.seeking){
+      stats.waiting=true
+      stats.stalls++
+    }
+    if(video!==html)return navigator.onLine===false?park():show('cargando…')
     if(navigator.onLine===false && !video.seeking && ahead()<.1)return park()
     if(!holding && video.currentTime!==heldAt && video.currentTime>0 && !video.seeking && !video.paused &&
        video.duration-video.currentTime>4 && ahead()<1){
@@ -477,6 +517,14 @@ function createPlayer(save, onClose, adjacent) {
     })
   }
   function open(item, seconds, useBackup=false, reconnect=false) {
+    releaseNative()
+    if(!reconnect){
+      // Ajustar la reserva de la siguiente película según los cortes de la sesión.
+      if(stats?.stalls)resumeBuffer=Math.min(14,resumeBuffer+2)
+      else if(stats?.first!=null && performance.now()-stats.start>120000)resumeBuffer=Math.max(6,resumeBuffer-2)
+      fallbackUsed=false
+      stats={start:performance.now(),first:null,stalls:0,waiting:false,reloads:0,engine:'web'}
+    }else stats.reloads++
     clearTimeout(retry)
     retry=null
     cancelSeek()
@@ -507,7 +555,10 @@ function createPlayer(save, onClose, adjacent) {
     failed=false
     try {
       const url=streamURL(backup?item.fallback:item.url)
-      if(refresh || video.src!==url) video.src=url
+      const native=preferNative && available() && !fallbackUsed && speed===0
+      stats.engine=native?'avplay':'web'
+      if(native)startNative(url)
+      else if(refresh || video.src!==url) video.src=url
       else if(video.readyState && seekStart()===false)return
       show('cargando…')
       run()
@@ -526,6 +577,7 @@ function createPlayer(save, onClose, adjacent) {
     film=null
     document.body.classList.remove('playing')
     layer.hidden=true
+    releaseNative()
     video.pause()
     video.preload='metadata'
     video.removeAttribute('src')
@@ -569,10 +621,15 @@ function createPlayer(save, onClose, adjacent) {
     }
     if(k===SPEED){
       const next=(speed+1)%speeds.length
-      try{video.playbackRate=speeds[next]}catch{return show('velocidad no disponible')}
+      if(video!==html && !wanted)return show('reanudá para cambiar la velocidad')
+      if(video===html)try{video.playbackRate=speeds[next]}catch{return show('velocidad no disponible')}
       speed=next
       const label=String(speeds[speed]).replace('.',',')+'×'
       icon(buttons[index(SPEED)],'velocidad '+label,label)
+      if(video!==html){
+        fallbackUsed=true
+        return open(film,checkpoint(),backup,true)
+      }
       return show()
     }
     if([13,32,10252,415,19].includes(k)){
@@ -595,6 +652,8 @@ function createPlayer(save, onClose, adjacent) {
   video.onplaying=()=>{
     if(!film || failed || !wanted || holding || retry || parked || reload) return video.pause()
     if(!validated && seekStart()===false)return
+    stats.waiting=false
+    if(stats.first===null)stats.first=performance.now()-stats.start
     show()
   }
   video.onpause=()=>{
@@ -608,6 +667,7 @@ function createPlayer(save, onClose, adjacent) {
     if(!film || retry || failed || parked || reload)return
     // Un error en pausa no debe iniciar una carga ni perder el punto elegido.
     if(!wanted){
+      if(video!==html)fallbackUsed=true
       position=checkpoint()
       cancelSeek()
       reload=true
@@ -628,7 +688,25 @@ function createPlayer(save, onClose, adjacent) {
   }
   window.addEventListener('pagehide',()=>{persist();clearIdle();screenSaver(true)})
   window.addEventListener('pageshow',()=>{if(film && !wanted)show()})
-  return {open,key,prepare(item){
+  // Ignorar eventos residuales del elemento web mientras AVPlay está activo.
+  for(const name of ['volumechange','seeked','progress','seeking','loadedmetadata','durationchange','playing','pause','timeupdate','waiting','error','ended']){
+    const key='on'+name
+    events[key]=html[key]
+    html[key]=()=>{if(video===html)events[key]()}
+  }
+  return {open,key,available,
+    nativeEnabled:()=>preferNative,
+    toggleNative(){
+      preferNative=!preferNative
+      try{localStorage.setItem('sala.avplay',preferNative?'1':'0')}catch{}
+      return preferNative
+    },
+    diagnostics(){
+      if(!stats)return ''
+      const start=stats.first===null?'sin inicio':(stats.first/1000).toFixed(1)+' s'
+      return 'última sesión · '+stats.engine+' · inicio '+start+' · cortes '+stats.stalls+' · recargas '+stats.reloads
+    },
+    prepare(item){
     clearTimeout(warm)
     warm=setTimeout(()=>{
       if(!film && item && !document.hidden && video.src!==item.url)
