@@ -163,8 +163,9 @@ function openSheet(origin){
   $('#watch').hidden=!f.url
   const progress=f.url && saved[f.id]?.time
   const remaining=f.minutes*60-(progress||0)
+  $('#finish').dataset.seconds=remaining
   $('#finish').hidden=!f.url || !(remaining>0)
-  if(remaining>0)$('#finish span').textContent='termina a las '+new Date(Date.now()+remaining*1000).toTimeString().slice(0,5)
+  tick()
   $('#watch span').textContent=progress?'continuar':'reproducir'
   $('#watched').hidden=$('#startOver').hidden=!progress
   if(progress){
@@ -539,7 +540,13 @@ document.onkeydown=e=>{
 if(window.tizen) for(const key of ['MediaPlayPause','MediaPlay','MediaPause','MediaStop','MediaTrackPrevious','MediaTrackNext','MediaRewind','MediaFastForward']){
   try{tizen.tvinputdevice.registerKey(key)}catch{}
 }
-function tick(){ $('time').textContent=new Date().toTimeString().slice(0,5) }
+function tick(){
+  const now=Date.now()
+  $('time').textContent=new Date(now).toTimeString().slice(0,5)
+  if(sheet.hidden || $('#finish').hidden)return
+  const end=now+Number($('#finish').dataset.seconds)*1000
+  $('#finish span').textContent='termina a las '+new Date(end).toTimeString().slice(0,5)
+}
 tick()
 setInterval(tick,10000)
 if(temporary)storageWarning.textContent='sesión temporal · tus cambios se perderán al cerrar sala'
