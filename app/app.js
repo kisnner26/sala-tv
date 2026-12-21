@@ -21,7 +21,7 @@ device.onclick=()=>{
     'plataforma · '+readDevice(()=>webapis.productinfo.getModelCode()),
     'tizen · '+readDevice(()=>tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version'))
   ]:['vista previa en navegador']
-  lines.push('sala 1.6 · '+films.length+' películas', 'ok reproduce o pausa · atrás vuelve', 'izquierda y derecha saltan 15 segundos')
+  lines.push('sala 1.7 · '+films.length+' películas', 'ok reproduce o pausa · atrás vuelve', 'izquierda y derecha saltan 15 segundos')
   panel.textContent=lines.join('\n')
   const close=document.createElement('button')
   close.textContent='volver'
