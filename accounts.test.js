@@ -26,3 +26,32 @@ test('historial heredado, bloqueo, edición y aislamiento',async()=>{
   assert.deepEqual(a.read(other),{test:true})
   assert.throws(()=>a.remove(other))
 })
+
+test('una sesión desactualizada no reemplaza perfiles ni progreso',async()=>{
+  const data=new Map()
+  const storage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)}
+  const a=account(storage)
+  const id=await a.put({name:'cine'})
+  a.read(id)
+  const b=account(storage)
+  await b.unlock(id)
+  b.read(id)
+  b.write(id,{1:{time:64}})
+  assert.throws(()=>a.write(id,{}))
+  assert.equal(a.read(id)[1].time,64)
+  await b.put({id,name:'otro'})
+  await assert.rejects(a.put({id,name:'anterior'}))
+  assert.throws(()=>a.write(id,{}))
+})
+
+test('un historial dañado se conserva intacto',async()=>{
+  const data=new Map([['sala','{']])
+  const storage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)}
+  const a=account(storage)
+  const id=await a.put({name:'cine'})
+  assert.throws(()=>a.read(id))
+  assert.throws(()=>a.write(id,{}))
+  assert.equal(data.get('sala'),'{')
+  data.set('sala.profiles','[{"id":"first","name":"cine","salt":"1"}]')
+  assert.throws(()=>account(storage))
+})
