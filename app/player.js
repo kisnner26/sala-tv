@@ -13,6 +13,35 @@ function createPlayer(save, onClose, adjacent) {
   doc.head.appendChild(mediaStyle)
   doc.body.appendChild(video)
   const output=layer.querySelector('#controls')
+  const idle=document.createElement('div')
+  idle.id='pauseArt'
+  idle.hidden=true
+  layer.insertBefore(idle,output)
+  let idleTimer, saverTimer
+  function screenSaver(enabled){
+    if(!tv)return
+    try{window.webapis?.appcommon?.setScreenSaver(enabled?1:0,()=>{},()=>{})}catch{}
+  }
+  function clearIdle(){
+    clearTimeout(idleTimer)
+    clearTimeout(saverTimer)
+    idle.hidden=true
+    idle.style.backgroundImage=''
+  }
+  function pauseArt(){
+    clearIdle()
+    if(!tv || document.hidden || !film || failed)return screenSaver(true)
+    idleTimer=setTimeout(()=>{
+      if(!film || wanted || document.hidden)return
+      idle.style.backgroundImage='linear-gradient(#100d1344,#100d13e6),url("'+(film.art||'art/'+film.id+'.jpg')+'")'
+      idle.textContent=film.title+' · en pausa · '+stamp(checkpoint())
+      idle.hidden=false
+      output.hidden=true
+      cursor=-1
+      editing=false
+    },20000)
+    saverTimer=setTimeout(()=>screenSaver(true),15*60000)
+  }
   const strip=layer.querySelector('#transport')
   const bar=layer.querySelector('#timeline')
   const gain=layer.querySelector('#gain')
@@ -168,6 +197,7 @@ function createPlayer(save, onClose, adjacent) {
     catch{fail(true)}
   }
   function seek(seconds){
+    if(!wanted)pauseArt()
     frames.reset()
     cancelSeek()
     position=Math.max(0,Math.min(knownDuration,seconds))
@@ -197,6 +227,7 @@ function createPlayer(save, onClose, adjacent) {
     cancelSeek()
     clearTimeout(retry)
     retry=null
+    screenSaver(true)
     parked=reload=true
     holding=0
     generation++
@@ -236,6 +267,8 @@ function createPlayer(save, onClose, adjacent) {
       show()
       return
     }
+    clearIdle()
+    screenSaver(true)
     wanted=false
     failed=true
     video.pause()
@@ -311,6 +344,7 @@ function createPlayer(save, onClose, adjacent) {
     }
   },500)
   function pause(){
+    pauseArt()
     wanted=false
     holding=0
     clearTimeout(retry)
@@ -335,6 +369,8 @@ function createPlayer(save, onClose, adjacent) {
     lastAdvance=performance.now()
   }
   function run() {
+    clearIdle()
+    screenSaver(false)
     wanted=true
     holding=0
     frames.reset()
@@ -383,6 +419,8 @@ function createPlayer(save, onClose, adjacent) {
     } catch { fail() }
   }
   function close() {
+    clearIdle()
+    screenSaver(true)
     persist()
     cancelSeek()
     clearTimeout(retry)
@@ -400,6 +438,7 @@ function createPlayer(save, onClose, adjacent) {
     onClose()
   }
   function key(k) {
+    if(!idle.hidden)pauseArt()
     if([8,27,10009,413].includes(k)) return close()
     if(editing && (k===37||k===39))return show(volume(k-38))
     if(cursor===7 && k===13){editing=!editing;return show()}
@@ -458,8 +497,13 @@ function createPlayer(save, onClose, adjacent) {
   video.onerror=()=>{if(video.error)mediaFailure()}
   video.onended=()=>{if(film && video.ended && !reload)close()}
   setInterval(()=>{if(wanted && !reload && !holding)persist()},5000)
-  document.onvisibilitychange=()=>{if(document.hidden && film) pause()}
-  window.addEventListener('pagehide',persist)
+  document.onvisibilitychange=()=>{
+    if(!film)return
+    if(document.hidden)pause()
+    else if(!wanted){pauseArt();show()}
+  }
+  window.addEventListener('pagehide',()=>{persist();clearIdle();screenSaver(true)})
+  window.addEventListener('pageshow',()=>{if(film && !wanted)show()})
   return {open,key,prepare(item){
     clearTimeout(warm)
     warm=setTimeout(()=>{
