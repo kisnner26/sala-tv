@@ -69,11 +69,11 @@ const grid=()=>[4,5,7].includes(section)
 function selection(){
   if(section===6)return recommend(films,upcoming,saved)
   if(section!==7)return browse(films,saved,section,grid()?filters:{})
-  const term=normalizeTitle((filters.query||'').trim())
+  const matches=filmMatcher(filters.query)
   return upcoming.filter(f=>
     (!filters.wish || saved[f.id]?.wish) &&
     (!filters.year || filters.year===f.year) &&
-    normalizeTitle([f.title,f.local,f.alias,f.director].join(' ')).includes(term))
+    matches(f))
 }
 $('#wishlist').onclick=()=>{filters.wish=!filters.wish;apply($('#wishlist'))}
 $('#year').onclick=()=>{
@@ -126,9 +126,10 @@ function openSheet(origin){
 function closeSheet(){
   sheet.hidden=true
   const id=list[index].id
-  const position=selection().findIndex(f=>f.id===id)
+  const next=selection()
+  const position=next.findIndex(f=>f.id===id)
   if(position>=0)index=position
-  render(sheetOrigin)
+  render(sheetOrigin,next)
 }
 function queue(){
   const f=list[index], state=saved[f.id]||{}
@@ -195,6 +196,16 @@ function details(){
 function cardAt(i){
   return tvMode?rail.querySelector('[data-index="'+i+'"]'):rail.children[i]
 }
+function refreshCard(card,film){
+  const state=saved[film.id]
+  if(section===7){
+    const label=film.year+' · '+(state?.wish?'guardada':film.director)
+    if(card.lastChild.textContent!==label)card.lastChild.textContent=label
+    card.setAttribute('aria-pressed',!!state?.wish)
+  }else{
+    card.lastChild.style.width=Math.min(100,(state?.time||0)/(film.minutes*.6))+'%'
+  }
+}
 function makeCard(film,i){
     const card=document.createElement('button')
     card.className='card'
@@ -211,15 +222,14 @@ function makeCard(film,i){
       card.firstChild.loading='lazy'
       card.firstChild.src=film.art
       card.children[1].textContent=film.title
-      card.lastChild.textContent=film.year+' · '+(saved[film.id]?.wish?'guardada':film.director)
-      card.setAttribute('aria-pressed',!!saved[film.id]?.wish)
+      refreshCard(card,film)
       return card
     }
     card.innerHTML='<img alt=""><span></span><u></u>'
     card.firstChild.loading='lazy'
     card.firstChild.src=film.art||'art/'+film.id+'.jpg'
     card.children[1].textContent=film.title
-    card.lastChild.style.width=Math.min(100,(saved[film.id]?.time||0)/(film.minutes*.6))+'%'
+    refreshCard(card,film)
     return card
 }
 function mountRows(center){
@@ -252,14 +262,17 @@ if(tvMode){
   rail.addEventListener('scroll',scrollRows)
   $('main').addEventListener('scroll',scrollRows)
 }
-function render(target){
-  list=selection()
+function render(target,next=selection()){
+  const reuse=list.length===next.length && rail.childElementCount>0 &&
+    next.every((film,i)=>film.id===list[i].id) &&
+    document.body.classList.contains('future')===(section===7)
+  list=next
   index=Math.max(0,Math.min(index,list.length-1))
   document.body.classList.toggle('grid',grid())
   tools.hidden=!grid()
   document.body.classList.toggle('future',section===7)
   search.hidden=section!==5 && section!==7
-  search.placeholder=section===7?'título o dirección':'buscar por título'
+  search.placeholder=section===7?'título, director o año':'título, género, director o año'
   for(const name of ['genre','order','length','unseen','recent']) $('#'+name).hidden=section===7
   $('#wishlist').hidden=$('#year').hidden=section!==7
   $('#wishlist').setAttribute('aria-pressed',!!filters.wish)
@@ -272,7 +285,8 @@ function render(target){
   $('#recent').textContent=filters.release?'estrenos '+filters.release:filters.recent?'desde 2023':'estrenos'
   $('#recent').setAttribute('aria-pressed',!!(filters.release||filters.recent))
   $('#unseen').setAttribute('aria-pressed',!!filters.unseen)
-  rail.textContent=''
+  if(!reuse)rail.textContent=''
+  else for(const card of rail.children)refreshCard(card,list[card.dataset.index])
   if(tvMode)rail.style.gridTemplateRows=list.length?'repeat('+Math.ceil(list.length/5)+',var(--row-height))':'none'
   mountRows(index)
   details()
@@ -348,7 +362,7 @@ const playback=createPlayer((id,data)=>update(data,id),()=>{
   const next=selection()
   const position=next.findIndex(f=>f.id===current)
   if(position>=0) index=position
-  render(previous)
+  render(previous,next)
 },step=>{
   if(list.length<2)return
   index=(index+step+list.length)%list.length
@@ -377,7 +391,13 @@ document.onkeydown=e=>{
     else if(k===9 || (k>=37 && k<=40)){
       e.preventDefault()
       if(k===38 || k===40)$('#plot').scrollTop+=(k===38?-1:1)*$('#plot').clientHeight*.8
-      else move(visible($('#choices')),document.activeElement,k===37?-1:1)
+      else{
+        const choices=visible($('#choices'))
+        if(k===9){
+          const step=e.shiftKey?-1:1
+          choices[(choices.indexOf(document.activeElement)+step+choices.length)%choices.length].focus()
+        }else move(choices,document.activeElement,k===37?-1:1)
+      }
     }
     return
   }
