@@ -107,3 +107,13 @@ si el video deja de avanzar con conexión, sala intenta recuperar la posición y
 ejecutá `node tests/recovery.cjs` con chrome, playwright y ffmpeg para simular cortes, congelamiento, saltos, pausa y cambio de película.
 
 si el navegador ofrece un contador de fotogramas que funciona, sala vigila también la imagen. si el reloj avanza 12 segundos sin nuevos fotogramas, intenta volver al último punto visible registrado. no se comparan los píxeles de las escenas. cuando falla la decodificación, sala limita los reintentos automáticos y permite reintentar con ok.
+
+## reproducción en samsung
+
+el motor web sigue activo por defecto. en televisores que exponen avplay, abrí información en la barra lateral, subí desde volver y pulsá ok sobre reproductor. la elección se aplica al abrir la siguiente película. para volver al motor web repetí la operación.
+
+avplay usa velocidad normal. un error de reproducción o un cambio de velocidad durante la reproducción pasa al motor web desde la posición actual. la reserva solicitada a avplay para recuperarse de cortes varía entre 6 y 14 segundos según la sesión anterior.
+
+al salir de la película, información muestra el último motor usado, el tiempo hasta la señal de reproducción, las esperas detectadas y las recargas. son indicadores locales de la sesión. para comparar motores usá el mismo título, posición y red. comprobá imagen, sonido, pausa y saltos en el televisor real.
+
+con chrome, playwright y ffmpeg, ejecutá `node tests/native.cjs` para simular avplay y comprobar la transición al motor web con un mp4 local.
