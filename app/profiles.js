@@ -9,7 +9,6 @@ function profileScreen(account,activate,temporary=false){
     'M25 75V46a25 25 0 1 1 50 0V75L63 65L50 75L37 65ZM41 44V50M59 44V50',
     'M50 34C30 3 3 32 34 50C3 68 30 97 50 66C70 97 97 68 66 50C97 32 70 3 50 34ZM42 50a8 8 0 1 0 16 0a8 8 0 1 0-16 0'
   ]
-  const colors=['#377eff','#9566cf','#dc7359','#1da18b','#526282','#ba5382']
   let back,busy=false
   function node(parent,tag,text='',cls=''){
     const el=document.createElement(tag)
@@ -25,7 +24,6 @@ function profileScreen(account,activate,temporary=false){
       img.src=value
       img.alt=''
     }else{
-      el.style.backgroundColor=colors[value]||colors[0]
       el.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+(paths[value]||paths[0])+'"/></svg>'
     }
     return el
