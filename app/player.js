@@ -97,6 +97,8 @@ function createPlayer(save, onClose, adjacent) {
   const sound=line(speaker+'M16 8Q20 12 16 16M19 5Q26 12 19 19')
   const silent=line(speaker+'M16 9L22 15M22 9L16 15')
   const RESTART=-1, SPEED=-2
+  const jumpSeconds=()=>[15,5,10,30][document.body.dataset.jump]||15
+  const hideDelay=()=>[4000,2000,6000,10000][document.body.dataset.delay]||4000
   const speeds=[1,1.25,1.5,.75]
   let speed=0
   const controls=[
@@ -177,7 +179,9 @@ function createPlayer(save, onClose, adjacent) {
     const duration=knownDuration || Number(film.minutes)*60 || 0
     const left=Math.ceil(duration-current)
     setText(elapsed,stamp(current))
-    setText(remaining,duration && left>=0?(knownDuration?'−':'≈ −')+stamp(left):'')
+    const total=document.body.dataset.counter==='1'
+    setText(remaining,duration && (total || left>=0)?
+      (knownDuration?'':'≈ ')+(total?stamp(duration):'−'+stamp(left)):'')
     if(bar.getAttribute('aria-valuetext')!==elapsed.textContent)bar.setAttribute('aria-valuetext',elapsed.textContent)
     const disabled=!validated || failed || reload
     if(bar.disabled!==disabled)bar.disabled=disabled
@@ -193,7 +197,7 @@ function createPlayer(save, onClose, adjacent) {
       if(ranges.start(i)<=current && current<=ranges.end(i)){end=ranges.end(i);break}
     }
     bar.style.setProperty('--buffered',Math.min(100,100*end/bar.max)+'%')
-    if(validated && left>=0 && !notice.textContent){
+    if(document.body.dataset.finish!=='1' && validated && left>=0 && !notice.textContent){
       const finish=new Date(Date.now()+1000*left/(video.playbackRate||1))
       const label='termina a las '+String(finish.getHours()).padStart(2,'0')+':'+String(finish.getMinutes()).padStart(2,'0')
       if(notice.dataset.finish!==label)notice.dataset.finish=label
@@ -213,11 +217,11 @@ function createPlayer(save, onClose, adjacent) {
     setText(notice,failed?'no se pudo cargar. ok para reintentar · atrás para volver':text||'')
     draw()
     lastActivity=performance.now()
-    if(!dragging&&!failed&&!video.paused&&video.readyState>=2&&!stats?.waiting)hide=setTimeout(hideControls,4000)
+    if(!dragging&&!failed&&!video.paused&&video.readyState>=2&&!stats?.waiting)hide=setTimeout(hideControls,hideDelay())
   }
   function hideControls(){
     if(!film || dragging || failed || video.paused || video.readyState<2)return
-    const delay=4000-(performance.now()-lastActivity)
+    const delay=hideDelay()-(performance.now()-lastActivity)
     if(delay>1){
       hide=setTimeout(hideControls,delay)
       return
@@ -567,6 +571,10 @@ function createPlayer(save, onClose, adjacent) {
     generation++
     cursor=-1
     film=item
+    for(const key of [412,417]){
+      const i=index(key),seconds=jumpSeconds()
+      icon(buttons[i],controls[i][1].replace('15',seconds),controls[i][2].replace('>15<','>'+seconds+'<'))
+    }
     dragging=editing=false
     layer.querySelector('#now').textContent=item.title
     syncSound()
@@ -668,7 +676,7 @@ function createPlayer(save, onClose, adjacent) {
     if((k===37 || k===39) && validated){
       const preview=tv && remote && !reload && !video.error
       if(preview && heldKey===k && performance.now()-lastStep<120)return
-      const target=checkpoint()+(k===37?-15:15)
+      const target=checkpoint()+(k===37?-1:1)*jumpSeconds()
       seek(Math.min(target,Math.max(0,knownDuration-1)),preview?k:0)
     }
     show()
@@ -721,7 +729,7 @@ function createPlayer(save, onClose, adjacent) {
     events[key]=html[key]
     html[key]=()=>{if(video===html)events[key]()}
   }
-  return {open,key,releaseKey,available,
+  return {open,key,releaseKey,available,jumpSeconds,
     nativeEnabled:()=>preferNative,
     toggleNative(){
       preferNative=!preferNative
