@@ -22,7 +22,7 @@ device.onclick=()=>{
     'plataforma · '+readDevice(()=>webapis.productinfo.getModelCode()),
     'tizen · '+readDevice(()=>tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version'))
   ]:['vista previa en navegador']
-  lines.push('sala 1.8.1 · '+films.length+' películas', 'ok reproduce o pausa · atrás vuelve', 'izquierda y derecha saltan 15 segundos')
+  lines.push('sala 1.8.1 · '+films.length+' películas', 'ok reproduce o pausa · atrás vuelve', 'izquierda y derecha saltan '+playback.jumpSeconds()+' segundos')
   const report=playback.diagnostics()
   if(report)lines.push(report)
   panel.textContent=lines.join('\n')
@@ -86,25 +86,40 @@ try{
 let profileId
 // La vista previa no modifica el perfil hasta pulsar guardar.
 const preferences=$('#preferences')
-const looks=[
+const lookGroups=[[
   ['glass','cristal',['líquido','transparente','ahumado']],
   ['scene','fondo',['cine','oscuro','monocromo']],
   ['reading','texto',['normal','grande']],
   ['covers','portadas',['con título','solo imagen','título al pie']],
   ['motion','movimiento',['suave','reducido']],
   ['clock','reloj',['visible','oculto']]
-]
+],[
+  ['home','al entrar',['inicio','películas','para ti','ver después','seguir viendo']],
+  ['focus','selección',['normal','reforzada']],
+  ['corners','esquinas',['redondas','rectas','suaves']],
+  ['summary','sinopsis',['completa','breve','oculta']],
+  ['badges','año en portada',['oculto','visible']],
+  ['efficiency','rendimiento',['automático','ahorro']]
+],[
+  ['jump','salto',['15 s','5 s','10 s','30 s']],
+  ['delay','ocultar controles',['4 s','2 s','6 s','10 s']],
+  ['hud','controles',['normal','grandes']],
+  ['finish','hora de fin',['visible','oculta']],
+  ['counter','contador',['restante','duración']]
+]]
 function applyLook(values){
-  for(const [key,,labels] of looks){
+  for(const [key,,labels] of lookGroups.flat()){
     const i=labels.indexOf(values[key])
-    document.body.dataset[key]=String(Math.max(0,i))
+    const value=String(Math.max(0,i))
+    if(document.body.dataset[key]!==value)document.body.dataset[key]=value
   }
 }
 $('#style').onclick=()=>{
   const original=account.appearance(profileId)
   let draft={...original}
   const rows=$('#lookRows')
-  rows.textContent=''
+  const groups=Array.from($('#lookTabs').children)
+  let looks,items
   preferences.hidden=false
   $('#lookError').textContent=''
   function preview(){
@@ -118,14 +133,23 @@ $('#style').onclick=()=>{
     draft[key]=labels[(Number(document.body.dataset[key])+step+labels.length)%labels.length]
     preview()
   }
-  looks.forEach(([,title],i)=>{
-    const row=document.createElement('button')
-    row.append(title,document.createElement('span'))
-    row.onclick=()=>change(i,1)
-    rows.appendChild(row)
-  })
+  function selectGroup(n){
+    looks=lookGroups[n]
+    groups.forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
+    rows.textContent=''
+    looks.forEach(([,title],i)=>{
+      const row=document.createElement('button')
+      row.append(title,document.createElement('span'))
+      row.onclick=()=>change(i,1)
+      rows.appendChild(row)
+    })
+    items=Array.from(preferences.querySelectorAll('#lookRows button,.lookActions button'))
+    preview()
+  }
+  groups.forEach((b,i)=>b.onclick=()=>{selectGroup(i);rows.firstChild.focus()})
   const close=values=>{
     applyLook(values)
+    details()
     preferences.hidden=true
     $('#style').focus()
   }
@@ -135,7 +159,6 @@ $('#style').onclick=()=>{
     try{close(account.appearance(profileId,draft))}
     catch{$('#lookError').textContent='no se pudo guardar el cambio en este dispositivo'}
   }
-  const items=Array.from(preferences.querySelectorAll('button'))
   preferences.onkeydown=e=>{
     const k=e.keyCode,i=items.indexOf(e.target)
     if(![8,9,27,37,38,39,40,10009].includes(k))return
@@ -143,7 +166,18 @@ $('#style').onclick=()=>{
     e.stopPropagation()
     if([8,27,10009].includes(k))return close(original)
     const step=k===37||k===38||e.shiftKey?-1:1
-    if(k===9)return items[(i+step+items.length)%items.length].focus()
+    if(k===9){
+      const all=groups.concat(items)
+      return all[(all.indexOf(e.target)+step+all.length)%all.length].focus()
+    }
+    if(groups.includes(e.target)){
+      if(k===40)return rows.firstChild.focus()
+      if(k===38)return
+      const n=(groups.indexOf(e.target)+step+groups.length)%groups.length
+      selectGroup(n)
+      return groups[n].focus()
+    }
+    if(i===0 && k===38)return groups[lookGroups.indexOf(looks)].focus()
     if(k===37||k===39){
       if(i<looks.length)return change(i,step)
       return move(items.slice(looks.length),e.target,step)
@@ -152,7 +186,7 @@ $('#style').onclick=()=>{
     if(i===looks.length-1 && step===1)return $('#lookSave').focus()
     move(items,e.target,step)
   }
-  preview()
+  selectGroup(0)
   rows.firstChild.focus()
 }
 const pendingHistory=new Map()
@@ -303,9 +337,9 @@ function details(){
   }
   document.body.classList.toggle('alternate',!!film && film.id!==34 && film.id!==208)
   document.body.classList.toggle('wing',film?.id===208)
-  if(film && film.id!==34 && film.id!==208){
+  if(film && film.id!==34 && film.id!==208 && document.body.dataset.efficiency!=='1'){
     const paint=()=>backdrop.style.setProperty('--art','url('+(film.art||'art/'+film.id+'.jpg')+')')
-    if(tvMode)artTimer=setTimeout(paint,180)
+    if(tvMode && backdrop.style.getPropertyValue('--art'))artTimer=setTimeout(paint,180)
     else paint()
   }
   $('article div').style.display=film?'flex':'none'
@@ -364,6 +398,7 @@ function makeCard(){
 function bindCard(card,i){
   const film=list[i]
   card.dataset.index=i
+  card.dataset.year=film.year||''
   card.classList.toggle('current',i===index)
   if(tvMode){
     card.style.gridRow=String(Math.floor(i/5)+1)
@@ -640,5 +675,6 @@ profileScreen(account,id=>{
   }
   if(pendingHistory.has(id))writeHistory()
   promoteWishes(films,saved,Date.now())
-  tabs[0].click()
+  const landing=[0,4,6,8,1][document.body.dataset.home]
+  $('[data-tab="'+landing+'"]').click()
 },temporary)

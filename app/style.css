@@ -227,10 +227,10 @@ body.native aside object{position:absolute;top:0;left:0;width:100%;height:100%;p
 
 /* apariencia del perfil */
 #preferences{position:fixed;inset:0;z-index:7;display:flex;align-items:center;justify-content:flex-end;padding:4vw;background:linear-gradient(90deg,transparent 38%,#0009)}
-.lensPanel{width:35vw;padding:2.25vw;border-radius:3vw;background-color:#111111a8}
+.lensPanel{width:37vw;padding:1.85vw 2.1vw;border-radius:3vw;background-color:#111111a8}
 #lookTitle{font:500 3.3vw/1.2 var(--type);letter-spacing:-.055em;margin:.25vw 0 1.45vw}
 #lookRows button,.lookActions button{backdrop-filter:none;-webkit-backdrop-filter:none}
-#lookRows button{justify-content:space-between;width:100%;margin:.48vw 0;padding:.97vw 1.25vw;background:none;box-shadow:none;border-color:transparent;font-weight:500}
+#lookRows button{justify-content:space-between;width:100%;margin:.28vw 0;padding:.82vw 1.25vw;background:none;box-shadow:none;border-color:transparent;font-weight:500}
 #lookRows span{font-size:1.24vw;font-weight:600}
 #lookRows span:after{content:'';display:inline-block;width:.5vw;height:.5vw;margin-left:.95vw;border-top:.15vw solid;border-right:.15vw solid;transform:rotate(45deg)}
 #lookRows button:focus,#lookSave{color:#101010;background:var(--pearl);box-shadow:var(--rim)}
@@ -253,3 +253,28 @@ body[data-covers="2"]:not(.future) .card span{top:auto;height:34%;background:#10
 body[data-covers="2"]:not(.future) .card img{height:72%}
 body[data-motion="1"] *,body[data-motion="1"] #backdrop{animation:none!important;transition:none!important}
 body[data-clock="1"] time,body[data-clock="1"] #finish{display:none}
+
+/* mando y opciones de televisión */
+.tv .lensPanel{background-color:#101010f2}
+#lookTabs{display:flex;gap:.35vw;padding:.32vw;background:#0005;border-radius:3vw;margin-bottom:1vw}
+#lookTabs button{flex:1;font-size:1.16vw;padding:.68vw .8vw;border:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#lookTabs button[aria-pressed=false]{background:none;box-shadow:none}
+#lookTabs button:focus{outline-offset:.14vw}
+body[data-focus="1"]{--ring:.36vw solid white}
+body[data-focus="1"] .card:focus{outline-offset:.18vw;border-color:#000;box-shadow:0 0 0 .62vw #000}
+body[data-focus="1"] #transport button.selected{outline:.31vw solid white;outline-offset:.22vw}
+body[data-corners="1"] .card{border-radius:.24vw}
+body[data-corners="2"] .card{border-radius:2.3vw}
+body[data-summary="1"]:not(.grid) article p{-webkit-line-clamp:1}
+body[data-summary="2"]:not(.grid) article p{display:none}
+body[data-summary="2"]:not(.grid) article h1{margin-bottom:2vw}
+body[data-badges="1"]:not(.future) .card:before{content:attr(data-year);position:absolute;z-index:1;top:.54vw;left:.8vw;background:#080808cc;border:1px solid #fff4;border-radius:3vw;padding:.1vw .56vw;font-size:1vw;color:white}
+body[data-hud="1"] #transport button{width:4.8vw;height:4.8vw}
+body[data-hud="1"] #transport svg{width:2.55vw;height:2.55vw}
+body[data-hud="1"] #transport .primaryPlay{width:5.6vw;height:5.6vw}
+body[data-hud="1"] #scrub{font-size:1.6vw}
+body[data-finish="1"] #finish{display:none}
+body[data-efficiency="1"]{--lens:none;--rim:inset 0 1px 1px #ffffff5c;--glass:linear-gradient(150deg,#383838ef,#161616ef)}
+body[data-efficiency="1"] *{transition:none!important;animation:none!important}
+body[data-efficiency="1"] #backdrop{background:#101010;opacity:1;filter:none}
+body[data-efficiency="1"] .card:after{box-shadow:none}
