@@ -30,3 +30,11 @@ test('ignora contadores inactivos, reinicios, saltos y pausas',()=>{
   monitor.reset()
   for(let t=3;t<60;t++)assert.equal(monitor.sample(2,t),undefined)
 })
+
+test('solo atraviesa huecos breves con suficiente vídeo a continuación',()=>{
+  const {nextBuffered}=require('./app/player')
+  const ranges=(...pairs)=>({length:pairs.length,start:i=>pairs[i][0],end:i=>pairs[i][1]})
+  assert.equal(nextBuffered(ranges([0,10],[10.2,15]),10),10.2+.02)
+  for(const r of [ranges(),ranges([0,13]),ranges([10.5,17]),ranges([10.1,10.4])])
+    assert.equal(nextBuffered(r,10),null)
+})

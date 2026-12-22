@@ -7,7 +7,7 @@ function createPlayer(save, onClose, adjacent) {
   const doc=layer.querySelector('iframe').contentDocument
   const html=doc.createElement('video')
   let video=html, surface, preferNative=false, fallbackUsed=false
-  let stats=null, resumeBuffer=8
+  let stats=null, resumeBuffer=8, rescued=false
   const events={}
   function available(){
     try{return tv && typeof window.webapis?.avplay?.prepareAsync==='function'}catch{return false}
@@ -339,6 +339,7 @@ function createPlayer(save, onClose, adjacent) {
     retry=null
     screenSaver(true)
     parked=reload=true
+    persist()
     holding=0
     generation++
     video.pause()
@@ -476,12 +477,25 @@ function createPlayer(save, onClose, adjacent) {
       if(video.currentTime>sampled && !video.seeking)stable+=Math.min(1,video.currentTime-sampled)
       if(stable>=20){
         attempts=stalls=stable=0
+        rescued=false
         frameRetry=false
       }
       sampled=video.currentTime
       if(validated && video.readyState && !reload)position=sampled
       lastAdvance=now
     }else{
+      // Una pausa del motor o un hueco pequeño no requieren otra descarga.
+      if(!rescued && validated && video===html && !video.seeking && !dragging && !reload &&
+          now-lastAdvance>2400 && knownDuration-sampled>2){
+        const gap=nextBuffered(video.buffered,sampled)
+        if(gap!==null || (video.paused && ahead()>.5)){
+          rescued=true
+          stats.rescues++
+          if(gap!==null)seek(gap)
+          else run()
+          return
+        }
+      }
       const limit=video.readyState || video.seeking?10000:22000
       const receiving=now-lastData<2500 && ahead()<1
       if(now-lastAdvance>limit && (!receiving || now-lastAdvance>limit*2))fail(true)
@@ -549,11 +563,12 @@ function createPlayer(save, onClose, adjacent) {
       if(stats?.stalls)resumeBuffer=Math.min(14,resumeBuffer+2)
       else if(stats?.first!=null && performance.now()-stats.start>120000)resumeBuffer=Math.max(6,resumeBuffer-2)
       fallbackUsed=false
-      stats={start:performance.now(),first:null,stalls:0,waiting:false,reloads:0,engine:'web'}
+      stats={start:performance.now(),first:null,rescues:0,stalls:0,waiting:false,reloads:0,engine:'web'}
     }else stats.reloads++
     clearTimeout(retry)
     retry=null
     cancelSeek()
+    rescued=false
     heldAt=-1
     holding=stable=sampled=0
     validated=false
@@ -739,7 +754,7 @@ function createPlayer(save, onClose, adjacent) {
     diagnostics(){
       if(!stats)return ''
       const start=stats.first===null?'sin inicio':(stats.first/1000).toFixed(1)+' s'
-      return 'última sesión · '+stats.engine+' · inicio '+start+' · cortes '+stats.stalls+' · recargas '+stats.reloads
+      return 'última sesión · '+stats.engine+' · inicio '+start+' · cortes '+stats.stalls+' · recuperaciones locales '+stats.rescues+' · recargas '+stats.reloads
     },
     prepare(item){
     clearTimeout(warm)
@@ -775,4 +790,13 @@ function frameMonitor(){
   }
   return {sample,reset}
 }
-if(typeof module!=='undefined')module.exports={frameMonitor}
+function nextBuffered(ranges,time){
+  for(let i=0;i<ranges.length;i++){
+    if(ranges.end(i)<=time+.04)continue
+    const gap=ranges.start(i)-time
+    if(gap>0 && gap<=.4 && ranges.end(i)-ranges.start(i)>=1)return ranges.start(i)+.02
+    break
+  }
+  return null
+}
+if(typeof module!=='undefined')module.exports={frameMonitor,nextBuffered}
