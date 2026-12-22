@@ -1,5 +1,6 @@
 const $ = s => document.querySelector(s)
-const tvMode=!!window.tizen
+const tvMode=!!window.tizen || /Tizen|SMART-TV/i.test(navigator.userAgent)
+const backdrop=$('#backdrop')
 document.body.classList.toggle('tv',tvMode)
 const device=$('#device')
 if(window.tizen){
@@ -302,16 +303,16 @@ function details(){
   }
   document.body.classList.toggle('alternate',!!film && film.id!==34 && film.id!==208)
   document.body.classList.toggle('wing',film?.id===208)
-  if(film){
-    const paint=()=>document.body.style.setProperty('--art','url('+(film.art||'art/'+film.id+'.jpg')+')')
+  if(film && film.id!==34 && film.id!==208){
+    const paint=()=>backdrop.style.setProperty('--art','url('+(film.art||'art/'+film.id+'.jpg')+')')
     if(tvMode)artTimer=setTimeout(paint,180)
     else paint()
   }
   $('article div').style.display=film?'flex':'none'
-  $('small').textContent=film?[film.year,film.minutes+' min',film.short?'corto':'',film.quality,...film.genres].filter(Boolean).join('   ·   '):''
+  if(!grid())$('small').textContent=film?[film.year,film.minutes+' min',film.short?'corto':'',film.quality,...film.genres].filter(Boolean).join('   ·   '):''
   $('h1').textContent=film?film.title:grid()?'sin resultados':active().textContent
   $('h1').style.fontSize=film && film.title.length>17?'4.2vw':''
-  $('p').textContent=film ? (film.reason?film.reason+' · ':'')+film.plot :
+  if(!grid())$('p').textContent=film ? (film.reason?film.reason+' · ':'')+film.plot :
     ({1:'aquí aparecerán las películas que dejés a medias.',2:'guardá una película desde inicio.',3:'aquí aparecerán las películas que veás.',8:'elegí ver después en la ficha de una película.'})[section]||'ya exploraste todos los títulos disponibles.'
   if(film){
     $('#later').setAttribute('aria-label',saved[film.id]?.later?'quitar de mi lista':'ver después')
@@ -346,7 +347,12 @@ function makeCard(){
   const card=document.createElement('button')
   card.className='card'
   card.setAttribute('aria-haspopup','dialog')
-  card.onfocus=()=>{index=Number(card.dataset.index);details()}
+  card.onfocus=()=>{
+    const next=Number(card.dataset.index)
+    if(index===next && card.classList.contains('current'))return
+    index=next
+    details()
+  }
   card.onclick=()=>{index=Number(card.dataset.index);openSheet('rail')}
   card.innerHTML=section===7?'<img alt=""><strong></strong><small></small>':'<img alt=""><span></span><u></u>'
   const image=card.firstChild
@@ -434,7 +440,7 @@ function render(target,next=selection()){
   if(!reuse)rail.textContent=''
   else for(const card of rail.children)refreshCard(card,list[card.dataset.index])
   if(tvMode)rail.style.gridTemplateRows=list.length?'repeat('+Math.ceil(list.length/5)+',var(--row-height))':'none'
-  mountRows(index)
+  if(!reuse || (tvMode && !cardAt(index)))mountRows(index)
   details()
   if(target==='rail')target=cardAt(index)
   if(!list.length && !tools.contains(target)) target=grid()?$('#reset'):active()
@@ -613,7 +619,8 @@ if(window.tizen) for(const key of ['MediaPlayPause','MediaPlay','MediaPause','Me
 }
 function tick(){
   const now=Date.now()
-  $('time').textContent=new Date(now).toTimeString().slice(0,5)
+  const stamp=new Date(now).toTimeString().slice(0,5)
+  if($('time').textContent!==stamp)$('time').textContent=stamp
   if(sheet.hidden || $('#finish').hidden)return
   const end=now+Number($('#finish').dataset.seconds)*1000
   $('#finish span').textContent='termina a las '+new Date(end).toTimeString().slice(0,5)
