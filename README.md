@@ -4,7 +4,7 @@ cine en casa para samsung tizen. abrí [app/index.html](app/index.html) en chrom
 
 ![inicio de sala](sala.jpg)
 
-flechas para navegar, ok para reproducir o pausar, izquierda y derecha para saltar 15 segundos. atrás o esc vuelve al catálogo. abajo abre la barra de controles. elegí anterior, siguiente, volumen o silencio con las flechas y ok. arriba recupera los saltos rápidos. anterior y siguiente recorren la selección actual de forma circular. el volumen físico queda a cargo del televisor.
+flechas para navegar, ok para reproducir o pausar, izquierda y derecha para saltar 15 segundos por defecto. atrás o esc vuelve al catálogo. abajo abre la barra de controles. elegí anterior, siguiente, volumen o silencio con las flechas y ok. arriba recupera los saltos rápidos. anterior y siguiente recorren la selección actual de forma circular. el volumen físico queda a cargo del televisor.
 
 ![ficha de sala](ficha.jpg)
 
@@ -16,13 +16,21 @@ la ficha ocupa toda la pantalla. si hay duración disponible, calcula a qué hor
 
 desde la barra lateral elegí personalizar. arriba y abajo recorren las opciones. con izquierda y derecha cambiás el cristal, el fondo, el tamaño del texto, las portadas, el movimiento y el reloj. guardar aplica la vista al perfil actual. atrás descarta la vista previa. para volver al diseño original elegí restablecer y después guardar.
 
-probá la vista previa y la navegación con `node tests/appearance.cjs`.
+desde la primera fila, pulsá arriba para llegar a las pestañas. cambiá de pestaña con izquierda o derecha y pulsá abajo para entrar.
+
+- **aspecto** controla cristal, fondo, texto, portadas, movimiento y reloj.
+- **televisión** permite elegir dónde entrar con el perfil, reforzar el foco, ajustar esquinas, mostrar el año y reducir la sinopsis. el modo ahorro quita el fondo dinámico, las animaciones y el desenfoque.
+- **reproductor** permite saltos de 5, 10, 15 o 30 segundos, ajustar cuánto duran los controles, agrandarlos, ocultar la hora de fin y alternar entre tiempo restante y duración.
+
+probá la vista previa y la navegación con `node tests/appearance.cjs` y `node tests/custom.cjs`.
 
 ## perfiles
 
 al abrir sala por primera vez, elegí un nombre y un avatar. el primer perfil conserva la biblioteca anterior. desde el menú lateral podés cambiar de perfil o administrar hasta seis en el dispositivo. cada uno tiene su propio historial, progreso, favoritos, pendientes y recomendaciones.
 
-podés elegir un icono o cargar una foto si el dispositivo ofrece selector de archivos. el pin opcional de cuatro dígitos limita el acceso desde la interfaz. requiere web crypto y no cifra la biblioteca. no hay sincronización entre dispositivos. borrar los datos de la app elimina los perfiles locales.
+![edición del perfil](perfil.jpg)
+
+podés elegir un icono, usar tus iniciales o cargar una foto si el dispositivo ofrece selector de archivos. pulsá forma para alternar entre círculo, cuadrado y arco. el pin opcional de cuatro dígitos limita el acceso desde la interfaz. requiere web crypto y no cifra la biblioteca. no hay sincronización entre dispositivos. borrar los datos de la app elimina los perfiles locales.
 
 para comprobar los perfiles en chrome con playwright ejecutá `node tests/profiles.cjs`.
 
