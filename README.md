@@ -20,6 +20,7 @@ desde la primera fila, pulsá arriba para llegar a las pestañas. cambiá de pes
 
 - **aspecto** controla cristal, fondo, texto, portadas, movimiento y reloj.
 - **televisión** permite elegir dónde entrar con el perfil, reforzar el foco, ajustar esquinas, mostrar el año y reducir la sinopsis. el modo ahorro quita el fondo dinámico, las animaciones y el desenfoque.
+- **cine** simplifica la portada y oculta los controles a los dos segundos mientras se reproduce. permite ajustar la precarga a automática, solo imágenes o apagada.
 - **reproductor** permite saltos de 5, 10, 15 o 30 segundos, ajustar cuánto duran los controles, agrandarlos, ocultar la hora de fin y alternar entre tiempo restante y duración.
 
 probá la vista previa y la navegación con `node tests/appearance.cjs` y `node tests/custom.cjs`.
@@ -30,7 +31,7 @@ al abrir sala por primera vez, elegí un nombre y un avatar. el primer perfil co
 
 ![edición del perfil](perfil.jpg)
 
-podés elegir un icono, usar tus iniciales o cargar una foto si el dispositivo ofrece selector de archivos. pulsá forma para alternar entre círculo, cuadrado y arco. el pin opcional de cuatro dígitos limita el acceso desde la interfaz. requiere web crypto y no cifra la biblioteca. no hay sincronización entre dispositivos. borrar los datos de la app elimina los perfiles locales.
+podés elegir un icono, usar tus iniciales o cargar una foto si el dispositivo ofrece selector de archivos. pulsá forma para alternar entre círculo, cuadrado y arco. el pin opcional de cuatro dígitos limita el acceso desde la interfaz. requiere web crypto y no cifra la biblioteca. el progreso se comparte solo si vinculás el perfil al puente local. borrar los datos de la app elimina los perfiles locales.
 
 para comprobar los perfiles en chrome con playwright ejecutá `node tests/profiles.cjs`.
 
@@ -39,6 +40,18 @@ para comprobar los perfiles en chrome con playwright ejecutá `node tests/profil
 desde reproducir o la primera película, pulsá izquierda. recorré el menú con arriba y abajo. ok o derecha abre la sección. atrás recupera el foco anterior. en mi biblioteca están seguir viendo, ver después, favoritas e historial.
 
 ![menú de sala](menu.jpg)
+
+## mando del iphone y progreso por wifi
+
+la mac funciona como puente. mantenela encendida, en la misma red privada de confianza que los otros dispositivos. el puente usa http local sin cifrar. no abras el puerto a internet. el modo local es opcional y github pages funciona sin él.
+
+1. desde la raíz, con node instalado, ejecutá `npm ci --prefix bridge` y después `npm start --prefix bridge`. dejá esa terminal abierta. la dirección y el código de ocho dígitos se muestran ahí. si hay varias interfaces usá la variable `SALA_IP` con la ip privada de la mac tanto al iniciar como al empaquetar.
+2. en la tv, abrí la dirección que imprimió la mac en el navegador o usá la app instalada con el paso opcional de instalación indicado abajo. cada dirección guarda sus propios perfiles. para conservar los de la app instalada usá la actualización firmada. en navegadores http sin web crypto no se puede crear un pin.
+3. entrá al perfil y abrí **información → mando y progreso**. ingresá el código de la mac, elegí **mostrar qr** y escanealo con la cámara del iphone. el qr vence a los dos minutos, admite un uso y al vincular otro mando se reemplaza el anterior.
+4. en el mando, elegí **abrir sala y vincular progreso** si querés continuar en el teléfono. seleccioná el perfil local y confirmá. al volver a la pestaña del mando podés seguir controlando la tv. el mando actúa dentro de sala y no en los menús de perfiles o ajustes.
+5. para revocar el acceso elegí **desvincular** en la tv. si reiniciás el puente o pasan 24 horas sin actividad, volvé a vincular ambos equipos. el progreso de cada perfil se conserva en su dispositivo.
+
+el puente guarda en memoria identificador de película, segundo y fecha de reproducción. se usa el punto con fecha más reciente, incluso si retrocediste. mantené sincronizados los relojes. la reproducción activa conserva su posición. las fotos, los pin y las listas quedan en el dispositivo. el mando vinculado tiene acceso al progreso del perfil, así que compartí el qr solo con quien deba tenerlo.
 
 ## instalación de desarrollo
 
@@ -49,8 +62,12 @@ desde reproducir o la primera película, pulsá izquierda. recorré el menú con
 
 ```sh
 tizen build-web -- app
+# opcional para el mando local, con la ip de la mac que ejecuta el puente
+node bridge/widget.cjs
 tizen package -t wgt -s PERFIL -- app/.buildResult
 ```
+
+si la mac cambia de ip, repetí la compilación y la firma. el paso opcional solo modifica la salida de build para permitir la conexión con esa mac.
 
 5. instalá con `tizen install -n archivo.wgt -t nombre_del_tv -- app/.buildResult` usando el nombre real del paquete y el destino que muestra `tizen list targets`. si el paquete se generó en otra carpeta usá esa ruta.
 
@@ -76,9 +93,9 @@ en las dos ampliaciones anteriores se añadieron 40 largometrajes. se comprobó 
 
  combiná el filtro de año con duración para separar cortos y largometrajes. las 12 incorporaciones independientes incluyen autor y licencia declarada en el catálogo. siete tienen una segunda codificación de respaldo en el mismo servidor. inicio y películas muestran el catálogo completo en cinco columnas. bajá con el mando o desplazate con el trackpad. subí a la fila de filtros para combinar género, duración y títulos sin empezar. ordená por nombre, año o duración. buscar ignora tildes. desde la primera columna, izquierda abre el menú lateral.
 
-el reproductor solo admite enlaces directos mp4 de archive.org. no integra anuncios, ventanas externas ni reproductores de terceros. al mantener la selección durante 800 ms se solicitan los metadatos del video. el tiempo de inicio depende del servidor, la red y la ubicación de los metadatos en el archivo. si falla la carga, ok vuelve a intentar. el contenido grabado en cada archivo puede variar.
+el reproductor solo admite enlaces directos mp4 de archive.org. no integra anuncios, ventanas externas ni reproductores de terceros. la precarga automática espera 900 ms en navegador o 1,4 segundos en la app tizen antes de solicitar metadatos. se omite con ahorro activo, red lenta detectada o avplay seleccionado. el tiempo de inicio depende del servidor, la red y la ubicación de los metadatos en el archivo. si falla la carga, ok vuelve a intentar. el contenido grabado en cada archivo puede variar.
 
-el botón info junto al reloj intenta leer el modelo y la versión de tizen en el televisor. no transmite esos datos. antes de dar la instalación por validada, probá ok, pausa, avance, volver, reanudar después de cerrar la app y recuperar la reproducción después de una desconexión.
+información en el menú lateral intenta leer el modelo y la versión de tizen en el televisor. no transmite esos datos. antes de dar la instalación por validada, probá ok, pausa, avance, volver, reanudar después de cerrar la app y recuperar la reproducción después de una desconexión.
 
 para probar en chrome con playwright disponible, ejecutá `node tests/tv.cjs`. agregá `LIVE=1` para probar la recuperación y reanudación con internet. `CAPTURE=1` actualiza las dos capturas.
 
@@ -133,3 +150,12 @@ avplay usa velocidad normal. un error de reproducción o un cambio de velocidad 
 al salir de la película, información muestra el último motor usado, el tiempo hasta la señal de reproducción, las esperas detectadas y las recargas. son indicadores locales de la sesión. para comparar motores usá el mismo título, posición y red. comprobá imagen, sonido, pausa y saltos en el televisor real.
 
 con chrome, playwright y ffmpeg, ejecutá `node tests/native.cjs` para simular avplay y comprobar la transición al motor web con un mp4 local.
+
+
+## diagnóstico y recuperación local
+
+información mide durante un segundo la frecuencia de actualización de la interfaz, muestra el estado de red y, si el navegador los expone, el ancho de banda y la latencia estimados. los fps corresponden a la interfaz. la última sesión muestra el motor, el inicio, los cortes, los intentos de recuperación local y las recargas.
+
+si el motor web deja de avanzar con datos disponibles, sala intenta reanudarlo o cruzar un hueco de hasta 0,4 segundos con al menos un segundo cargado después. si sigue bloqueado, se mantienen los reintentos limitados desde el punto guardado. una pausa voluntaria se respeta.
+
+con playwright y chrome, ejecutá `node tests/cinema.cjs`. para `node tests/link.cjs` necesitás también jsqr y pngjs disponibles en node y las dependencias de bridge instaladas. la prueba usa dos sesiones independientes sobre loopback y el puerto 8791.
