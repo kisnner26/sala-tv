@@ -123,6 +123,9 @@ const lookGroups=[[
   ['badges','año en portada',['oculto','visible']],
   ['efficiency','rendimiento',['automático','ahorro']]
 ],[
+  ['cinema','modo cine',['apagado','activo']],
+  ['preload','precarga',['automática','solo imágenes','apagada']]
+],[
   ['jump','salto',['15 s','5 s','10 s','30 s']],
   ['delay','ocultar controles',['4 s','2 s','6 s','10 s']],
   ['hud','controles',['normal','grandes']],

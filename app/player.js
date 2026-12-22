@@ -98,7 +98,7 @@ function createPlayer(save, onClose, adjacent) {
   const silent=line(speaker+'M16 9L22 15M22 9L16 15')
   const RESTART=-1, SPEED=-2
   const jumpSeconds=()=>[15,5,10,30][document.body.dataset.jump]||15
-  const hideDelay=()=>[4000,2000,6000,10000][document.body.dataset.delay]||4000
+  const hideDelay=()=>document.body.dataset.cinema==='1'?2000:([4000,2000,6000,10000][document.body.dataset.delay]||4000)
   const speeds=[1,1.25,1.5,.75]
   let speed=0
   const controls=[

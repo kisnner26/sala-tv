@@ -282,3 +282,16 @@ body[data-efficiency="1"] .card:after{box-shadow:none}
 .pairing input{display:block;margin:1vw auto;text-align:center}
 #pairImage{position:static;display:block;width:32vh;height:32vh;margin:1.3vw auto 0;border-radius:1vw}
 .pairing button{display:inline-flex;margin:1vw .6vw 0}
+
+/* cine y diagnóstico */
+#lookTabs button{padding-inline:.36vw;font-size:1.05vw}
+body[data-cinema="1"] header time,body[data-cinema="1"] #finish,
+body[data-cinema="1"]:not(.grid) article small,body[data-cinema="1"]:not(.grid) article p{display:none}
+body[data-cinema="1"]:not(.grid) article h1{margin-bottom:2.2vw}
+body[data-cinema="1"] nav:not(:focus-within){opacity:.56}
+body[data-cinema="1"] #notice:empty:after{content:none}
+body[data-cinema="1"] #controls{background:linear-gradient(transparent,#000a);padding-top:3vw}
+body[data-cinema="1"] #transport:not(:focus-within) .dock{background-color:#1116}
+.diagnostics{line-height:1.55;font-size:1.32vw}
+.diagnostics button{display:inline-flex;margin:1.3vw .5vw 0}
+#metrics{margin-top:1.3vw;padding:1vw;border-radius:1.5vw;background:#ffffff12;font-variant-numeric:tabular-nums}
