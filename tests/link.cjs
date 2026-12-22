@@ -1,0 +1,53 @@
+const {chromium}=require('playwright')
+const {PNG}=require('pngjs')
+const read=require('jsqr')
+const assert=require('node:assert/strict')
+const {create}=require('../bridge/server.cjs')
+;(async()=>{
+  const {server,code,base}=create('127.0.0.1')
+  const b=await chromium.launch({channel:'chrome'})
+  try{
+    await new Promise(resolve=>server.listen(8791,'127.0.0.1',resolve))
+    const tv=await b.newPage(), phone=await b.newPage({viewport:{width:390,height:844}})
+    const errors=[]
+    for(const p of [tv,phone]){
+      p.on('pageerror',e=>errors.push(e.message))
+      p.setDefaultTimeout(8000)
+    }
+    async function profile(p){
+      await p.fill('#profiles input[type=text]','cine')
+      await p.click('#profiles .primary')
+      await p.waitForSelector('#profiles',{state:'hidden'})
+    }
+    await tv.goto(base)
+    await profile(tv)
+    await tv.click('#device')
+    await tv.click('#pair')
+    await tv.fill('.pairing input',code)
+    await tv.getByText('mostrar qr').click()
+    const image=await tv.locator('#pairImage').getAttribute('src')
+    const png=PNG.sync.read(Buffer.from(image.split(',')[1],'base64'))
+    const url=read(png.data,png.width,png.height).data
+    await phone.goto(url)
+    await phone.waitForSelector('a')
+    const again=await fetch(base+'/sala',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'join',auth:new URL(url).hash.slice(1)})})
+    assert.equal(again.status,403)
+    await tv.keyboard.press('Escape')
+    await tv.locator('nav [data-tab="4"]').click()
+    await phone.click('[data-key="39"]')
+    await tv.waitForSelector('.card[data-index="1"]:focus')
+    await phone.click('[data-key="13"]')
+    await tv.waitForSelector('#sheet')
+    await phone.click('[data-key="27"]')
+    await tv.waitForSelector('#sheet',{state:'hidden'})
+    await tv.evaluate(()=>update({time:90,date:Date.now()},films[0].id))
+    await phone.click('a')
+    await profile(phone)
+    await phone.getByText('vincular este perfil').click()
+    await phone.waitForFunction(()=>saved[films[0].id]?.time===90)
+    await phone.evaluate(()=>update({time:120,date:Date.now()},films[0].id))
+    await tv.waitForFunction(()=>saved[films[0].id]?.time===120)
+    assert.deepEqual(errors,[])
+    console.log('qr de un uso, mando y progreso en ambos sentidos correctos')
+  }finally{await b.close();server.close();server.closeAllConnections()}
+})()

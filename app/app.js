@@ -34,6 +34,11 @@ device.onclick=()=>{
     engine.onclick=()=>{playback.toggleNative();label()}
     panel.appendChild(engine)
   }
+  const pair=document.createElement('button')
+  pair.id='pair'
+  pair.textContent='mando y progreso'
+  pair.onclick=link.showPanel
+  panel.appendChild(pair)
   const close=document.createElement('button')
   close.textContent='volver'
   close.onclick=()=>{menu.hidden=true;device.focus()}
@@ -205,6 +210,7 @@ function writeHistory(){
 }
 function update(data,id=list[index].id) {
   saved[id]=Object.assign({},saved[id],data)
+  if(Number.isFinite(data.time) && data.date)link.changed(id)
   return writeHistory()
 }
 const grid=()=>[4,5,7].includes(section)
@@ -594,10 +600,10 @@ document.onkeydown=e=>{
   const el=document.activeElement, card=el.classList.contains('card')
   if(!menu.hidden){
     if(k===9){e.preventDefault();return}
-    if(back){e.preventDefault();menu.hidden=true;opener.focus()}
+    if(back){e.preventDefault();if(menu.querySelector('.pairing'))link.dismiss();menu.hidden=true;opener.focus()}
     if(k>=37 && k<=40){
       e.preventDefault()
-      if(el.closest('.info'))move(Array.from(menu.querySelectorAll('button')),el,k===37||k===38?-1:1)
+      if(el.closest('.info'))move(Array.from(menu.querySelectorAll('button,input')),el,k===37||k===38?-1:1)
       else move(visible(menu),el,[-1,-3,1,3][k-37])
     }
     return
@@ -663,6 +669,8 @@ function tick(){
 tick()
 setInterval(tick,10000)
 if(temporary)storageWarning.textContent='sesión temporal · tus cambios se perderán al cerrar sala'
+const link=salaLink()
+$('#people').addEventListener('click',link.stop)
 profileScreen(account,id=>{
   profileId=id
   applyLook(account.appearance(id))
@@ -677,4 +685,5 @@ profileScreen(account,id=>{
   promoteWishes(films,saved,Date.now())
   const landing=[0,4,6,8,1][document.body.dataset.home]
   $('[data-tab="'+landing+'"]').click()
+  link.activate(id)
 },temporary)

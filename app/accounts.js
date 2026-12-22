@@ -80,6 +80,7 @@ function localAccount(storage){
       unlocked.delete(id)
       historySnapshots.delete(id)
       storage.removeItem(history)
+      storage.removeItem('sala.pair.'+id)
     },
     read(id){
       const history=requireAccess(id)
