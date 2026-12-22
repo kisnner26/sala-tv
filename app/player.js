@@ -757,12 +757,22 @@ function createPlayer(save, onClose, adjacent) {
       return 'última sesión · '+stats.engine+' · inicio '+start+' · cortes '+stats.stalls+' · recuperaciones locales '+stats.rescues+' · recargas '+stats.reloads
     },
     prepare(item){
-    clearTimeout(warm)
-    warm=setTimeout(()=>{
-      if(!film && item && !document.hidden && video.src!==item.url)
-        video.src=streamURL(item.url)
-    },800)
-  }}
+      clearTimeout(warm)
+      if(film)return
+      if(!item || (preferNative && available())){
+        if(html.hasAttribute('src')){html.removeAttribute('src');html.load()}
+        return
+      }
+      warm=setTimeout(()=>{
+        if(film || document.hidden || navigator.onLine===false || !document.querySelector('#profiles').hidden ||
+          !document.querySelector('#menu').hidden || !document.querySelector('#preferences').hidden)return
+        try{
+          const url=streamURL(item.url)
+          if(html.src!==url){html.preload='metadata';html.src=url}
+        }catch{}
+      },tv?1400:900)
+    }
+  }
 }
 
 // Solo confiar en contadores que ya hayan demostrado que avanzan.

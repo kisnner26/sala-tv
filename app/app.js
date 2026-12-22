@@ -277,6 +277,7 @@ function openSheet(origin){
   const f=list[index]
   sheetOrigin=origin
   sheet.hidden=false
+  anticipate(f)
   $('#still').onerror=()=>{$('#still').onerror=null;$('#still').src='icon.png'}
   $('#still').src=f.art || (f.id===208?'wing.jpg':f.id===34?'hero.jpg':'art/'+f.id+'.jpg')
   $('#filmTitle').textContent=f.title
@@ -342,13 +343,34 @@ function clock(s){
   const minutes=Math.floor(s/60)
   return (minutes>=60?Math.floor(minutes/60)+':'+pad(minutes%60):minutes)+':'+pad(s%60)
 }
-let artTimer
+let artTimer,previewTimer
+const neighbors=[new Image(),new Image()]
+function anticipate(film){
+  clearTimeout(previewTimer)
+  const {efficiency,preload}=document.body.dataset
+  const network=navigator.connection
+  const blocked=!film || efficiency==='1' || preload==='2' || network?.saveData ||
+    /2g/.test(network?.effectiveType||'') || navigator.onLine===false
+  const video=!blocked && film.url && preload!=='1' && network?.effectiveType!=='3g' &&
+    !search.matches(':focus') && (!tvMode || document.activeElement?.classList.contains('card') || !sheet.hidden)
+  playback.prepare(video?edition(film):null)
+  if(blocked)return
+  previewTimer=setTimeout(()=>{
+    if(document.hidden || !player.hidden || !menu.hidden || !preferences.hidden || !$('#profiles').hidden)return
+    for(const [i,offset] of [1,5].entries()){
+      const next=list[index+offset]
+      if(!next || cardAt(index+offset)?.firstChild.complete)continue
+      neighbors[i].decoding='async'
+      neighbors[i].src=next.art||'art/'+next.id+'.jpg'
+    }
+  },350)
+}
 function details(){
   rail.querySelector('.current')?.classList.remove('current')
   cardAt(index)?.classList.add('current')
   clearTimeout(artTimer)
   const film=list[index]
-  if(!tvMode)playback.prepare(film?.url?edition(film):null)
+  anticipate(film)
   if(section===7){
     document.body.classList.remove('alternate','wing')
     $('article div').style.display='none'
@@ -406,7 +428,7 @@ function makeCard(){
   card.setAttribute('aria-haspopup','dialog')
   card.onfocus=()=>{
     const next=Number(card.dataset.index)
-    if(index===next && card.classList.contains('current'))return
+    if(index===next && card.classList.contains('current'))return anticipate(list[index])
     index=next
     details()
   }
