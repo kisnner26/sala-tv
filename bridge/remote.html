@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>sala · mando</title>
+<link rel="stylesheet" href="remote.css">
+<main>
+<header>sala <small id="state" role="status">conectando…</small></header>
+<div class="pad">
+<button data-key="38" aria-label="arriba"></button>
+<button data-key="37" aria-label="izquierda"></button>
+<button data-key="13">ok</button>
+<button data-key="39" aria-label="derecha"></button>
+<button data-key="40" aria-label="abajo"></button>
+</div>
+<section>
+<button data-key="27">atrás</button><button data-key="10252">pausa / play</button><button data-key="77">silencio</button>
+<button data-key="412">retroceder</button><button data-key="417">avanzar</button>
+<button data-key="189">vol −</button><button data-key="187">vol +</button>
+</section>
+<a href="/" hidden>abrir sala y vincular progreso</a>
+<button id="forget">olvidar mando</button>
+</main>
+<script src="remote.js"></script>
+</html>
