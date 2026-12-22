@@ -17,9 +17,16 @@ function profileScreen(account,activate,temporary=false){
     parent.appendChild(el)
     return el
   }
-  function face(parent,value){
+  const shapes=['círculo','cuadrado','arco']
+  function face(parent,value,name=''){
+    const shape=value?.shape||0
+    value=value?.icon??value
     const el=node(parent,'div','','avatar')
-    if(typeof value==='string' && value.startsWith('data:image/jpeg;base64,')){
+    el.dataset.shape=shape
+    if(value==='initials'){
+      el.textContent=name.trim().split(/\s+/).slice(0,2).map(word=>Array.from(word)[0]).join('').toLowerCase()||'a'
+      el.classList.add('initials')
+    }else if(typeof value==='string' && value.startsWith('data:image/jpeg;base64,')){
       const img=node(el,'img')
       img.src=value
       img.alt=''
@@ -70,7 +77,7 @@ function profileScreen(account,activate,temporary=false){
   function enter(id){
     const person=account.list().find(p=>p.id===id)
     trigger.textContent=''
-    face(trigger,person.avatar)
+    face(trigger,person.avatar,person.name)
     node(trigger,'span',person.name)
     cover(false)
     activate(id)
@@ -86,7 +93,7 @@ function profileScreen(account,activate,temporary=false){
       const el=button(row,'',async()=>{
         if(!p.locked){await account.unlock(p.id);return go()}
         const prompt=page(p.name,()=>choose(edit))
-        face(prompt,p.avatar)
+        face(prompt,p.avatar,p.name)
         const pin=input(prompt,'pin de 4 dígitos','password',4)
         const controls=node(prompt,'div','','line')
         const submit=button(controls,'entrar',async()=>{
@@ -99,7 +106,7 @@ function profileScreen(account,activate,temporary=false){
         pin.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submit.click()}}
         pin.focus()
       })
-      face(el,p.avatar)
+      face(el,p.avatar,p.name)
       node(el,'div',p.name,'username')
       if(p.locked)node(el,'div','pin','lock')
     }
@@ -114,7 +121,9 @@ function profileScreen(account,activate,temporary=false){
   function editor(p={}){
     const first=!account.list().length
     const box=page(first?'creá tu perfil':p.id?'editar perfil':'nuevo perfil',first?null:()=>choose())
-    let avatar=p.avatar??account.list().length
+    let avatar=p.avatar?.icon??p.avatar??account.list().length
+    let shape=p.avatar?.shape||0
+    box.classList.add('editingProfile')
     const line=node(box,'div','','line')
     const preview=node(line,'div')
     const fields=node(line,'div')
@@ -125,19 +134,29 @@ function profileScreen(account,activate,temporary=false){
     function select(value){
       avatar=value
       preview.textContent=''
-      face(preview,value)
-      Array.from(palette.children).forEach((el,i)=>el.setAttribute('aria-pressed',i===value))
+      face(preview,{icon:value,shape},name.value)
+      Array.from(palette.children).forEach((el,i)=>el.setAttribute('aria-pressed',i===value || (i===faces.length && value==='initials')))
     }
     faces.forEach((label,i)=>{
       const el=button(palette,'',()=>select(i))
       el.setAttribute('aria-label',label)
       face(el,i)
     })
+    const initials=button(palette,'',()=>select('initials'))
+    initials.setAttribute('aria-label','iniciales')
+    face(initials,'initials','a b')
+    name.oninput=()=>{if(avatar==='initials')select(avatar)}
+    const options=node(box,'div','','line portrait')
+    const frame=button(options,'forma · '+shapes[shape],()=>{
+      shape=(shape+1)%shapes.length
+      frame.textContent='forma · '+shapes[shape]
+      select(avatar)
+    })
     const file=node(box,'input')
     file.type='file'
     file.accept='image/jpeg,image/png,image/webp'
     file.hidden=true
-    button(palette,'subir foto',()=>file.click())
+    button(options,'subir foto',()=>file.click())
     select(avatar)
     file.onchange=()=>{
       const f=file.files[0]
@@ -159,7 +178,7 @@ function profileScreen(account,activate,temporary=false){
     const actions=node(box,'div','','line')
     let remove=false
     const save=button(actions,'guardar',async()=>{
-      const id=await account.put({id:p.id,name:name.value,avatar,pin:pin.value||(remove?'':undefined)})
+      const id=await account.put({id:p.id,name:name.value,avatar:shape?{icon:avatar,shape}:avatar,pin:pin.value||(remove?'':undefined)})
       enter(id)
     },'primary')
     if(!first)button(actions,'cancelar',back)
