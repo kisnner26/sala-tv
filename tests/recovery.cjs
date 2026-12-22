@@ -154,6 +154,15 @@ const file=require('node:path').join(require('node:os').tmpdir(),'sala-recovery-
     await page.keyboard.press('Enter')
     await playing()
     assert.ok(await video.evaluate((v,t)=>Math.abs(v.currentTime-t)<2,stopTime))
+    // Si el motor se pausa por su cuenta y conserva datos, no volver a descargar.
+    const localLoads=runs
+    const localTime=await video.evaluate(v=>{v.pause();return v.currentTime})
+    await page.waitForFunction(t=>{
+      const v=document.querySelector('iframe').contentDocument.querySelector('video')
+      return !v.paused && v.currentTime>t+.2
+    },localTime,{timeout:5500})
+    assert.equal(runs,localLoads)
+    assert.match(await page.evaluate(()=>playback.diagnostics()),/recuperaciones locales 1/)
     await page.keyboard.press('Escape')
     console.log('recuperación, pausa, cambio de película y límite del decodificador correctos')
   }finally{
