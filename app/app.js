@@ -26,6 +26,23 @@ device.onclick=()=>{
   const report=playback.diagnostics()
   if(report)lines.push(report)
   panel.textContent=lines.join('\n')
+  panel.classList.add('diagnostics')
+  const metrics=document.createElement('div')
+  metrics.id='metrics'
+  panel.appendChild(metrics)
+  const network=navigator.connection
+  const signal=navigator.onLine===false?'sin red':'red disponible'
+  const rate=network?.downlink?' · estimación '+network.downlink+' mbps':''
+  const latency=network?.rtt?' · '+network.rtt+' ms':''
+  metrics.textContent=signal+rate+latency+' · midiendo interfaz…'
+  let frames=0,start
+  function sample(t){
+    if(!panel.isConnected || menu.hidden || document.hidden)return
+    if(start===undefined)start=t
+    if(t-start<1000){frames++;requestAnimationFrame(sample);return}
+    metrics.textContent=signal+rate+latency+' · interfaz '+Math.round(frames*1000/(t-start))+' fps · '+rail.childElementCount+' tarjetas en pantalla y reserva'
+  }
+  requestAnimationFrame(sample)
   if(playback.available()){
     const engine=document.createElement('button')
     engine.id='engine'
@@ -38,7 +55,7 @@ device.onclick=()=>{
   pair.id='pair'
   pair.textContent='mando y progreso'
   pair.onclick=link.showPanel
-  panel.appendChild(pair)
+  panel.insertBefore(pair,panel.querySelector('#engine'))
   const close=document.createElement('button')
   close.textContent='volver'
   close.onclick=()=>{menu.hidden=true;device.focus()}
